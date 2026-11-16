@@ -36,7 +36,7 @@ service runs in **dev mode** and just prints the magic link to the pod log, so t
 sudo k3s kubectl create secret generic pr-auth-email \
   --from-literal=SMTP_HOST=... --from-literal=SMTP_PORT=587 \
   --from-literal=SMTP_USER=... --from-literal=SMTP_PASS=... \
-  --from-literal=SMTP_FROM='Physical Spark <no-reply@bit-habit.com>'
+  --from-literal=SMTP_FROM='Physical Spark <no-reply@physical-spark.com>'
 sudo k3s kubectl rollout restart deploy/pr-auth
 ```
 (Point these at whatever the existing habit-formation service already uses.)

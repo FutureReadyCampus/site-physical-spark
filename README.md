@@ -4,8 +4,8 @@
 
 The **data + talent engine** for **Physical AI** — *Kaggle for robot arms*. Developers solve gamified robot missions, peer-review each other's runs on video, and climb a board.
 
-> 🌐 **Live:** **https://physical-spark.bit-habit.com** — playable landing, missions, and the join page.
-> 👋 **New here?** Start with **[ONBOARDING.md](ONBOARDING.md)** (a guided map of every doc) or **[why join us](https://physical-spark.bit-habit.com/join.html)**.
+> 🌐 **Live:** **https://physical-spark.com** — playable landing, missions, and the join page.
+> 👋 **New here?** Start with **[ONBOARDING.md](ONBOARDING.md)** (a guided map of every doc) or **[why join us](https://physical-spark.com/join.html)**.
 
 We give a player a robot-arm mission. They build it, they solve it, and
 they upload a short video of the result. Then players review each other's
@@ -121,14 +121,14 @@ The platform is built in public too — each moving part gets a plain-language, 
 
 ## Live & in progress (building in public)
 
-The site is live at **https://physical-spark.bit-habit.com** and grows one piece at a time — here's the running state:
+The site is live at **https://physical-spark.com** and grows one piece at a time — here's the running state:
 
 - ✅ **Landing** — warm Re-Volt theme + a playable mini-game.
-- ✅ **Company** ([`/company.html`](https://physical-spark.bit-habit.com/company.html)) — what we are, the three-layer model, team and roadmap.
-- ✅ **Missions** ([`/courses`](https://physical-spark.bit-habit.com/courses/)) — dynamic mission map:
+- ✅ **Company** ([`/company.html`](https://physical-spark.com/company.html)) — what we are, the three-layer model, team and roadmap.
+- ✅ **Missions** ([`/courses`](https://physical-spark.com/courses/)) — dynamic mission map:
   **Mission 0 — Setup & First Simulation** (install LeRobot on a Mac, run your first MuJoCo sim), then Missions 1–3
   (Pat me → Pick & place → Red Light, Green Light).
-- ✅ **Join page** ([`/join.html`](https://physical-spark.bit-habit.com/join.html)) — the pitch and market.
+- ✅ **Join page** ([`/join.html`](https://physical-spark.com/join.html)) — the pitch and market.
 - ✅ **Hosting** — self-hosted on k3s (Traefik + cert-manager); `git push` → GitHub Actions → deploy ([how it works](docs/04-ops/deployment.md)).
 - 🔨 **In progress:** passwordless **sign-in** — email magic-link, plus a random English nickname minted once per account. How a session gets its name, file-by-file: **[session & nickname lifecycle](docs/engineering/session-and-nickname.md)**.
 - 🗺️ **Next:** peer-review upload + gallery; more missions; Apple passkey login.

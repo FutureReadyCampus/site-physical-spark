@@ -1,7 +1,7 @@
 # The 10-minute deck — handover
 
 For whoever picks up `site/deck.html` next. Written 2026-08-10, after a long day
-of rebuilding it. Live at <https://physical-spark.bit-habit.com/deck.html>.
+of rebuilding it. Live at <https://physical-spark.com/deck.html>.
 
 The audience it was written for: **8/11–12, Seattle, people acting as investors
 and scoring against a checklist.** Most of them do not work in technology and do

@@ -33,7 +33,7 @@ flowchart LR
     subgraph Browser
       JS["auth.js widget<br/>(vanilla JS, no deps)"]
     end
-    JS -->|HTTPS| T["Traefik ingress<br/>physical-spark.bit-habit.com"]
+    JS -->|HTTPS| T["Traefik ingress<br/>physical-spark.com"]
     T -->|"/api/auth/*"| P["pr-auth pod<br/>FastAPI :8080"]
     T -->|"/ (everything else)"| S["static-web pod<br/>nginx"]
     P --> DBf[("SQLite<br/>hostPath /data/auth.db")]
@@ -309,7 +309,7 @@ subdomains — convenient, but it means every service under that domain is in th
 ## 7. Why one hostname (same-origin) matters
 
 The browser sends cookies based on **origin** (scheme + host + port). If the auth API lived on a *different* host
-(say `auth.bit-habit.com`) than the page (`physical-spark.bit-habit.com`), then:
+(say `auth.bit-habit.com`) than the page (`physical-spark.com`), then:
 - the login cookie would be **cross-site**, forcing `SameSite=None` (weaker), and
 - browser requests would trigger **CORS** preflights and credential rules.
 
@@ -320,7 +320,7 @@ pod and the static pod share a hostname but not a process:
 # auth/k8s/ingress.yaml — one host, split by path
 spec:
   rules:
-  - host: physical-spark.bit-habit.com
+  - host: physical-spark.com
     http:
       paths:
       - path: /api/auth      # -> the FastAPI auth pod
@@ -330,7 +330,7 @@ spec:
         pathType: Prefix
         backend: { service: { name: physical-spark-svc, port: { number: 80 } } }
   tls:
-  - hosts: [ physical-spark.bit-habit.com ]
+  - hosts: [ physical-spark.com ]
     secretName: tls-secret   # the existing wildcard *.bit-habit.com cert
 ```
 

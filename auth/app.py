@@ -26,8 +26,8 @@ from pydantic import BaseModel, EmailStr
 from nicknames import generate_nickname
 
 DB_PATH = os.environ.get("PS_AUTH_DB", "/data/auth.db")
-SITE = os.environ.get("PS_SITE", "https://physical-spark.bit-habit.com")
-COOKIE_DOMAIN = os.environ.get("PS_COOKIE_DOMAIN", ".bit-habit.com")
+SITE = os.environ.get("PS_SITE", "https://physical-spark.com")
+COOKIE_DOMAIN = os.environ.get("PS_COOKIE_DOMAIN", ".physical-spark.com")
 TOKEN_TTL = 15 * 60          # magic link valid 15 min
 SESSION_TTL = 30 * 24 * 3600  # session valid 30 days
 RESEND_COOLDOWN = 30          # min seconds between links per email
@@ -96,7 +96,7 @@ def send_email(to_addr: str, subject: str, body: str):
         print(f"[DEV EMAIL] to={to_addr} :: {body}", flush=True)
         return
     msg = EmailMessage()
-    msg["From"] = os.environ.get("SMTP_FROM", "no-reply@bit-habit.com")
+    msg["From"] = os.environ.get("SMTP_FROM", "no-reply@physical-spark.com")
     msg["To"] = to_addr
     msg["Subject"] = subject
     msg.set_content(body)

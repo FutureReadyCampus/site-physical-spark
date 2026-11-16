@@ -1,6 +1,6 @@
 # Deployment & CD
 
-How `physical-spark.bit-habit.com` ships, following the same pattern as the
+How `physical-spark.com` ships, following the same pattern as the
 other services on the bit-habit k3s box (`static-web`, `llm-app-lab`, …).
 
 ## TL;DR
@@ -133,7 +133,7 @@ A dedicated `ed25519` keypair scoped to deploys only:
 
 ```console
 $ gh run watch -R bookseal/physical-spark
-✓ main Deploy to physical-spark.bit-habit.com · 29113072093
+✓ main Deploy to physical-spark.com · 29113072093
 Triggered via workflow_dispatch less than a minute ago
 
 JOBS

@@ -1,4 +1,4 @@
-name: Deploy to physical-spark.bit-habit.com
+name: Deploy to physical-spark.com
 
 # CD: on every push to main, tell the bit-habit server to deploy.
 # The static site (nginx hostPath) goes live the instant the server pulls; the

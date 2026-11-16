@@ -43,7 +43,7 @@ bithabit 서버: 배포 스크립트 실행
    ↓  git reset --hard origin/main
 ~/workspace/physical-spark/   ← 파일이 바뀜
    ↓  (파드가 이 폴더를 그대로 읽고 있음 — hostPath 마운트)
-physical-spark.bit-habit.com  ← 즉시 반영
+physical-spark.com  ← 즉시 반영
 ```
 
 k3s의 역할은 "파드를 살아있게 하고, 443으로 들어온 요청을 거기 꽂아준다"까지.
@@ -209,7 +209,7 @@ def do_POST(self):
 실제 공개 서버를 공격해서 확인했다:
 
 ```console
-$ curl -X POST https://physical-spark.bit-habit.com/api/save \
+$ curl -X POST https://physical-spark.com/api/save \
     -d '{"path":"README.md","content":"HACKED"}'
 {"error": "read-only server — editing is local only"}   → HTTP 403
 ```

@@ -11,7 +11,28 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-  - host: physical-spark.bit-habit.com
+  - host: physical-spark.com
+    http:
+      paths:
+      - path: /api/auth
+        pathType: Prefix
+        backend:
+          service:
+            name: pr-auth-svc
+            port: { number: 8080 }
+      - path: /api/scores
+        pathType: Prefix
+        backend:
+          service:
+            name: pr-auth-svc
+            port: { number: 8080 }
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: physical-spark-svc
+            port: { number: 80 }
+  - host: www.physical-spark.com
     http:
       paths:
       - path: /api/auth
@@ -33,5 +54,5 @@ spec:
             name: physical-spark-svc
             port: { number: 80 }
   tls:
-  - hosts: [ physical-spark.bit-habit.com ]
-    secretName: tls-secret        # existing wildcard *.bit-habit.com cert
+  - hosts: [ physical-spark.com, www.physical-spark.com ]
+    # Cloudflare terminates TLS (zone SSL mode "Full"); the origin presents Traefik's default cert.

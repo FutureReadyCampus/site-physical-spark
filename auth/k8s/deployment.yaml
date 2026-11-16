@@ -17,9 +17,9 @@ spec:
         imagePullPolicy: Always
         ports: [{ containerPort: 8080 }]
         env:
-        - { name: PS_SITE, value: "https://physical-spark.bit-habit.com" }
+        - { name: PS_SITE, value: "https://physical-spark.com" }
         - { name: PS_AUTH_DB, value: "/data/auth.db" }
-        - { name: PS_COOKIE_DOMAIN, value: ".bit-habit.com" }
+        - { name: PS_COOKIE_DOMAIN, value: ".physical-spark.com" }
         envFrom:
         - secretRef: { name: pr-auth-email, optional: true }   # SMTP_HOST/PORT/USER/PASS/FROM (reuse bithabit email)
         volumeMounts:
