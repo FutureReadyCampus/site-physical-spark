@@ -29,7 +29,7 @@
   }
   var landing = me.hasAttribute("data-landing");
   var korean = landing && document.documentElement.lang === "ko";
-  var companyHref = landing && !korean ? "/company.html?lang=en" : "/company.html";
+  var companyHref = korean ? "/company.html" : "/company.html?lang=en";
 
   /* The top bar serves ONE audience: someone deciding whether this is real.
      Everything a builder or a Korean-domestic reader needs is still one click
@@ -42,7 +42,7 @@
   // Opens in its own tab so the page someone was reading survives the pitch, and
   // ?full arms the deck to go fullscreen on the first interaction there — a browser
   // will not hand a new window the gesture that opened it.
-  var CTA = { href: "/deck.html", label: korean ? "10분 발표 시작" : "Start 10-min pitch",
+  var CTA = { href: "/deck.html", label: korean ? "10분 발표 시작 (영어)" : "Start 10-min pitch",
     accessible: korean ? "10분 발표 시작 (영어, 새 탭)" : "Start 10-min pitch (new tab)" };
   var SECONDARY = [
     { href: "https://www.physical-spark.com/docs", label: korean ? "프로젝트 안내서" : "Playbook" },
