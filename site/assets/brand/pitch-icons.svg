@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-dev" viewBox="0 0 64 64" fill="none" stroke="currentColor"
+          stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 21 9 32l13 11M42 21l13 11-13 11"/><path d="M37 14 27 50"/>
+  </symbol>
+  <symbol id="i-fac" viewBox="0 0 64 64" fill="none" stroke="currentColor"
+          stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 54V31l15 9V31l15 9V22h8v18l12 7v14z"/><path d="M45 22V11h8v11"/>
+  </symbol>
+  <symbol id="i-worker" viewBox="0 0 64 64" fill="none" stroke="currentColor"
+          stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="13" r="7"/><path d="M32 22v20M21 30h22M32 42l-8 15M32 42l8 15"/>
+  </symbol>
+  <symbol id="i-arm" viewBox="0 0 64 64" fill="none" stroke="currentColor"
+          stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 57h22M26 57V35l16-11 11 8"/><path d="M53 32l5-5M53 32l3 7"/>
+  </symbol>
+  <symbol id="globe" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+    <circle cx="50" cy="50" r="42"/>
+    <ellipse cx="50" cy="50" rx="42" ry="16"/>
+    <ellipse cx="50" cy="50" rx="17" ry="42"/>
+    <line x1="8" y1="50" x2="92" y2="50"/>
+    <path d="M17,26 A 58 58 0 0 0 83,26 M17,74 A 58 58 0 0 1 83,74"/>
+  </symbol>
+</svg>

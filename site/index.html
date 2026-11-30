@@ -197,6 +197,34 @@
   .setup .attr{font-size:11px; color:var(--muted); margin-top:8px;}
   @media (max-width:720px){ .setup{grid-template-columns:1fr;} }
 
+  .pitch-section h2{margin:0 0 16px; font-size:clamp(25px,3.5vw,36px); line-height:1.25;}
+  .pitch-section h3{margin:0 0 8px; font-size:clamp(17px,2.4vw,21px); line-height:1.35;}
+  .pitch-section p, .pitch-section h3, .pitch-table{word-break:keep-all; overflow-wrap:anywhere;}
+  .pitch-section a, .pitch-jumps a{color:#a83226; text-decoration:underline; text-underline-offset:.16em;}
+  .pitch-jumps{display:flex; flex-wrap:wrap; gap:8px 20px; margin:16px 0 0; font-size:14px;}
+  .pitch-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:16px;}
+  .pitch-cards .evidence-card p:last-child{margin-bottom:0;}
+  .pitch-icon{display:inline-block; width:32px; height:32px; vertical-align:middle; margin-right:8px; color:#a83226;}
+  .pitch-art{display:block; width:100%; height:auto; max-width:540px; border:1px solid var(--line); border-radius:12px; background:var(--card);}
+  .pitch-split{display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); align-items:center; gap:20px; margin-bottom:20px;}
+  .pitch-split > p{margin:0;}
+  .pitch-table{width:100%; border-collapse:collapse; background:var(--card); font-size:clamp(13px,1.7vw,16px);}
+  .pitch-table th,.pitch-table td{border-bottom:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top;}
+  .pitch-table thead th{background:var(--bg2);}
+  .pitch-portrait{width:76px; height:76px; object-fit:cover; display:block; border-radius:12px; margin-bottom:12px;}
+  .pitch-section .pitch-note{font-size:14px; color:#6e5e48;}
+  .pitch-money{font-weight:900; font-size:clamp(19px,3vw,27px); color:#a83226;}
+  .pitch-market-card h3{min-height:2.7em;}
+  .pitch-section .loop{margin:20px 0;}
+  .pitch-benchmarks{margin-top:8px; padding-left:1.4em;}
+  .pitch-benchmarks li{margin:8px 0;}
+  #business-model .pitch-cards{margin-bottom:24px;}
+  @media (max-width:650px){
+    .pitch-split{grid-template-columns:1fr;}
+    .pitch-table th,.pitch-table td{padding:8px 7px;}
+    .pitch-market-card h3{min-height:0;}
+  }
+
   footer{border-top:1px solid var(--line); padding:30px 0; color:var(--muted); font-size:13px; text-align:center;}
 
   /* ── scroll experience ──────────────────────────────────────────────────
@@ -237,6 +265,7 @@
       <a class="btn btn-start" href="#how"><span data-copy-lang="ko">평가 방식 보기</span><span data-copy-lang="en">See how it works</span></a>
       <a class="btn btn-ghost" href="#missions"><span data-copy-lang="ko">공개 미션 보기</span><span data-copy-lang="en">Browse public missions</span></a>
     </div>
+    <div class="pitch-jumps"><a href="#progress"><span data-copy-lang="ko">지금까지 한 일</span><span data-copy-lang="en">Progress so far</span></a><a href="#business-model"><span data-copy-lang="ko">채용과 매출 구조</span><span data-copy-lang="en">Hiring and revenue</span></a></div>
   </div>
   <figure class="hero-figure">
     <video class="hero-shot" src="assets/hero-rally.mp4" poster="assets/hero-rally-poster.jpg"
@@ -252,11 +281,11 @@
   <h2 class="lead"><span data-copy-lang="ko">제조사는 채용 근거가, 개발자는 연습할 과제가 필요합니다</span><span data-copy-lang="en">Factories need hiring evidence. Developers need a task to practice.</span></h2>
   <div class="learning-story">
     <article class="evidence-card">
-      <h3 class="lead"><span data-copy-lang="ko">제조사는 실제 작업을 맡길 사람을 찾습니다</span><span data-copy-lang="en">Manufacturers need someone who can do the work</span></h3>
+      <h3 class="lead"><svg class="pitch-icon" aria-hidden="true"><use href="assets/brand/pitch-icons.svg#i-fac"></use></svg><span data-copy-lang="ko">제조사는 실제 작업을 맡길 사람을 찾습니다</span><span data-copy-lang="en">Manufacturers need someone who can do the work</span></h3>
       <p><span data-copy-lang="ko">이력서에서 사용한 도구는 알 수 있습니다. 하지만 부품을 놓쳤을 때 원인을 어떻게 찾고, 다음 시도에서 무엇을 바꾸는지는 읽기 어렵습니다. 자체 실기 시험을 만들기 어려운 제조사라면 이 판단이 더 어렵습니다.</span><span data-copy-lang="en">A résumé can tell you what tools someone used. It is harder to tell how they would diagnose a dropped part or what they would change on the next attempt. The problem is particularly hard for manufacturers that lack the resources to set up their own assessment.</span></p>
     </article>
     <article class="evidence-card">
-      <h3 class="lead"><span data-copy-lang="ko">개발자는 로봇을 다뤄볼 환경이 필요합니다</span><span data-copy-lang="en">Developers need a place to practice</span></h3>
+      <h3 class="lead"><svg class="pitch-icon" aria-hidden="true"><use href="assets/brand/pitch-icons.svg#i-dev"></use></svg><span data-copy-lang="ko">개발자는 로봇을 다뤄볼 환경이 필요합니다</span><span data-copy-lang="en">Developers need a place to practice</span></h3>
       <p><span data-copy-lang="ko">코드로 문제를 풀던 개발자에게는 로봇을 움직여 보고 그 경험을 보여줄 기회가 필요합니다. 제조사가 실제로 맡길 일을 실습 과제로 열면, 지원자는 연습할 목표를 얻고 기업은 판단할 근거를 얻습니다.</span><span data-copy-lang="en">Developers who solve problems in code need a way to practice with robots and show what they did. A practice task based on real work gives candidates something to train for and employers something to review.</span></p>
     </article>
   </div>
@@ -267,24 +296,64 @@
   <p><span data-copy-lang="ko">기업의 업무에 AI를 붙이는 엔지니어는 고객의 문제를 이해하고, 현장 조건에 맞게 시스템을 조정합니다. AI가 제조 현장의 로봇과 연결되면 그 역할에도 새로운 과제가 생깁니다. 카메라에서 본 장면을 바탕으로 부품을 집고, 조명이나 부품 위치가 달라져도 동작해야 합니다.</span><span data-copy-lang="en">Engineers who deploy AI inside companies learn the customer’s workflow and adapt the system to local conditions. Putting AI on factory robots brings new tasks. A robot may need to pick a part using a camera and keep working when the lighting or the part position changes.</span></p>
   <p><span data-copy-lang="ko">한국 제조 현장에는 이미 산업용 로봇이 널리 쓰입니다. 2025년 기준 제조업 종사자 1만 명당 1,066대로, 국제로봇연맹 집계에서 가장 높았습니다. <a href="https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany">국제로봇연맹 2026년 발표</a></span><span data-copy-lang="en">Industrial robots are already widely used in Korean factories. In 2025, Korea led the International Federation of Robotics figures with 1,066 industrial robots per 10,000 manufacturing workers. <a href="https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany">IFR’s 2026 release</a></span></p>
   <p><span data-copy-lang="ko">시뮬레이터가 있으면 장비가 없는 개발자도 이런 조건을 바꿔보며 시작할 수 있습니다. 제조사는 어느 조건에서 실패했고 지원자가 어떻게 대응했는지 같은 과제에서 비교할 수 있습니다.</span><span data-copy-lang="en">With a simulator, developers can start changing those conditions before they have hardware. A shared task lets manufacturers compare where each candidate got stuck and how they responded.</span></p>
+  <div class="pitch-split">
+    <p><span data-copy-lang="ko">제조사는 현장에 AI를 적용할 인력이 필요하고, 개발자는 첫 실무 과제가 필요합니다. 공공 직업훈련은 기업 수요에 맞춰 개발자를 교육할 경로가 될 수 있습니다.</span><span data-copy-lang="en">Manufacturers need people who can deploy AI on the factory floor, and developers need a first practical assignment. Public workforce training can help connect those needs.</span></p>
+    <img class="pitch-art" src="assets/brand/s17-korean-factory.svg" alt="" width="720" height="300" loading="lazy" decoding="async">
+  </div>
   <p><a href="/docs#docs%2F02-market%2Fglobal-market.md"><span data-copy-lang="ko">시장 조사 읽기</span><span data-copy-lang="en">Read the market research</span></a></p>
+</div></section>
+
+<section id="career" class="pitch-section"><div class="wrap">
+  <h2><span data-copy-lang="ko">소프트웨어 개발자에게 열리는 로봇 현장 직무</span><span data-copy-lang="en">A path from software development to robotics deployment</span></h2>
+  <div class="pitch-split">
+    <p data-copy-lang="ko">피지컬 AI 현장 배포 엔지니어는 고객의 작업을 이해하고, 로봇과 센서·네트워크·기존 시스템을 연결합니다. 현장에서 실패를 재현하고 원인을 좁힌 뒤, 고친 시스템이 실제 작업 조건에서 돌아가는지 확인합니다. 채용 공고에서는 이 일을 <strong>Forward Deployed Engineer</strong>나 <strong>Forward Deployed Robotics Engineer</strong>라고 부릅니다.</p>
+    <p data-copy-lang="en">A physical AI deployment engineer learns a customer’s workflow, connects robots and sensors to the customer’s network and software, and checks that the system works on site. When something fails, they reproduce it and isolate the cause. Job titles include <strong>Forward Deployed Engineer</strong> and <strong>Forward Deployed Robotics Engineer</strong>.</p>
+    <img class="pitch-art" src="assets/brand/hero-5-bench.svg" alt="" width="720" height="300" loading="lazy" decoding="async">
+  </div>
+  <div class="pitch-cards">
+    <article class="evidence-card">
+      <h3><span data-copy-lang="ko">로봇 개발 도구에 모이는 관심</span><span data-copy-lang="en">Growing interest in open robotics tools</span></h3>
+      <p data-copy-lang="ko">허깅페이스의 오픈소스 로봇 개발 도구 LeRobot은 깃허브 별이 2025년 4월 <strong>1만 2천 개 이상</strong>에서 2026년 11월 <strong>3만 개에 가까운 수준</strong>으로 늘었습니다. 이 수치는 오픈소스 프로젝트에 대한 관심을 보여줍니다. <a href="https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition">2025년 발표</a> · <a href="https://huggingface.co/blog/lerobot/lerobot-release-v070">2026년 발표</a></p>
+      <p data-copy-lang="en">GitHub stars for Hugging Face’s open robotics toolkit LeRobot grew from <strong>over 12,000</strong> in April 2025 to <strong>nearly 30,000</strong> in November 2026. Stars indicate interest in this open-source project. <a href="https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition">2025 announcement</a> · <a href="https://huggingface.co/blog/lerobot/lerobot-release-v070">2026 announcement</a></p>
+    </article>
+    <article class="evidence-card">
+      <h3><span data-copy-lang="ko">채용 공고에서 요구하는 일</span><span data-copy-lang="en">What actual job postings ask for</span></h3>
+      <p data-copy-lang="ko"><strong>InOrbit</strong>은 고객과 직접 일한 소프트웨어 개발 경험을 관련 경력으로 봅니다. 파이썬으로 고객 시스템을 연결하고, 로그를 읽어 로봇과 네트워크 문제를 진단합니다. <a href="https://www.inorbit.ai/apply-forward-deployed-engineer">InOrbit 직무 공고</a></p>
+      <p data-copy-lang="en"><strong>InOrbit</strong> counts customer-facing software engineering as relevant experience. The role builds Python integrations and diagnoses issues across robot behavior, software and networks. <a href="https://www.inorbit.ai/apply-forward-deployed-engineer">InOrbit job description</a></p>
+      <p data-copy-lang="ko"><strong>Caterpillar</strong>의 선임 직무에는 장비·센서 설치, 보정, 가동 전 검증까지 포함됩니다. 현장 경험이 쌓인 뒤 어떤 책임을 맡을 수 있는지 보여주는 사례입니다. <a href="https://careers.caterpillar.com/en/jobs/r0000404751/lead-forward-deployed-robotics-systems-engineer/">Caterpillar 직무 공고</a></p>
+      <p data-copy-lang="en"><strong>Caterpillar’s lead role</strong> includes installation, calibration and commissioning for heavy equipment. It shows what responsibility can look like after gaining field experience. <a href="https://careers.caterpillar.com/en/jobs/r0000404751/lead-forward-deployed-robotics-systems-engineer/">Caterpillar job description</a></p>
+    </article>
+  </div>
+  <p data-copy-lang="ko">파이썬·리눅스·네트워크·디버깅 경험은 출발점이 됩니다. 공개 미션에서는 시뮬레이터로 시작해 로봇이 실패한 조건과 다음에 바꾼 점을 기록해볼 수 있습니다. <a href="#missions">첫 실습 고르기</a></p>
+  <p data-copy-lang="en">Python, Linux, networking and debugging are useful starting skills. In the public missions, you can begin in simulation and record where the robot fails and what you change next. <a href="#missions">Choose a first exercise</a></p>
 </div></section>
 
 <section id="how"><div class="wrap">
   <h2 class="lead"><span data-copy-lang="ko">제조사가 낸 과제를 채용 근거로 만드는 방법</span><span data-copy-lang="en">How a factory task can become evidence for hiring</span></h2>
-  <p class="story-intro"><span data-copy-lang="ko">통 안에 제각각 놓인 부품을 집어 옮기는 과제를 예로 들어, 어떤 기록이 남고 누가 살펴보는지 보여줍니다.</span><span data-copy-lang="en">A task such as picking parts from a bin shows what we plan to record and who can review it.</span></p>
+  <div class="pitch-split"><p class="story-intro"><span data-copy-lang="ko">통 안에 제각각 놓인 부품을 집어 옮기는 과제를 예로 들어, 어떤 기록이 남고 누가 살펴보는지 보여줍니다.</span><span data-copy-lang="en">A task such as picking parts from a bin shows what we plan to record and who can review it.</span></p><img class="pitch-art" src="assets/brand/deck-12-the-record.svg" alt="" width="720" height="300" loading="lazy" decoding="async"></div>
   <ol class="loop">
     <li class="step"><h3><span data-copy-lang="ko">현장 과제와 기준 정하기</span><span data-copy-lang="en">Define the task and criteria</span></h3><p><span data-copy-lang="ko">제조사와 작업 조건을 정합니다. 처음 보는 부품 위치에서 성공하는지, 놓친 뒤 얼마나 잘 복구하는지 같은 기준을 시작 전에 공개합니다.</span><span data-copy-lang="en">Set the conditions with the manufacturer. Publish the criteria before learners start, including how they handle unfamiliar positions and recover after dropping a part.</span></p></li>
     <li class="step"><h3><span data-copy-lang="ko">실행과 재시도 기록하기</span><span data-copy-lang="en">Record attempts and retries</span></h3><p><span data-copy-lang="ko">지원자가 시뮬레이터에서 작업을 수행합니다. 잘된 실행과 실패한 장면, 다음에 바꾼 조건을 기록합니다.</span><span data-copy-lang="en">Candidates run the task in a simulator and keep evidence of successful runs, failed attempts, and what they change next.</span></p></li>
     <li class="step"><h3><span data-copy-lang="ko">동료와 영상 검토하기</span><span data-copy-lang="en">Have peers review and ask questions</span></h3><p><span data-copy-lang="ko">같은 과제를 해본 동료가 영상을 보고, 지원자가 어떤 근거로 원인을 좁히고 다음 방법을 골랐는지 묻습니다.</span><span data-copy-lang="en">Peers who have attempted the same task watch the videos and ask how the candidate identified likely causes and chose what to try next.</span></p></li>
     <li class="step"><h3><span data-copy-lang="ko">기업에 평가 기록 전달하기</span><span data-copy-lang="en">Give employers a record to review</span></h3><p><span data-copy-lang="ko">기업에 기준별 결과와 관련 영상을 보여줍니다. 담당자는 그 기록에서 확인하고 싶은 점을 골라 면접에서 물을 수 있습니다.</span><span data-copy-lang="en">Employers get a breakdown against the criteria with the relevant videos. Reviewers can use the record to decide what to ask in an interview.</span></p></li>
   </ol>
+  <p><span data-copy-lang="ko">첫 시즌은 같은 과제를 2주간 수행하는 방식으로 구상합니다. 동의한 참여자의 수행 영상과 동료 검토를 모아 결과를 기준별로 비교하고, 일부는 실제 장비에서 후속 검증을 받는 방식을 시험하려 합니다.</span><span data-copy-lang="en">The proposed first season gives everyone two weeks for the same task. We plan to compare performance against the same criteria using consented videos and peer reviews, with selected participants progressing to a supervised hardware session.</span></p>
+</div></section>
+
+<section id="progress" class="pitch-section"><div class="wrap">
+  <h2><span data-copy-lang="ko">지금까지 한 일</span><span data-copy-lang="en">What we’ve done so far</span></h2>
+  <div class="pitch-cards">
+    <article class="evidence-card"><h3><svg class="pitch-icon" aria-hidden="true"><use href="assets/brand/pitch-icons.svg#i-worker"></use></svg><span data-copy-lang="ko">대전 에이전틱 AI 수업 운영</span><span data-copy-lang="en">Agentic AI classes in Daejeon</span></h3><p><span data-copy-lang="ko">2026년 9월부터 A·B반 50명을 지도했습니다. 직접 만든 학습 플랫폼에서 미션, 1:1 멘토링, 동료 피드백을 운영했습니다.</span><span data-copy-lang="en">Since September 2026 we have taught 50 learners across two cohorts, using our learning platform for missions, one-to-one mentoring and peer feedback.</span></p></article>
+    <article class="evidence-card"><h3><svg class="pitch-icon" aria-hidden="true"><use href="assets/brand/pitch-icons.svg#i-arm"></use></svg><span data-copy-lang="ko">로봇 미션 4개 공개</span><span data-copy-lang="en">Four robot arm missions published</span></h3><p><span data-copy-lang="ko">설치와 첫 시뮬레이션부터 세 가지 로봇팔 과제까지 공개했습니다. 기초 가이드에는 실습 중 막히기 쉬운 지점 75개와 해결 방법도 담았습니다.</span><span data-copy-lang="en">The public track covers setup and first simulation plus three robot arm tasks. The companion guide explains 75 common pitfalls and how to resolve them.</span></p></article>
+    <article class="evidence-card"><h3><svg class="pitch-icon" aria-hidden="true"><use href="assets/brand/pitch-icons.svg#i-fac"></use></svg><span data-copy-lang="ko">장비와 현장 과제 준비</span><span data-copy-lang="en">Hardware and factory-task preparation</span></h3><p><span data-copy-lang="ko">공식 마이크로덕 시뮬레이터를 실행했습니다. 실물 로봇을 주문했고, 3D 프린터를 구입해 학습자와 출력 대기 목록을 개발 중입니다. 로봇 실습 순서와 평가에 관해 현장 관계자와 논의했습니다.</span><span data-copy-lang="en">We ran the official Microduck simulator, ordered the robot, bought a 3D printer, and are developing a print queue with a learner. We also discussed exercise design and assessment with practitioners.</span></p></article>
+  </div>
+  <p class="pitch-jumps"><a href="#learning-to-hiring"><span data-copy-lang="ko">수업 성과와 멘토링 기록</span><span data-copy-lang="en">Class outcomes and mentoring</span></a> <a href="#mentoring-cases"><span data-copy-lang="ko">멘토링 프로젝트 사례</span><span data-copy-lang="en">Mentoring project cases</span></a> <a href="courses/#/m0"><span data-copy-lang="ko">첫 시뮬레이션</span><span data-copy-lang="en">First simulation</span></a> <a href="courses/ground-school.html"><span data-copy-lang="ko">로봇팔 기초 가이드</span><span data-copy-lang="en">Robot arm companion guide</span></a></p>
 </div></section>
 
 <section id="learning-to-hiring">
   <div class="wrap">
     <div class="learning-evidence" lang="ko" data-copy-lang="ko">
-      <h2 id="learning-story-heading" class="lead">대전 수업에서 먼저 이 방식을 운영했습니다</h2>
+      <h2 id="learning-story-heading" class="lead">대전 수업에서 과제와 피드백 방식을 다듬었습니다</h2>
       <p class="story-intro">장비를 기다리는 동안 이미 운영하던 에이전틱 AI 수업과 직접 만든 학습 플랫폼으로 과제와 피드백 방식을 다듬었습니다. 2026년 9월부터 두 창업자가 A·B반을 한 반씩 맡아 누적 50명을 지도했습니다.</p>
       <div class="teaching-note">
         <img src="assets/learn-evidence/skt.svg" alt="SK텔레콤" width="84" height="38">
@@ -359,7 +428,7 @@
       </div>
     </div>
     <div class="learning-evidence" lang="en" data-copy-lang="en">
-      <h2 id="learning-story-heading-en" class="lead">We tried the approach in our Daejeon classes</h2>
+      <h2 id="learning-story-heading-en" class="lead">We refined task design and feedback in Daejeon</h2>
       <p class="story-intro">While waiting for the robot, we used our existing agentic AI classes and the learning platform we had built to refine how people practice and get feedback. Since September 2026, the two founders have led one cohort each, teaching 50 learners in total.</p>
       <div class="teaching-note">
         <img src="assets/learn-evidence/skt.svg" alt="SK Telecom" width="84" height="38">
@@ -436,6 +505,36 @@
   </div>
 </section>
 
+<section id="mentoring-cases" class="pitch-section"><div class="wrap">
+  <h2><span data-copy-lang="ko">멘토링에서 실제로 다룬 프로젝트</span><span data-copy-lang="en">What learners worked on in mentoring</span></h2>
+  <p data-copy-lang="ko">2026년 10~11월 대전 에이전틱 AI 수업의 멘토링에서 나온 사례입니다. 어떤 기능을 만들었는지, 어디에서 막혔는지, 무엇을 다음에 확인하기로 했는지 보여줍니다.</p>
+  <p data-copy-lang="en">These cases come from October and November 2026 mentoring sessions in the Daejeon agentic AI classes. They show what learners built, where they got stuck, and what they decided to check next.</p>
+  <div class="learning-story">
+    <article class="evidence-card">
+      <h3><span data-copy-lang="ko">거래처 중복 검토 화면에서 사용자의 일을 나눴습니다</span><span data-copy-lang="en">Designing a screen around how staff review duplicate records</span></h3>
+      <p data-copy-lang="ko">학습자가 거래처 중복을 찾는 프로그램을 시연했습니다. 멘토링에서는 새로 들어온 중복 의심 건을 검토하는 일과 이미 같은 거래처로 묶인 목록을 관리하는 일을 나눴습니다. 담당자가 다음에 무엇을 해야 하는지 바로 알 수 있도록 화면 문구도 함께 살폈습니다.</p>
+      <p data-copy-lang="en">A learner demonstrated a tool that flags duplicate vendor records. In mentoring, they separated reviewing new matches from managing vendors already grouped together and examined the wording that tells staff what to do next.</p>
+    </article>
+    <article class="evidence-card">
+      <h3><span data-copy-lang="ko">AI 에이전트 사이에서 개발 작업을 넘기는 법을 실습했습니다</span><span data-copy-lang="en">Practicing a handoff between coding agents</span></h3>
+      <p data-copy-lang="ko">서로 다른 작업 폴더에서 AI 에이전트를 띄우고, 첫 에이전트가 진행한 작업과 남은 일을 문서로 정리했습니다. 다음 에이전트에게 그 문서를 읽히고 무엇부터 이어갈지 설명하게 했습니다.</p>
+      <p data-copy-lang="en">The learner tried two coding agents in separate Git worktrees. The session walked through documenting completed and outstanding work and asking the next agent to read it and explain what it would tackle first.</p>
+    </article>
+    <article class="evidence-card">
+      <h3><span data-copy-lang="ko">검색형 AI는 개선하기 전에 오답을 재기로 했습니다</span><span data-copy-lang="en">Planning a baseline for search-based AI</span></h3>
+      <p data-copy-lang="ko">법률 문서를 찾아 답하는 AI를 설계한 학습자는 먼저 기본 방식의 오답을 측정하겠다고 적었습니다. 이후 출처에 없는 인용을 했는지, 근거가 부족할 때 답을 보류했는지 비교할 계획도 세웠습니다.</p>
+      <p data-copy-lang="en">A learner designing a legal-document assistant planned to count incorrect answers in the baseline first. Their evaluation plan also covered unsupported citations and whether the system held back when the evidence was weak.</p>
+    </article>
+    <article class="evidence-card">
+      <h3><span data-copy-lang="ko">파이썬 게임을 실행 환경과 함께 배포했습니다</span><span data-copy-lang="en">Deploying a Python game with its runtime</span></h3>
+      <p data-copy-lang="ko">한 학습자는 파이썬으로 만든 게임을 정적 웹 배포 방식에 맞추기 어려워지자, 실행에 필요한 환경을 도커로 묶어 배포했다고 설명했습니다. 멘토링에서는 어떤 배포 방식을 고르고 왜 그렇게 했는지 짚었습니다.</p>
+      <p data-copy-lang="en">A learner reported deploying a Python game in Docker after running into problems with static web hosting. The discussion focused on what the deployment needed to run and why they chose that approach.</p>
+    </article>
+  </div>
+  <p data-copy-lang="ko">화면 밖으로 이어진 사례도 있었습니다. 한 학습자는 반려 로봇 아이디어를 시험하려고 테스트용 부품을 주문했고, 다른 학습자는 블렌더로 만든 차량 모델을 3D로 출력해보고 싶다고 했습니다. 지금 준비 중인 부품 제작 실습에서는 설계를 수정하고 출력 결과를 비교하는 작업도 다룰 계획입니다.</p>
+  <p data-copy-lang="en">Some learners also explored hardware. One ordered parts to test an idea for a companion robot. Another wanted to 3D-print a vehicle model they were building in Blender. We plan to include revising a design and comparing prints in the fabrication exercises now in preparation.</p>
+</div></section>
+
 <section id="field-story">
   <div class="wrap field-story" id="scenes">
     <article lang="ko" data-copy-lang="ko">
@@ -458,6 +557,7 @@
           <figcaption>무조코 양팔 로봇의 큐브 옮기기 실습 환경 · <a href="courses/pat-me-on-the-back.html">시뮬레이터 실습 안내</a></figcaption>
         </figure>
       </div>
+      <img class="pitch-art" src="assets/brand/deck-11-sim-to-real.svg" alt="" width="720" height="300" loading="lazy" decoding="async">
       <p>11월 12일에는 김범수 강사와 초보자가 로봇 실습을 시작할 순서를, 최주용 강사와는 부트캠프에서 학습 기록을 관리하는 방법을 논의했습니다.</p>
       <div class="learning-story">
         <article class="evidence-card">
@@ -508,6 +608,7 @@
           <figcaption>Starting scene of the MuJoCo two-arm cube transfer environment · <a href="courses/pat-me-on-the-back.html">Read the simulator guide</a></figcaption>
         </figure>
       </div>
+      <img class="pitch-art" src="assets/brand/deck-11-sim-to-real.svg" alt="" width="720" height="300" loading="lazy" decoding="async">
       <p>On November 12, we spoke with Beomsu Kim about how to sequence practice for robotics beginners and with Juyong Choi about managing learning records in a bootcamp.</p>
       <div class="learning-story">
         <article class="evidence-card">
@@ -560,6 +661,7 @@
     <path d="M60 40 C 260 6, 360 6, 460 30 S 700 54, 840 16" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="7 7"/>
     <circle cx="60" cy="40" r="9" fill="var(--red)"/><circle cx="460" cy="30" r="9" fill="var(--blue)"/><circle cx="840" cy="16" r="9" fill="var(--gold)"/>
   </svg>
+  <p><a href="courses/#/m0"><span data-copy-lang="ko">미션 0 · 설치와 첫 시뮬레이션</span><span data-copy-lang="en">Mission 0 · Setup and first simulation</span></a> · <a href="courses/ground-school.html"><span data-copy-lang="ko">기초 개념과 문제 해결 가이드</span><span data-copy-lang="en">Concepts and troubleshooting guide</span></a></p>
   <div class="levels">
     <a class="lvl" style="--c:var(--red)" href="courses/#/m1">
       <div class="num">1</div><img class="glyph" src="assets/brand/mission-1-pat.svg" alt="어깨 위로 굽어 올라가는 로봇팔" data-en-alt="An arm arcing over toward a shoulder"><div class="meta"><span data-copy-lang="ko">입문 · 약 1시간</span><span data-copy-lang="en">BEGINNER · ~1h</span></div><h3><span data-copy-lang="ko">등을 토닥이는 로봇팔</span><span data-copy-lang="en">Pat me on the back</span></h3>
@@ -582,7 +684,104 @@
   </div>
 </div></section>
 
-<section id="labs"><div class="wrap field-story" id="roadmap">
+<section id="team" class="pitch-section"><div class="wrap">
+  <h2><span data-copy-lang="ko">과제를 설계한 경험과 채용 경험을 합칩니다</span><span data-copy-lang="en">The team brings task design and hiring together</span></h2>
+  <p><span data-copy-lang="ko">팀은 대전 수업에서 과제를 설계하고 학습자의 풀이를 검토해 왔습니다. 여기에 엔지니어를 채용해 본 경험을 더해, 제조사가 면접 전에 확인할 수행 기록을 설계합니다.</span><span data-copy-lang="en">We have designed assignments and reviewed learners’ work in Daejeon. We bring that together with engineering hiring experience to design a work record a manufacturer can review before an interview.</span></p>
+  <div class="pitch-cards">
+    <article class="evidence-card"><img class="pitch-portrait" src="assets/brand/face-jungmin.png" alt="" width="76" height="76" loading="lazy"><h3><span data-copy-lang="ko">홍정민 · 대표</span><span data-copy-lang="en">Jungmin Hong · CEO</span></h3>
+      <p><span data-copy-lang="ko">SKT K-디지털 트레이닝 강사로 실습 과제와 피드백을 운영합니다. 업스테이지에서는 고객사에 AI를 적용하는 제품 엔지니어로 일했습니다.</span><span data-copy-lang="en">Teaches on SKT’s K-Digital Training program and runs practical assignments and feedback. Previously deployed AI for customers as a product engineer at Upstage.</span></p>
+    </article>
+    <article class="evidence-card"><img class="pitch-portrait" src="assets/brand/face-gichan.png" alt="" width="76" height="76" loading="lazy"><h3><span data-copy-lang="ko">이기찬 · 제품 책임자</span><span data-copy-lang="en">Gichan Lee · CPO</span></h3>
+      <p><span data-copy-lang="ko">AI 도입 엔지니어를 채용한 경험과 산업공학 배경으로 평가 항목을 설계합니다. FPT 소프트웨어 코리아에서 베트남 팀과 임베디드 개발을 경험했습니다.</span><span data-copy-lang="en">Brings experience hiring AI deployment engineers and an industrial engineering background to assessment design. Worked in embedded development with FPT Software Korea and its Vietnam team.</span></p>
+    </article>
+  </div>
+  <p class="pitch-jumps"><a href="https://futurereadycampus.com/about.html"><span data-copy-lang="ko">창업팀 소개</span><span data-copy-lang="en">Meet the founders</span></a></p>
+</div></section>
+
+<section id="competitors" class="pitch-section"><div class="wrap">
+  <h2><span data-copy-lang="ko">다른 채용 서비스는 무엇을 평가하나요?</span><span data-copy-lang="en">How do other hiring services assess candidates?</span></h2>
+  <div class="pitch-split"><p><span data-copy-lang="ko">코드, 기업 과제, 실시간 면접은 각각 다른 정보를 보여줍니다. 피지컬 스파크가 검증할 것은 로봇이 실제로 어떻게 움직였고 지원자가 실패를 어떻게 다뤘는지입니다.</span><span data-copy-lang="en">Code, projects and live interviews each reveal something different. We plan to test what manufacturers learn from how a robot moves and how candidates respond when it fails.</span></p>
+    <img class="pitch-art" src="assets/brand/s19-crowded-board.svg" alt="" width="720" height="300" loading="lazy" decoding="async"></div>
+  <table class="pitch-table"><thead><tr><th scope="col"><span data-copy-lang="ko">서비스</span><span data-copy-lang="en">Service</span></th><th scope="col"><span data-copy-lang="ko">평가 방식</span><span data-copy-lang="en">Assessment method</span></th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="https://www.grepp.co/"><span data-copy-lang="ko">그렙·프로그래머스</span><span data-copy-lang="en">Grepp / Programmers</span></a></th><td><span data-copy-lang="ko">온라인으로 코딩과 직무 역량을 평가합니다.</span><span data-copy-lang="en">Online coding tests and job skill assessments.</span></td></tr>
+    <tr><th scope="row"><a href="https://hackathon.jocodingax.ai/"><span data-copy-lang="ko">AX 인재전쟁</span><span data-copy-lang="en">AX Talent War</span></a></th><td><span data-copy-lang="ko">채용 기업이 출제한 업무 문제를 참가자가 AI로 해결합니다. 주최 측이 공개한 1기 최종 지원자는 5,333명 이상입니다.</span><span data-copy-lang="en">Candidates use AI to solve problems set by hiring companies. The organizer reported at least 5,333 final applicants for the first edition.</span></td></tr>
+    <tr><th scope="row"><a href="https://karat.com/candidate-experience"><span data-copy-lang="ko">Karat</span><span data-copy-lang="en">Karat</span></a></th><td><span data-copy-lang="ko">전문 면접관이 실시간 기술 면접을 진행하고 영상과 결과를 기업에 전달합니다.</span><span data-copy-lang="en">Interview engineers run live technical interviews and send the recording and summary to recruiters.</span></td></tr>
+    <tr><th scope="row"><span data-copy-lang="ko">피지컬 스파크 · 검증 계획</span><span data-copy-lang="en">Physical Spark · Planned pilot</span></th><td><span data-copy-lang="ko">같은 로봇 과제의 실행·실패·재시도 영상과 평가 기준을 함께 제공합니다.</span><span data-copy-lang="en">Pairs the criteria with videos that show execution, failures and retries on the same robotics task.</span></td></tr>
+  </tbody></table>
+</div></section>
+
+<section id="market" class="pitch-section"><div class="wrap">
+  <h2><span data-copy-lang="ko">한국에서 어느 정도의 시장을 보고 있나요?</span><span data-copy-lang="en">How large could the initial market be in Korea?</span></h2>
+  <div class="pitch-split"><p><span data-copy-lang="ko">발표 덱의 사업 추정입니다. 위에서부터 전체 관련 지출, 로봇 기업 채용으로 좁힌 시장, 초기 운영 목표입니다.</span><span data-copy-lang="en">These are estimates from the pitch deck, moving from total relevant spending to robotics recruitment and then the initial operating target.</span></p>
+    <img class="pitch-art" src="assets/brand/s20-three-circles.svg" alt="" width="720" height="300" loading="lazy" decoding="async"></div>
+  <div class="pitch-cards">
+    <article class="evidence-card pitch-market-card"><h3><span data-copy-lang="ko">전체 시장 · 연간 추정</span><span data-copy-lang="en">Total market · Annual estimate</span></h3>
+      <p class="pitch-money"><span data-copy-lang="ko">9억 5천만 달러</span><span data-copy-lang="en">$950M</span></p><p><span data-copy-lang="ko">한국 공공 AI 교육과 채용 수수료 지출을 합산한 덱의 추정치입니다.</span><span data-copy-lang="en">The deck estimates combined spending on public AI training and recruitment fees in Korea.</span></p>
+    </article>
+    <article class="evidence-card pitch-market-card"><h3><span data-copy-lang="ko">우선 접근 시장 · 연간 추정</span><span data-copy-lang="en">Addressable segment · Annual estimate</span></h3>
+      <p class="pitch-money"><span data-copy-lang="ko">2,360만 달러</span><span data-copy-lang="en">$23.6M</span></p><p><span data-copy-lang="ko">로봇 기업 2,509곳이 연 2명씩 채용하고 1명당 약 4,700달러를 지불한다고 가정했습니다.</span><span data-copy-lang="en">Assumes 2,509 robotics firms, two hires per year each, and about $4,700 per hire.</span></p>
+    </article>
+    <article class="evidence-card pitch-market-card"><h3><span data-copy-lang="ko">초기 운영 · 매출 목표</span><span data-copy-lang="en">Early operations · Revenue target</span></h3>
+      <p class="pitch-money"><span data-copy-lang="ko">12만 6천 달러</span><span data-copy-lang="en">$126K</span></p><p><span data-copy-lang="ko">첫 시즌을 중심으로 잡은 교육과 채용 합산 목표입니다.</span><span data-copy-lang="en">Combined training and hiring revenue target centered on the first season.</span></p>
+    </article>
+  </div>
+  <p class="pitch-note"><a href="deck.html"><span data-copy-lang="ko">발표 덱의 산식 보기</span><span data-copy-lang="en">See the deck’s estimates</span></a> · <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18833"><span data-copy-lang="ko">고용노동부 AI 캠퍼스 예산 계획 · 연간 약 1,300억 원</span><span data-copy-lang="en">AI Campus budget plan · about ₩130 billion annually</span></a></p>
+</div></section>
+
+<section id="business-model" class="pitch-section"><div class="wrap">
+  <h2><span data-copy-lang="ko">채용 성사 수수료와 교육 운영비로 매출을 만듭니다</span><span data-copy-lang="en">Revenue from successful hires and training contracts</span></h2>
+  <p><span data-copy-lang="ko">첫 수익원으로 제조사의 채용 성과 수수료를 검증합니다. 기업이 과제와 기준을 정하는 단계에서 시작해, 최종 채용까지 따라갑니다.</span><span data-copy-lang="en">Our first proposed revenue stream is a success fee paid by the manufacturer. The process starts with defining a task and runs through to a confirmed hire.</span></p>
+  <ol class="loop">
+    <li class="step"><h3><span data-copy-lang="ko">채용 수요 확인</span><span data-copy-lang="en">Qualify the opening</span></h3>
+      <p><span data-copy-lang="ko">기업과 포지션, 채용 인원, 현장에서 맡길 작업을 합의합니다. 부품 위치 변화나 실패 후 복구처럼 면접 전에 보고 싶은 기준을 정합니다.</span><span data-copy-lang="en">Agree on the role, headcount, task and criteria with the manufacturer before running the pilot.</span></p></li>
+    <li class="step"><h3><span data-copy-lang="ko">과제와 후보 검토</span><span data-copy-lang="en">Run the task and review candidates</span></h3>
+      <p><span data-copy-lang="ko">참가자가 같은 과제를 수행합니다. 기업에는 공유에 동의한 후보자의 영상과 기준별 평가 기록을 전달합니다.</span><span data-copy-lang="en">Candidates work on the same task. The employer receives criteria-based records and videos that candidates agreed to share.</span></p></li>
+    <li class="step"><h3><span data-copy-lang="ko">면접과 입사 확인</span><span data-copy-lang="en">Interview and confirm the hire</span></h3>
+      <p><span data-copy-lang="ko">기업이 면접과 채용을 결정합니다. 입사가 확인되면 사전에 합의한 조건에 따라 기업에 성과 수수료를 청구하는 모델을 검증합니다.</span><span data-copy-lang="en">The employer makes the interview and hiring decisions. The proposed model charges an agreed employer fee after confirming the hire.</span></p></li>
+  </ol>
+  <div class="pitch-cards">
+    <article class="evidence-card"><h3><svg class="pitch-icon" aria-hidden="true"><use href="assets/brand/pitch-icons.svg#i-fac"></use></svg><span data-copy-lang="ko">제조사 · 채용 성과 수수료</span><span data-copy-lang="en">Manufacturers · Success fee</span></h3>
+      <p><span data-copy-lang="ko">덱의 가정은 첫해 연봉의 <b>10%</b>입니다. 연봉 7,000만 원이면 입사 1명당 700만 원, 3명이면 2,100만 원입니다. 수수료율과 지급 의사는 파일럿에서 검증합니다.</span><span data-copy-lang="en">The deck models a fee of <b>10%</b> of first-year salary. At ₩70 million per hire, one hire would yield ₩7 million and three would yield ₩21 million. We plan to test the rate and willingness to pay in the pilot.</span></p>
+    </article>
+    <article class="evidence-card"><h3><svg class="pitch-icon" aria-hidden="true"><use href="assets/brand/pitch-icons.svg#i-worker"></use></svg><span data-copy-lang="ko">공공 직업훈련 · 과정 운영비</span><span data-copy-lang="en">Public workforce training · Program funding</span></h3>
+      <p><span data-copy-lang="ko">정부나 승인된 훈련기관과 30명 과정의 위탁 운영을 추진합니다. 덱은 과정당 <b>4만 3천 달러</b>를 가정했습니다. 선정과 계약이 체결된 과정에만 적용하는 별도 수익원입니다.</span><span data-copy-lang="en">We plan to pursue funding or a delivery contract for a 30-person program with a public body or an approved training provider. The deck models <b>$43,000 per cohort</b>, conditional on award and contract.</span></p>
+    </article>
+  </div>
+  <h3><span data-copy-lang="ko">실제 채용 서비스의 비교 기준</span><span data-copy-lang="en">Benchmarks from existing hiring services</span></h3>
+  <ul class="pitch-benchmarks">
+    <li><span data-copy-lang="ko">원티드 기업 가이드는 채용 확정 시 합격자 연봉의 <b>7%</b>(부가세 별도)를 안내합니다. <a href="https://help.wanted.co.kr/hc/ko/articles/60557039570073">원티드 이용 가이드</a></span><span data-copy-lang="en">Wanted’s employer guide lists a <b>7%</b> fee on the hired candidate’s annual salary, excluding VAT. <a href="https://help.wanted.co.kr/hc/ko/articles/60557039570073">Wanted hiring guide</a></span></li>
+    <li><span data-copy-lang="ko">Karat의 60분 기술 면접은 기업에 녹화 영상과 평가 요약을 보냅니다. <a href="https://karat.com/candidate-experience">Karat 면접 운영 안내</a></span><span data-copy-lang="en">Karat’s 60-minute technical interview gives the recruiter a recording and a performance summary. <a href="https://karat.com/candidate-experience">Karat interview guide</a></span></li>
+    <li><span data-copy-lang="ko">고용노동부의 2026년 AI 캠퍼스 발표에는 SK AX·CJ올리브·KG ICT의 서류전형 면제, 인턴십 등 채용 연계 사례가 나옵니다. <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19240">운영기관 선정 발표</a></span><span data-copy-lang="en">Korea’s 2026 AI Campus announcement lists hiring routes from SK AX, CJ Olive and KG ICT, including screening waivers and internships. <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19240">Ministry program announcement</a></span></li>
+  </ul>
+  <p class="pitch-note"><span data-copy-lang="ko">위 금액은 사업 가정입니다. 실제 과금 전 계약과 <a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=286819">직업소개 관련 요건</a>을 확인합니다.</span><span data-copy-lang="en">These amounts are planning assumptions. Contracts and <a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=286819">applicable employment placement requirements</a> will be reviewed before charging.</span></p>
+</div></section>
+
+<section id="roadmap" class="pitch-section"><div class="wrap">
+  <h2><span data-copy-lang="ko">첫 제조사 한 곳에서 시즌을 시작합니다</span><span data-copy-lang="en">Start with one manufacturer</span></h2>
+  <div class="pitch-split"><p><span data-copy-lang="ko">첫 검증은 제조사 한 곳과 과제를 정하는 일입니다. 이후 참가자 30명이 2주간 도전하는 시즌을 열고, 참여 기업 3곳 이상을 목표로 합니다.</span><span data-copy-lang="en">The first pilot starts by defining a task with one manufacturer. The next target is a two-week season for 30 participants, with at least three participating employers.</span></p>
+    <img class="pitch-art" src="assets/brand/s21-referral-chain.svg" alt="" width="720" height="300" loading="lazy" decoding="async"></div>
+  <p><span data-copy-lang="ko">첫 시즌에는 과제 완주율, 동료 검토에 걸린 시간, 추천된 후보 중 면접을 요청받은 비율, 실제 입사 건수를 기록합니다. 기업에는 평소보다 면접 준비 시간이 줄었는지와 평가 기록에 비용을 지불할 의사가 있는지 묻겠습니다.</span><span data-copy-lang="en">The first season will track completion rates, review turnaround, the share of referred candidates invited to interview, and confirmed hires. We will ask employers whether the work records saved preparation time and whether they are willing to pay for the service.</span></p>
+</div></section>
+
+<section id="expansion" class="pitch-section"><div class="wrap">
+  <h2><span data-copy-lang="ko">한국 제조 현장에서 검증한 뒤 해외로</span><span data-copy-lang="en">Validate in Korean factories, then expand</span></h2>
+  <div class="pitch-split"><p><span data-copy-lang="ko">한국에서 현장 과제와 채용 연계가 작동하는지 먼저 확인합니다. 이후 한국 제조사가 진출한 지역을 따라 같은 평가 방식이 통하는지 시험합니다.</span><span data-copy-lang="en">First we plan to validate the task and hiring process in Korea. Then we plan to test the same approach where Korean manufacturers operate abroad.</span></p>
+    <img class="pitch-art" src="assets/brand/deck-15-route.svg" alt="" width="720" height="300" loading="lazy" decoding="async"></div>
+  <div class="pitch-cards">
+    <article class="evidence-card"><h3><svg class="pitch-icon" aria-hidden="true"><use href="assets/brand/pitch-icons.svg#i-fac"></use></svg><span data-copy-lang="ko">한국 · 첫 시즌 검증</span><span data-copy-lang="en">Korea · Validate the first season</span></h3>
+      <p><span data-copy-lang="ko">국내 제조사와 평가 기준과 채용 연결을 검증하고, 공공 훈련과 연결할 수 있는지 살핍니다.</span><span data-copy-lang="en">Validate assessment and hiring with manufacturers and test how public training can support a cohort.</span></p>
+    </article>
+    <article class="evidence-card"><h3><svg class="pitch-icon" aria-hidden="true"><use href="assets/brand/pitch-icons.svg#i-arm"></use></svg><span data-copy-lang="ko">베트남 · 한국 제조사와 현지 검증</span><span data-copy-lang="en">Vietnam · Follow Korean manufacturers</span></h3>
+      <p><span data-copy-lang="ko">한국 제조사의 현지 공장을 대상으로 과제를 적용할 수 있는지 확인합니다. 덱은 2027년 1분기 방문을 목표로 잡았습니다.</span><span data-copy-lang="en">Explore a pilot with the local factories of Korean manufacturers. The deck sets a visit goal for Q1 2027.</span></p>
+    </article>
+    <article class="evidence-card"><h3><svg class="pitch-icon" aria-hidden="true"><use href="assets/brand/pitch-icons.svg#globe"></use></svg><span data-copy-lang="ko">미국 · 기업 수익 가정 검증</span><span data-copy-lang="en">United States · Test employer revenue</span></h3>
+      <p><span data-copy-lang="ko">기업 채용 수익만으로 운영할 수 있는지, 현지에서 어떤 평가 자료와 가격을 받아들이는지 확인합니다.</span><span data-copy-lang="en">Test whether employer revenue can support the service and what local buyers will accept in assessments and pricing.</span></p>
+    </article>
+  </div>
+</div></section>
+
+<section id="labs"><div class="wrap field-story">
   <div data-copy-lang="ko">
     <h2>다음 검증은 제조사의 작업 하나에서 시작합니다</h2>
     <p>현장에서 엔지니어에게 맡기고 싶은 작업 하나를 알려주세요. 먼저 작업 조건과 평가 기준을 정해 시뮬레이터에서 시도하고, 이어 같은 과제를 실제 장비에서 시험하려 합니다.</p>
