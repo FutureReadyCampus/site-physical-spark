@@ -115,6 +115,19 @@
   .evidence-media figcaption{margin-top:5px; font-size:12px; line-height:1.4; color:#6e5e48;}
   @media (max-width:760px){.learning-story{grid-template-columns:minmax(0,1fr);}}
 
+  .field-story{max-width:820px;}
+  .field-story h2{margin:0 0 22px; font-size:clamp(26px,4vw,40px); line-height:1.28; word-break:keep-all;}
+  .field-story h3{margin:28px 0 8px; font-size:clamp(19px,2.5vw,24px); line-height:1.35; word-break:keep-all;}
+  .field-story p{margin:0 0 12px; word-break:keep-all; overflow-wrap:anywhere;}
+  .field-story ul{margin:0 0 16px; padding-left:1.35em;}
+  .field-story li{margin:6px 0;}
+  .field-story a{color:#a83226; text-decoration:underline; text-underline-offset:.18em;}
+  .simulation-shots{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:20px 0;}
+  .field-story figure{margin:0;}
+  @media (max-width:600px){.simulation-shots{grid-template-columns:minmax(0,1fr);}}
+  .field-story figure img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px;}
+  .field-story figcaption{margin-top:8px; color:#6e5e48; font-size:13px;}
+
   /* mini-game */
   .game-card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; box-shadow:0 12px 34px var(--shadow);}
   #game{width:100%; height:auto; aspect-ratio:16/9; display:block; border-radius:11px; background:#f4b21a; cursor:pointer; touch-action:none;}
@@ -429,6 +442,76 @@
         </article>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="field-story">
+  <div class="wrap field-story">
+    <article lang="ko" data-copy-lang="ko">
+      <h2>로봇을 기다리는 동안, 실력을 기르는 방법을 다듬었습니다</h2>
+
+      <h3>과제를 만드는 일에서, 판단을 남기는 일로</h3>
+      <p>처음엔 로봇을 배울 과제에 집중했습니다. 창업 멘토링에서는 채용 담당자가 현장에 보낼 사람의 역량을 어떻게 알아볼지 먼저 생각해 보자는 의견을 들었습니다. 그래서 홈페이지의 첫 질문을 바꿨습니다. 우리 공장에 로봇을 도입할 사람이라면, 어떤 일을 어떻게 해봤는지 먼저 볼 수 있을까요?</p>
+
+      <h3>처음엔 무엇부터 배워야 할지 물었습니다</h3>
+      <p>대전의 에이전틱 AI 수업에서 처음 만난 학습자들은 자격증이 필요한지, 기본기가 무엇인지, AI를 자기 과제에 어떻게 쓸지 물었습니다. 1:1 멘토링에서 만들고 싶은 결과와 당장 막힌 지점을 짚었습니다. 학습 플랫폼에서는 오늘의 미션을 열고, 필요한 파이썬·네트워크·보안 자동화 실습으로 돌아가 다시 시도했습니다.</p>
+      <p>동료 학습에서는 각자 만든 것을 실행해 보이고, 달라진 점과 다음에 바꿀 것을 설명했습니다. 한 학습자가 게임의 두 버전을 보여줬을 때, 동료는 일시정지가 쉬워진 점을 짚었습니다. 이어 둘은 난이도에 맞춰 배경과 진행 속도를 어떻게 바꿀지 의논했습니다. 외부 AX 과제에 도전한 학습자들을 보며, 우리도 구현하고 고치는 개발 실습을 더 보강하기로 했습니다.</p>
+
+      <h3>직접 만들고 설명할 때 세 가지 사고를 연습합니다</h3>
+      <ul>
+        <li><strong>비판적 사고.</strong> AI가 내놓은 답을 실행해 보고, 그 답을 뒷받침하는 근거를 확인합니다.</li>
+        <li><strong>컴퓨팅 사고.</strong> 큰 과제를 작게 나누고, 어디서 예상과 달라졌는지 한 단계씩 확인합니다.</li>
+        <li><strong>확률적 사고.</strong> 가능한 설명들을 비교하고, 새로운 증거가 생기면 처음 생각한 원인을 바꿉니다.</li>
+      </ul>
+
+      <h3>다음 실험은 시뮬레이션에서 시작합니다</h3>
+      <p>마이크로덕 실물을 기다리는 동안 에이전틱 AI 수업에서 익힌 방식을 로봇 과제에도 적용하려 합니다. 노트북에서 할 수 있는 로봇팔 미션을 공개했고, 부품 출력 요청을 순서대로 처리할 웹 서비스도 개발 중입니다.</p>
+      <div class="simulation-shots">
+        <figure>
+          <a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator"><img src="assets/learn-evidence/microduck-simulator.webp" alt="공식 무조코 시뮬레이터에서 실행한 가상 마이크로덕" loading="lazy" decoding="async" width="960" height="601"></a>
+          <figcaption>폴렌 로보틱스의 브라우저용 무조코 시뮬레이터 실행 화면 · <a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator">공식 시뮬레이터 열기</a></figcaption>
+        </figure>
+        <figure>
+          <a href="courses/pat-me-on-the-back.html"><img src="assets/learn-evidence/aloha-simulator.webp" alt="양팔 로봇 앞에 작은 블록이 놓인 무조코 초기 화면" loading="lazy" decoding="async" width="640" height="480"></a>
+          <figcaption>무조코 양팔 로봇의 큐브 옮기기 실습 환경 · <a href="courses/pat-me-on-the-back.html">시뮬레이터 실습 안내</a></figcaption>
+        </figure>
+      </div>
+      <p>예를 들어 로봇팔이 물체를 옮기다 떨어뜨리면, 어디서 놓쳤는지와 다음에 무엇을 바꿨는지를 남깁니다. 제조사와 과제 조건을 함께 정하고, 담당자가 그 기록에서 실제 면접 질문을 만들 수 있는지 확인하려 합니다.</p>
+      <p><a href="courses/#/m2">물체 집어 옮기기 미션 보기</a> · <a href="#labs">제조 현장 과제 함께 정하기</a></p>
+    </article>
+
+    <article lang="en" data-copy-lang="en">
+      <h2>While waiting for the robot, we refined how learners build their skills</h2>
+
+      <h3>From designing tasks to documenting decisions</h3>
+      <p>We started with tasks for learning robotics. A startup mentor asked us to first consider how a hiring manager would assess someone they might put on a factory floor. That changed the question at the top of this site. When hiring a robotics engineer, what can we see about the work they tried and the decisions they made?</p>
+
+      <h3>Learners started by asking what to learn first</h3>
+      <p>In our agentic AI classes in Daejeon, learners asked whether they needed a certification, what foundations mattered, and how to use AI in their own projects. In one-to-one mentoring, we identified the result they wanted and where they were stuck. On our learning platform, they could open the daily mission, revisit Python, networking, or security automation exercises, and try again.</p>
+      <p>In peer sessions, learners ran what they built and explained what had changed. When one learner showed two versions of a game, a peer noticed that pausing was easier. They then discussed how the backdrop and game speed could vary by difficulty. Watching learners tackle an external AI challenge also led us to plan more hands-on development and debugging practice.</p>
+
+      <h3>Building and explaining gives learners three ways to think</h3>
+      <ul>
+        <li><strong>Critical thinking.</strong> Run what AI suggests and check the evidence behind the answer.</li>
+        <li><strong>Computational thinking.</strong> Break the task into steps and find where the result diverges from expectations.</li>
+        <li><strong>Probabilistic thinking.</strong> Compare possible explanations and change your mind when new evidence comes in.</li>
+      </ul>
+
+      <h3>The next experiment starts in simulation</h3>
+      <p>While waiting for the Microduck hardware, we plan to apply the approach from our agentic AI classes to robotics. We've published robot arm missions that run on a laptop and are developing a web app to queue requests for printed parts.</p>
+      <div class="simulation-shots">
+        <figure>
+          <a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator"><img src="assets/learn-evidence/microduck-simulator.webp" alt="A virtual Microduck running in the official MuJoCo simulator" loading="lazy" decoding="async" width="960" height="601"></a>
+          <figcaption>Pollen Robotics' browser-based MuJoCo simulator in action · <a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator">Open the official simulator</a></figcaption>
+        </figure>
+        <figure>
+          <a href="courses/pat-me-on-the-back.html"><img src="assets/learn-evidence/aloha-simulator.webp" alt="Two simulated arms facing a small cube in MuJoCo" loading="lazy" decoding="async" width="640" height="480"></a>
+          <figcaption>Starting scene of the MuJoCo two-arm cube transfer environment · <a href="courses/pat-me-on-the-back.html">Read the simulator guide</a></figcaption>
+        </figure>
+      </div>
+      <p>If an arm drops an object while moving it, for example, we want to record where it went wrong and what changed on the next attempt. We plan to agree on task conditions with a manufacturer and see whether the person reviewing the record can turn it into a useful interview question.</p>
+      <p><a href="courses/#/m2">Try the pick-and-place mission</a> · <a href="#labs">Help define a shop-floor task</a></p>
+    </article>
   </div>
 </section>
 
