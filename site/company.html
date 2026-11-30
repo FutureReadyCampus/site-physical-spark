@@ -1,450 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Physical Spark — we find Physical AI engineers by making them</title>
-<meta name="description" content="Companies cannot hire the engineers who put AI on a factory floor, because there is no history to check. We make them, grade them on video, and are paid when one gets hired.">
+<title>피지컬 스파크 · 회사 소개</title>
+<meta name="description" content="개발자가 로봇 과제로 실력을 쌓고, 제조사가 그 기록으로 후보를 살펴볼 수 있는 방법을 만듭니다.">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://physical-spark.com/company.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Physical Spark">
-<meta property="og:title" content="Physical Spark — we find Physical AI engineers by making them">
-<meta property="og:description" content="Companies cannot hire the engineers who put AI on a factory floor, because there is no history to check. We make them, grade them on video, and are paid when one gets hired.">
+<meta property="og:title" content="피지컬 스파크 · 회사 소개">
+<meta property="og:description" content="개발자가 로봇 과제로 실력을 쌓고, 제조사가 그 기록으로 후보를 살펴볼 수 있는 방법을 만듭니다.">
 <meta property="og:url" content="https://physical-spark.com/company.html">
 <meta property="og:image" content="https://physical-spark.com/assets/hero-rally-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Physical Spark — we find Physical AI engineers by making them">
-<meta name="twitter:description" content="Companies cannot hire the engineers who put AI on a factory floor, because there is no history to check. We make them, grade them on video, and are paid when one gets hired.">
+<meta name="twitter:title" content="피지컬 스파크 · 회사 소개">
+<meta name="twitter:description" content="개발자가 로봇 과제로 실력을 쌓고, 제조사가 그 기록으로 후보를 살펴볼 수 있는 방법을 만듭니다.">
 <meta name="twitter:image" content="https://physical-spark.com/assets/hero-rally-poster.jpg">
-<style>
-
-  /* palette inherited from site/index.html — one warm-light "Re-Volt" mood, no dark mode */
-  :root{
-    --bg:#fbf5e9; --bg2:#f5ecd8; --fg:#2b211a; --muted:#948468; --line:#e8dcc4; --card:#fffdf9;
-    --red:#e0442e; --gold:#e6a413; --blue:#2f6fd0; --teal:#0e9a89; --amber:#f4b21a;
-    --accent:#e0442e; --shadow:rgba(120,80,20,.18);
+<script>
+  if (new URLSearchParams(location.search).get('lang') === 'en') {
+    document.documentElement.lang = 'en';
+    document.title = 'Physical Spark · Company';
   }
+</script>
+<style>
+  html[lang="ko"] [data-copy-lang="en"],
+  html[lang="en"] [data-copy-lang="ko"]{display:none;}
+  :root{--bg:#fbf5e9; --fg:#2b211a; --muted:#695a43; --line:#e8dcc4; --red:#e0442e; --card:#fffdf9;}
   *{box-sizing:border-box;}
-  body{margin:0; background:var(--bg); color:var(--fg); line-height:1.65; overflow-x:hidden;
-    font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans","Apple SD Gothic Neo",sans-serif;}
-  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;}
-  a{color:var(--accent); text-decoration:none;}
-  a:hover{text-decoration:underline;}
-  .wrap{max-width:1060px; margin:0 auto; padding:0 22px;}
-  h2.sec{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin:0 0 8px;}
-  h3.lead{font-size:clamp(22px,4vw,34px); margin:0 0 20px; font-weight:800; letter-spacing:-.015em;}
-  section{padding:54px 0; border-top:1px solid var(--line);}
-  p{max-width:74ch;}
-
-  nav{position:sticky; top:0; z-index:20; backdrop-filter:blur(8px);
-    background:color-mix(in srgb,var(--bg) 84%,transparent); border-bottom:1px solid var(--line);}
-  nav .wrap{display:flex; align-items:center; gap:18px; height:54px;}
-  nav .brand{font-weight:900; letter-spacing:-.01em; text-transform:uppercase; font-size:15px; color:var(--fg);
-    display:flex; align-items:center; gap:8px;}
-  nav .brand img{height:24px; width:auto; display:block;}
-  nav .brand b{color:var(--red);}
-  nav .links{margin-left:auto; display:flex; gap:16px; align-items:center; flex-wrap:wrap;}
-  nav .links a{color:var(--muted); font-size:13px; font-weight:600;}
-  nav .links a:hover{color:var(--red); text-decoration:none;}
-  nav .links a.on{color:var(--red);}
-
-  header.hero{padding:64px 0 44px;}
-  .badge{display:inline-block; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--red);
-    border:1px solid var(--line); background:var(--card); border-radius:999px; padding:5px 14px; margin-bottom:20px;}
-  h1.title{margin:0; font-size:clamp(32px,6.4vw,60px); line-height:1.04; font-weight:900; letter-spacing:-.025em;}
-  h1.title em{font-style:normal; color:var(--red); text-shadow:0 3px 0 color-mix(in srgb,var(--red) 26%,transparent);}
-  .tag{margin:20px 0 0; max-width:70ch; color:var(--muted); font-size:clamp(15px,2.2vw,19px);}
-  .tag b{color:var(--fg);}
-
-  .fig{width:100%; height:auto; display:block; margin:26px 0 6px; max-width:760px;}
-  .figcap{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 8px;}
-
-  /* stat tiles — the right form for a handful of headline numbers */
-  .row{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:26px 0 0;}
-  .tile{background:var(--card); border:1px solid var(--line); border-top:3px solid var(--c,var(--red));
-    border-radius:15px; padding:16px 18px; box-shadow:0 6px 20px var(--shadow);}
-  .tile .big{font-weight:900; font-size:clamp(22px,3.2vw,30px); line-height:1.12; letter-spacing:-.02em;}
-  .tile .cap{font-size:13px; color:var(--muted); margin-top:5px;}
-  .tile .src{font-size:11px; color:var(--muted); margin-top:7px;}
-
-  /* country comparison */
-  .tbl{width:100%; overflow-x:auto; margin-top:24px;}
-  table{border-collapse:collapse; width:100%; min-width:720px; font-size:14px; background:var(--card);
-    border:1px solid var(--line); border-radius:14px; overflow:hidden;}
-  th,td{text-align:left; padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
-  thead th{background:var(--bg2); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);}
-  tbody th{font-weight:800; white-space:nowrap; width:150px; color:var(--fg);}
-  tr:last-child td, tr:last-child th{border-bottom:none;}
-  td b{color:var(--fg);}
-  .flag{font-size:16px; margin-right:5px;}
-
-  /* the correction callout — the credibility moment of this page */
-  .warn{margin-top:26px; background:var(--card); border:1px solid var(--line); border-left:6px solid var(--red);
-    border-radius:14px; padding:20px 22px; box-shadow:0 8px 26px var(--shadow);}
-  .warn h4{margin:0 0 8px; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--red);}
-  .warn p{margin:0 0 10px;}
-  .warn p:last-child{margin-bottom:0;}
-  .warn .strike{color:var(--muted); text-decoration:line-through;}
-
-  /* the ladder */
-  .rungs{list-style:none; margin:24px 0 0; padding:0; display:grid; gap:10px;}
-  .rungs li{background:var(--card); border:1px solid var(--line); border-left:5px solid var(--c);
-    border-radius:12px; padding:13px 16px; display:flex; gap:14px; align-items:baseline; flex-wrap:wrap;}
-  .rungs .n{font-weight:900; color:var(--c); min-width:22px;}
-  .rungs .t{font-weight:800; min-width:210px;}
-  .rungs .d{color:var(--muted); font-size:14px; flex:1; min-width:240px;}
-  .rungs .price{color:var(--fg); display:inline-block; margin-top:5px;}
-
-  .split2{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:24px;}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:18px 20px;
-    box-shadow:0 6px 20px var(--shadow);}
-  .card h4{margin:0 0 8px; font-size:16px; font-weight:800;}
-  .card ul{margin:0; padding-left:18px; color:var(--muted); font-size:14px;}
-  .card li{margin-bottom:5px;}
-
-  .srclist{font-size:13px; color:var(--muted); padding-left:18px;}
-  .srclist li{margin-bottom:7px;}
-
-  footer{border-top:1px solid var(--line); padding:26px 0 44px; color:var(--muted); font-size:13px;}
-  /* company page only — the three-layer model needs a "which layer" chip */
-  .layer{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:10.5px;
-    font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--c);
-    border:1px solid currentColor; border-radius:999px; padding:1px 8px; margin-left:8px;}
-  .who{margin-top:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px;}
-  .who .p{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:20px 22px;
-    box-shadow:0 6px 20px var(--shadow);}
-  .who .p .nm{font-size:18px; font-weight:900; letter-spacing:-.01em;}
-  .who .p .rl{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:11px;
-    letter-spacing:.14em; text-transform:uppercase; color:var(--red); margin:3px 0 10px;}
-  .who .p p{margin:0; color:var(--muted); font-size:14.5px;}
-  .who .p p b{color:var(--fg);}
-  .road{list-style:none; margin:24px 0 0; padding:0; border-left:2px solid var(--line);}
-  .road li{position:relative; padding:0 0 20px 22px;}
-  .road li::before{content:""; position:absolute; left:-7px; top:7px; width:12px; height:12px;
-    border-radius:50%; background:var(--bg); border:2px solid var(--c,var(--red));}
-  .road .st{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:11px;
-    font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--c,var(--red));}
-  .road .tx{display:block; margin-top:3px;}
-  .road .tx b{font-weight:800;}
-
-  /* reading-path cards, moved here from the landing page */
-  .readmap {display:grid; gap:12px;}
-  .rcard {position:relative; display:flex; gap:16px; align-items:flex-start; background:var(--card); border:1px solid var(--line);
-    border-left:5px solid var(--c); border-radius:14px; padding:16px 18px; box-shadow:0 6px 18px var(--shadow);
-    color:var(--fg); transition:transform .1s ease, box-shadow .2s;}
-  .rcard:hover {transform:translateY(-2px); box-shadow:0 12px 30px var(--shadow); border-left-color:var(--c);}
-  .rcard .rn {font-family:ui-monospace,monospace; font-size:26px; font-weight:900; color:var(--c); line-height:1; flex:0 0 auto; min-width:34px;}
-  .rcard .rbody {flex:1; min-width:0;}
-  .rcard h4 {margin:0 0 3px; font-size:17px; display:flex; align-items:baseline; gap:9px; flex-wrap:wrap;}
-  .rcard h4 a {color:var(--fg);}
-  .rcard h4 a::after {content:""; position:absolute; inset:0; border-radius:14px;}
-  .rcard:hover h4 a {color:var(--c);}
-  .rcard h4 .rmeta {font-family:ui-monospace,monospace; font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.08em;}
-  .rcard p {margin:0; color:var(--muted); font-size:14px;}
-  .rcard .rgo {color:var(--c); font-weight:800; font-size:20px; align-self:center; flex:0 0 auto;}
-  .rcard .sub-links {position:relative; z-index:1; margin-top:7px; font-size:12.5px;}
-  .rcard .sub-links a {color:var(--muted); font-weight:600; border-bottom:1px dashed var(--line);}
-  .rcard .sub-links a:hover {color:var(--c); border-color:var(--c);}
+  body{margin:0; background:var(--bg); color:var(--fg); font:1rem/1.65 system-ui,sans-serif;}
+  .wrap{max-width:960px; margin:0 auto; padding-inline:22px;}
+  a{color:#a53121;}
+  header.hero{padding:clamp(36px,7vw,78px) 0 34px;}
+  h1{max-width:16em; margin:0 0 16px; font-size:clamp(32px,5.7vw,60px); line-height:1.13; letter-spacing:-.03em;}
+  h1,h2{word-break:keep-all; overflow-wrap:anywhere;}
+  h2{margin:0 0 8px; font-size:clamp(22px,3.5vw,30px);}
+  p,ul{max-width:70ch; word-break:keep-all; overflow-wrap:anywhere;}
+  section{padding:28px 0; border-top:1px solid var(--line);}
+  .ps-nav-language{flex:0 0 auto; white-space:nowrap; font-size:13px; font-weight:700;}
+  @media (max-width:600px){
+    .ps-nav .ps-nav-in{display:grid; height:auto; min-height:76px; grid-template-columns:auto minmax(0,1fr) auto auto auto; gap:6px 10px; padding-block:7px;}
+    .ps-nav .ps-nav-links{grid-column:2 / 5;}
+    .ps-nav-cta{grid-row:2; grid-column:2; justify-self:end;}
+    .ps-nav-gh{grid-row:2; grid-column:3;}
+    .ps-nav-slot{grid-row:2; grid-column:4 / 6; justify-self:end;}
+    .ps-nav-language{grid-row:1; grid-column:5;}
+    html:root{scroll-padding-top:88px;}
+  }
 </style>
 </head>
 <body>
-
+<main>
 <header class="hero"><div class="wrap">
-  <span class="badge mono">Physical Spark · company</span>
-  <h1 class="title">We make <em>Physical AI</em><br>field engineers.</h1>
-  <p class="tag"><b>Physical Spark is where a Physical AI field engineer gets made — and proves it.</b>
-    Companies are hiring for this role right now and cannot tell candidates apart, because nobody has
-    ten years of a job that is two years old. Their workaround is the hackathon. We run that hackathon
-    permanently: robot-arm missions in a simulator, then on a real open-source arm, every attempt on
-    video and peer-reviewed. <b>The footage is what a hiring manager could not get any other way.</b></p>
-  <div class="row" style="margin-top:26px;">
-    <div class="tile" style="--c:var(--red)"><div class="big">A permanent hackathon.</div>
-      <div class="cap">Companies already run hackathons because they cannot tell these candidates
-        apart. We run one that never stops.</div></div>
-  </div>
+<h1><span data-copy-lang="ko">로봇 실습에서 면접에 쓸 수행 기록까지</span><span data-copy-lang="en">From robotics practice to interview evidence</span></h1>
+<p><span data-copy-lang="ko">피지컬 스파크는 제조 현장의 작업을 본뜬 로봇 과제를 만듭니다. 개발자는 공개 실습에서 로봇을 움직여 보고, 제조사는 앞으로 참가자의 수행 기록을 바탕으로 면접에서 확인할 점을 찾을 수 있습니다.</span><span data-copy-lang="en">Physical Spark builds robotics tasks modeled on shop-floor work. Developers can try the public missions today. In the proposed pilot, hiring managers will review work records to decide what to ask in interviews.</span></p>
+<p><span data-copy-lang="ko"><a href="courses/#/m0">첫 실습 해보기</a> · <a href="deck.html" target="_blank" rel="noopener">10분 발표 시작 (영어, 새 탭)</a></span><span data-copy-lang="en"><a href="courses/#/m0">Try the first mission</a> · <a href="deck.html" target="_blank" rel="noopener">Start the 10-minute pitch (new tab)</a></span></p>
 </div></header>
-
-<!-- ────────────────────────────────────────────────────────────── the gap ── -->
 <section id="gap"><div class="wrap">
-  <h2 class="sec">The gap</h2>
-  <h3 class="lead">Two sides, both stuck. Neither can reach the other.</h3>
-
-  <img class="fig" src="assets/brand/deck-8-crossing.svg"
-       alt="Real people stranded on one cliff edge and unfilled roles drawn as dashed outlines on the other, with a red arch spanning the gap between them">
-  <p class="figcap mono">left: people who want the work · right: roles nobody can fill · centre: nothing</p>
-
-  <div class="split2">
-    <div class="card">
-      <h4>Developers cannot cross</h4>
-      <p style="margin:0 0 10px; color:var(--muted); font-size:14.5px;">In February 2026 software
-        companies lost more than <b style="color:var(--fg)">$1 trillion</b> of market value in seven
-        days — the worst selloff in over a decade, on the fear that agents replace the products
-        companies used to buy. The work is moving from building a product to
-        <b style="color:var(--fg)">deploying one inside somebody else's building</b>.</p>
-      <p style="margin:0; color:var(--muted); font-size:14.5px;">That is a different job, and nothing
-        on a CV proves you can do it. The coding test cannot help: it measured exactly the part AI now
-        does for you.</p>
-    </div>
-    <div class="card">
-      <h4>Companies cannot hire</h4>
-      <p style="margin:0 0 10px; color:var(--muted); font-size:14.5px;">Plans to hire forward deployed
-        engineers went from <b style="color:var(--fg)">5–10% of companies to 70%</b> inside two quarters
-        (<a href="https://techcrunch.com/2026/07/30/forward-deployed-engineers-are-the-ai-industrys-latest-talent-obsession/" target="_blank" rel="noopener">TechCrunch, Jul 2026</a>).
-        The same reporting counts roughly <b style="color:var(--fg)">17,000</b> on the US market and about
-        <b style="color:var(--fg)">2,000</b> who can actually deliver.</p>
-      <p style="margin:0; color:var(--muted); font-size:14.5px;">And for the first time on record, AI
-        skills are the hardest thing on earth to hire — across
-        <b style="color:var(--fg)">39,063 employers in 41 countries</b>
-        (<a href="https://www.manpowergroup.com/en/news-releases/news/global-talent-shortage-reaches-turning-point-as-ai-skills-claim-top-spot" target="_blank" rel="noopener">ManpowerGroup 2026</a>).</p>
-    </div>
-  </div>
-
-  <div class="warn" style="border-left-color:var(--teal); margin-top:26px;">
-    <h4>And robotics has a second problem software does not</h4>
-    <p>To practise AI engineering you need an API key and a laptop; you can build something tonight. To
-      practise robotics you need hardware, somewhere to put it, and someone to tell you what to learn
-      first — and nobody grades your run, so you cannot tell whether you are improving.</p>
-    <p style="margin-bottom:0;">That is why developers do not cross. It is not nerve.
-      <b>There is no way in.</b> Building one is the product.</p>
-  </div>
-
-  <div class="row">
-    <div class="tile" style="--c:var(--muted)">
-      <div class="big">Now</div>
-      <div class="cap">the gap is <b>AI transformation</b>. Companies want engineers who can put a model
-        into a business, and run hackathons because a CV will not tell them who can.</div>
-    </div>
-    <div class="tile" style="--c:var(--red)">
-      <div class="big">Next year</div>
-      <div class="cap">the same gap, with <b>hardware</b> in it. Every shop floor is different, so even
-        two experienced candidates have experience that does not compare.</div>
-    </div>
-    <div class="tile" style="--c:var(--teal)">
-      <div class="big">Us</div>
-      <div class="cap">a hackathon that never ends. Every attempt recorded, so both sides can finally
-        see each other.</div>
-    </div>
-  </div>
+  <h2><span data-copy-lang="ko">누구를 위한 서비스인가요?</span><span data-copy-lang="en">Who is it for?</span></h2>
+  <p><span data-copy-lang="ko">개발자는 실물 장비를 구하기 전에 시뮬레이터에서 연습할 수 있습니다. 제조사는 지원자가 같은 과제에서 무엇을 보고 어떤 판단을 했는지 살펴볼 수 있는 방법을 함께 시험할 수 있습니다.</span><span data-copy-lang="en">Developers can practice in simulation before getting hardware. Manufacturers can help test whether a shared task shows what candidates noticed and how they made decisions.</span></p>
 </div></section>
-
-<!-- ────────────────────────────────────────────────────────────── why now ── -->
 <section id="why"><div class="wrap">
-  <h2 class="sec">Why now</h2>
-  <h3 class="lead">The market already admitted it cannot tell these people apart.</h3>
-  <div class="split2">
-    <div class="card">
-      <h4>The role arrived before the pipeline</h4>
-      <p style="margin:0 0 10px; color:var(--muted); font-size:14.5px;">Robot bodies got cheap and
-        <b style="color:var(--fg)">VLA</b> made them addressable in language. So companies started
-        hiring AI forward deployed engineers — and stalled, because nobody has ten years of a role
-        that is two years old. A CV cannot discriminate.</p>
-      <p style="margin:0; color:var(--muted); font-size:14.5px;">Their workaround is the
-        <b style="color:var(--fg)">hackathon</b>. We do not have to argue that hiring is broken here;
-        the hackathon is the industry saying so out loud.</p>
-    </div>
-    <div class="card">
-      <h4>Physical makes it harder, and Korea makes it urgent</h4>
-      <p style="margin:0 0 10px; color:var(--muted); font-size:14.5px;">Shop-floor hardware differs
-        everywhere, so two experienced candidates have experience that does not even compare. The
-        question stops being <em>where do I find one</em> and becomes
-        <b style="color:var(--fg)">how would I recognise one</b>.</p>
-      <p style="margin:0; color:var(--muted); font-size:14.5px;">Korea runs <b style="color:var(--fg)">1,220
-        robots per 10,000 manufacturing workers</b> — first in the world, four times the US
-        (<a href="https://ifr.org/" target="_blank" rel="noopener">IFR 2025</a>), with "first in Physical
-        AI by 2030" written into national policy. The testbed and the demand are in the same country.</p>
-    </div>
-  </div>
+  <h2><span data-copy-lang="ko">실습은 어디까지 준비됐나요?</span><span data-copy-lang="en">What is available?</span></h2>
+  <p><span data-copy-lang="ko">SO-101 로봇팔의 설치와 첫 시뮬레이션, 물체 집어 옮기기 등 미션 네 개를 공개했습니다. 실물 장비를 활용한 교육과 제조사 과제는 준비 중입니다. <a href="./#missions">로봇 실습 순서 보기</a></span><span data-copy-lang="en">Four public SO-101 robot-arm missions cover setup, a first run and tasks such as pick and place. Hardware lessons and a factory-defined task are in preparation. <a href="./?lang=en#missions">See the learning path</a></span></p>
 </div></section>
-
-<!-- ──────────────────────────────────────────────────────── business model ── -->
 <section id="model"><div class="wrap">
-  <h2 class="sec">Business model</h2>
-  <h3 class="lead">We find Physical AI engineers by making them.</h3>
-  <p style="margin:0 0 4px; color:var(--muted); max-width:70ch;">By the time we introduce somebody, the judgement has already happened — so what a company receives is not a CV and a phone call. A list of attempts, on video, graded by peers against criteria we write <b style="color:var(--fg)">with the
-    companies who will be doing the hiring</b>. Only one of the three layers below charges anybody.
-    The other two are what makes that one possible, and what comes after it.</p>
-
-  <ol class="rungs">
-    <li style="--c:var(--teal)"><span class="n mono">1</span>
-      <span class="t">The league<span class="layer">free · this is supply, not revenue</span></span>
-      <span class="d">Anyone can start tonight in the simulator, at no cost, and nothing stands between
-        a developer and their first run. The players grade each other, so the expensive part of
-        assessment is done by the people being assessed. Our only cost that grows with scale is
-        servers. A paid tier for people who want more is intended, and is not built.</span></li>
-    <li style="--c:var(--red)"><span class="n mono">2</span>
-      <span class="t">Placement<span class="layer">revenue now</span></span>
-      <span class="d">A manufacturer that cannot fill a role gets a shortlist of people whose work they
-        can already watch. We are paid <b style="color:var(--fg)">40% of first-year salary</b>, on
-        placement, only when somebody actually starts — double what an ordinary search firm takes,
-        because an ordinary search firm finds a person the market has already judged, and this market
-        has made no judgement at all. We build the course, run the season and produce the evidence,
-        which is the hire-train-deploy end of the business and prices at 40–60%. Either way it is a
-        hiring budget, already committed to a seat sitting empty, not a training budget that gets cut
-        in a bad year.</span></li>
-    <li style="--c:var(--blue)"><span class="n mono">3</span>
-      <span class="t">Assessment<span class="layer">the business we are building</span></span>
-      <span class="d">Once our ranking has been tested against real jobs, companies stop hiring us to
-        place and start paying to run the assessment themselves, priced per candidate. That is the
-        better business — it recurs, and it is priced like software rather than like a service — but it
-        needs hiring volume that does not exist yet. <b style="color:var(--fg)">Karat</b> built exactly
-        this in Seattle for software engineers and was worth $1.1B in 2021. Nobody has built it for the
-        people who deploy robots. The placements above are how we earn the right to.</span></li>
-  </ol>
-
-  <div class="warn" style="border-left-color:var(--teal);">
-    <h4>Why this is one business, not three</h4>
-    <p><b>The product is a person who can do the job.</b> Layer 1 is where that person turns up and
-      where the evidence about them gets made, which is why it has to be free — a toll at the door
-      shrinks the only thing that matters, which is how many people walk in. Layer 2 is the company
-      that needs one of them paying us once, at the moment they hire. Layer 3 is a company paying to
-      point the whole thing at a problem it already has.</p>
-    <p><b>And we do not decide alone what good looks like.</b> The marking criteria are written with
-      the companies who will be hiring, so the record is already in their language before they read it.
-      That is also why layer 3 cannot start on day one: you get to co-write a rubric once you have
-      something worth showing.</p>
-    <p style="margin-bottom:0;"><b>We are not a data company.</b> Every run leaves a dated, reviewed
-      video behind, and that archive is real and it compounds — but its job is to make the ranking
-      impossible to fake, not to be sold by the trajectory. Sell the footage and we are competing
-      with people who raised tens of millions to collect it. Sell the engineer and we are the only
-      ones doing it.</p>
-  </div>
-
-  <p style="margin-top:20px; color:var(--muted); font-size:13px;">Layer 1 is free, and layer 3 is not
-    priced here because it does not exist yet. The single number on this page — 40% of first-year
-    salary — sits inside the 40–60% band that hire-train-deploy and staffing businesses charge when
-    they carry the cost of producing the candidate, rather than the 15–25% an ordinary search firm
-    takes for finding one. Earlier
-    thinking on season pricing is kept on the
-    <a href="/docs#docs%2F02-market%2Fglobal-market.md">market page</a> as a record of first-season
-    numbers, not as a rate card.</p>
+  <h2><span data-copy-lang="ko">수익을 내려면 어떤 조건이 필요한가요?</span><span data-copy-lang="en">What would need to happen before we earn revenue?</span></h2>
+  <p><span data-copy-lang="ko">제조사와 과제 조건을 정하고, 공유에 동의한 참가자의 영상과 평가 기록을 면접 자료로 제공하는 방식을 시험합니다. 채용 수수료는 첫해 연봉의 10%를 가정합니다. 기업과 조건을 합의하고 입사가 확인될 때 적용하는 모델입니다. 공공 직업훈련은 별도로 과정 선정과 계약이 필요합니다. <a href="./#business-model">수익 가정 상세 보기</a></span><span data-copy-lang="en">We plan to agree on task criteria with a manufacturer and share consenting participants’ videos and assessments for interviews. The modeled success fee is 10% of first-year salary, conditional on agreed terms and a confirmed hire. Public training revenue depends on award and contract. <a href="./?lang=en#business-model">Read the revenue assumptions</a></span></p>
 </div></section>
-
-<!-- ───────────────────────────────────────────────────────────────── team ── -->
 <section id="team"><div class="wrap">
-  <h2 class="sec">Team</h2>
-  <h3 class="lead">Two people who have spent their careers on one question: can this person actually do the thing?</h3>
-
-  <div class="who">
-    <div class="p">
-      <div class="nm">Jungmin Hong</div>
-      <div class="rl">Chief Executive Officer</div>
-      <p>Has spent close to a decade turning hard technical subjects into something a working adult can
-        actually finish — writing the material, designing the assessment, and watching exactly where
-        people drop out. Currently a lead AI instructor at <b>Eduwill</b>, teaching AI at national scale.
-        Before that, an <b>AI Platform Engineer at Upstage</b>, Korea's document-AI unicorn, which is
-        where the requirements of the people <em>training</em> the models stopped being abstract.
-        Now runs that same loop on robot arms: design the mission, design the proof, watch the drop-off.</p>
-    </div>
-    <div class="p">
-      <div class="nm">Gichan Lee</div>
-      <div class="rl">Chief Product Officer</div>
-      <p>Owns what gets built and what gets cut — and is the customer in our own pitch. <b>Leads the AX
-        team at KIBA</b>, putting models into organisations that did not previously have any, and has
-        spent this year trying to hire exactly the engineer described above without success. Trained in
-        <b>industrial engineering</b>, which is the discipline of production lines and process rather
-        than of software — the side of this problem that most people building developer tools have
-        never worked on. Also builds the relationships the seasons run on: the labs, programs and
-        developer communities that turn a mission into a sponsored benchmark, and a benchmark into a
-        hiring pipeline.</p>
-    </div>
-  </div>
+  <h2><span data-copy-lang="ko">팀은 어떤 경험을 가져오나요?</span><span data-copy-lang="en">What experience does the team bring?</span></h2>
+  <p><span data-copy-lang="ko">홍정민은 대전 에이전틱 AI 수업에서 프로젝트 과제와 동료 피드백을 운영합니다. 이기찬은 학습 플랫폼을 만들고 실습을 지도했습니다. 엔지니어를 채용한 경험을 살려 평가에서 확인할 항목을 설계합니다. <a href="./#learning-to-hiring">수업에서 한 일 보기</a></span><span data-copy-lang="en">Jungmin Hong runs project assignments and peer feedback in the Daejeon agentic AI course. Gichan Lee built the learning platform and teaches hands-on classes. He brings engineering hiring experience to the design of assessment criteria. <a href="./?lang=en#learning-to-hiring">See the classroom evidence</a></span></p>
 </div></section>
-
-<!-- ────────────────────────────────────────────────────────────── roadmap ── -->
 <section id="roadmap"><div class="wrap">
-  <h2 class="sec">Roadmap</h2>
-  <h3 class="lead">Written as states, not dates.</h3>
-
-  <ul class="road">
-    <li style="--c:var(--red)"><span class="st">Now</span>
-      <span class="tx"><b>The loop runs end to end in simulation.</b> Missions are live, the board is
-        live, and anyone with a laptop can complete a run without owning a robot.</span></li>
-    <li style="--c:var(--gold)"><span class="st">Next</span>
-      <span class="tx"><b>Run upload and the peer-review gallery.</b> Every verified run leaves a dated,
-        watchable record with its peer review attached.</span></li>
-    <li style="--c:var(--teal)"><span class="st">Then</span>
-      <span class="tx"><b>Season one, run in the open.</b> The numbers we report are completion rate and
-        review throughput — the two that say whether the engine actually turns.</span></li>
-    <li style="--c:var(--blue)"><span class="st">After that</span>
-      <span class="tx"><b>The first lab-posted benchmark season.</b> An outside team defines the task;
-        the board attacks it. That is the first time layer 2 is a product and not a plan.</span></li>
-    <li style="--c:var(--muted)"><span class="st">The direction</span>
-      <span class="tx"><b>The board is where a robotics company looks first</b> — for the demonstrations
-        and for the person.</span></li>
-  </ul>
-
-  <div class="warn" style="margin-top:28px;">
-    <h4>What is shipped, and what is not</h4>
-    <p style="margin-bottom:0;">Everything above that is not shipped is written as an intention, not a
-      claim. What <em>is</em> shipped is linked: the <a href="/">landing page</a>, the
-      <a href="courses/">missions</a>, and the <a href="/docs#docs%2F02-market%2Fglobal-market.md">market analysis</a> with its
-      sources. We have no user numbers, no completion rates and no partnerships to report yet — when we do,
-      they will appear here with a date on them.</p>
-  </div>
+  <h2><span data-copy-lang="ko">다음은 제조사 한 곳과 과제 하나부터</span><span data-copy-lang="en">Next, one task with one manufacturer</span></h2>
+  <p><span data-copy-lang="ko">제조사가 실제로 맡길 작업을 하나 골라 평가 기준을 함께 정하려 합니다. 담당자가 기록을 보고 면접 질문을 만들 수 있는지 확인합니다. <a href="./#labs">현장 과제 제안하기</a></span><span data-copy-lang="en">We want to pick one real shop-floor task with a manufacturer and agree on assessment criteria. Then we will ask whether a reviewer can use the record to form an interview question. <a href="./?lang=en#labs">Suggest a factory task</a></span></p>
 </div></section>
-
-
-<!-- ─────────────────────────────────────────────── read the project ── -->
 <section id="read"><div class="wrap">
-  <h2 class="sec">Read the project</h2>
-  <h3 class="lead">Everything we know, in the order it makes sense.</h3>
-  <p style="color:var(--muted); max-width:640px; margin:-8px 0 24px; font-size:15px;">
-    Four stops, top to bottom, and you have the whole picture. Most take five to ten minutes.</p>
-
-  <div class="readmap">
-    <div class="rcard" style="--c:var(--red)">
-      <span class="rn">1</span>
-      <div class="rbody">
-        <h4><a href="/docs#docs%2F02-market%2Fglobal-market.md">Where this gets sold</a> <span class="rmeta">~8 min · market</span></h4>
-        <p>Who pays for this in Korea, the US and Singapore — three different engines, every figure sourced.
-          Including the place the standard advice turns out to be wrong.</p>
-      </div>
-      <span class="rgo">→</span>
-    </div>
-
-    <div class="rcard" style="--c:var(--gold)">
-      <span class="rn">2</span>
-      <div class="rbody">
-        <h4><a href="pitch.html">The 60-second pitch</a> <span class="rmeta">1 min · the whole thing</span></h4>
-        <p>Six beats, each with a time budget. The fastest complete version of the argument, built to be
-          read aloud rather than skimmed.</p>
-      </div>
-      <span class="rgo">→</span>
-    </div>
-
-    <div class="rcard" style="--c:var(--blue)">
-      <span class="rn">3</span>
-      <div class="rbody">
-        <h4><a href="courses/">Run a mission yourself</a> <span class="rmeta">hands-on · sim first</span></h4>
-        <p>Three robot-arm missions on a laptop simulator — no hardware needed to start. Progress saves as
-          you go.</p>
-        <div class="sub-links">Companion reads:
-          <a href="courses/ground-school.html">Ground Control</a> ·
-          <a href="courses/imitation-learning.html">Learning by Showing</a> ·
-          <a href="courses/study-map.html">Study Map</a></div>
-      </div>
-      <span class="rgo">→</span>
-    </div>
-
-    <div class="rcard" style="--c:var(--teal)">
-      <span class="rn">4</span>
-      <div class="rbody">
-        <h4><a href="/docs">The Playbook</a> <span class="rmeta">docs · research</span></h4>
-        <p>Product concept, market scans, field basics, decision records and lab notes on one board — the
-          working material behind every page above. New to robotics? Start at <b>knowledge/</b>.</p>
-      </div>
-      <span class="rgo">→</span>
-    </div>
-  </div>
+  <h2><span data-copy-lang="ko">더 읽고 싶다면</span><span data-copy-lang="en">Further reading</span></h2>
+  <ul><li><span data-copy-lang="ko"><a href="./#progress">활동 기록</a></span><span data-copy-lang="en"><a href="./?lang=en#progress">Progress</a></span></li><li><span data-copy-lang="ko"><a href="https://www.physical-spark.com/docs">프로젝트 안내서</a></span><span data-copy-lang="en"><a href="https://www.physical-spark.com/docs">Playbook</a></span></li><li><a href="courses/study-map.html"><span data-copy-lang="ko">로봇 학습 지도 (영어)</span><span data-copy-lang="en">Robotics study map</span></a></li><li><a href="courses/ground-school.html"><span data-copy-lang="ko">로봇팔 기초 가이드 (영어)</span><span data-copy-lang="en">Robot arm ground school</span></a></li><li><a href="courses/imitation-learning.html"><span data-copy-lang="ko">모방 학습 가이드 (영어)</span><span data-copy-lang="en">Imitation learning guide</span></a></li><li><a href="https://futurereadycampus.com/">Future Ready Campus</a></li></ul>
 </div></section>
-
-<footer><div class="wrap mono">
-  PHYSICAL SPARK · A service of <a href="https://futurereadycampus.com/">Future Ready Campus</a> ·
-  <a href="/docs#docs%2F02-market%2Fglobal-market.md">where this gets sold →</a> ·
-  <a href="https://github.com/FutureReadyCampus/site-physical-spark" target="_blank" rel="noopener">Physical Spark on GitHub</a>
-</div></footer>
-
-<script src="/nav.js"></script>
+</main>
+<script src="/nav.js?v=discussion-23" data-landing></script>
 </body>
 </html>

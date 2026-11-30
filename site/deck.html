@@ -899,15 +899,14 @@ const BEATS = [
      budget sits on the left — the developers are how we fill the order. */
   cards:[
     {name:'Factories', mk:'i-fac',
-     pain:['Robots arriving from 2026, hiring follows <span class="cite">(Morgan Stanley)</span>','Hard to hire a physical AI engineer'],
-     give:['Ranked finishers, ready to hire','A scorecard from real robot work']},
+     pain:['An interview needs more than a list of tools','Hard to hire a physical AI engineer'],
+     give:['Task records to review before interviews','Video and an assessment summary']},
     {name:'Software developers', mk:'i-dev',
      pain:['Can code, but never touched a robot','No hardware to practice on'],
-     give:['A free season on the tasks companies actually set','Finish ranked, and get hired by the company that set it']},
+     give:['Public practice missions in simulation','A proposed season with employer-defined tasks']},
   ],
-  pay:'Paid by both sides &mdash; <b>the government funds the programmes</b> and <b>factories pay 10% of salary on every hire.</b>',
-  src:'Morgan Stanley, Jun 2026 &mdash; humanoid shipment forecast for the year doubled to 50,000 units',
-  say:'Physical Spark has two customers. On the left, factories. Morgan Stanley says robots arrive from 2026, so hiring follows — and hiring on the physical side is far harder. On the right, the developers who could do that job once somebody shows them how. The government funds the programmes, and the factory pays when it hires.'},
+  pay:'We plan to test <b>an employer success fee</b> and explore <b>contracted public training</b>.',
+  say:'We are building for two groups. Manufacturers need a way to see how candidates tackle a robotics task. Developers can start with public practice before applying what they learn to a factory-defined task. The manufacturer could pay an agreed fee after a confirmed hire. A public training cohort would require a separate award and contract.'},
 
 /* ══ PROBLEM ═══════════════════════════════════════════════════════════════ */
 { kind:'divider', sec:6, section:'The problem', head:'The problem',
@@ -978,13 +977,13 @@ const BEATS = [
   step:'01 &middot; The task', rail:0, big:'Real work,<br>real grading rules',
   v:['Written with the factories that will hire','Every point is public before anyone starts'],
   scr:{ kind:'task', url:'physicalspark.com / season-1 / task',
-    sponsor:'Daeyang Precision', roles:'12 open roles',
+    sponsor:'Fictional factory', roles:'Illustrative brief',
     title:'Pick parts from a bin, wherever they land.',
     chips:['SO-101 arm','Simulator first','2 weeks','Video required'],
     crit:[['Grasps a part in a position never seen','40 pts'],['Success rate over 100 runs','30 pts'],
           ['Recovers after a dropped part','20 pts'],['Explains the tradeoffs out loud','10 pts']],
     cta:'Start in the simulator &rarr;'},
-  say:'One task is written by the companies that will hire. Daeyang Precision needs twelve engineers, and the task is to pick parts from a bin, wherever they land. The same companies write the grading rules.'},
+  say:'One task is written by the companies that will hire. In this fictional example, the task is to pick parts from a bin, wherever they land. In the pilot, we would agree on the grading rules with the manufacturer.'},
 
 { sec:10, n:'08', section:'The solution', layout:'screen',
   head:'One season, two weeks,<br>everything <em>on video.</em>',
@@ -992,7 +991,7 @@ const BEATS = [
   v:['<b>The recording is what a company reads when it hires</b>',
      'You see how deep they go, and how they answer &mdash; neither is on a CV'],
   scr:{ kind:'board', url:'physicalspark.com / season-1 / board',
-    t:'Season 1 &nbsp;&middot;&nbsp; 30 engineers', d:'Day 6 of 14',
+    t:'Sample board &nbsp;&middot;&nbsp; 30 participants', d:'Day 6 of 14',
     tiles:[['J. Park',82],['S. Kim',71],['H. Yoon',64],['D. Choi',58],
            ['M. Lee',51],['A. Jung',44],['B. Oh',37],['Y. Han',29]]},
   say:'Two weeks, everyone on the same clock. Peers interview each other on video, and that recording is what a company reads later.'},
@@ -1000,17 +999,17 @@ const BEATS = [
 { sec:10, n:'08', section:'The solution', layout:'screen',
   head:'Every finisher, ranked,<br>with the <em>runs attached.</em>',
   step:'03 &middot; The output', rail:2, big:'A list a company<br>can hire from',
-  v:['Peer score and the recorded runs, per person','The top 5 get a real arm and a supervised session'],
+  v:['Peer score and the recorded runs, per person','Selected participants could test on supervised hardware'],
   scr:{ kind:'results', url:'physicalspark.com / season-1 / results',
-    t:'Final ranking &nbsp;&middot;&nbsp; 30 finishers', d:'Sent to 4 companies',
+    t:'Sample ranking &nbsp;&middot;&nbsp; 30 finishers', d:'Illustrative results',
     rows:[[1,'Jihoon Park',94,'Arm shipped',1],[2,'Seoyeon Kim',91,'Arm shipped',1],
           [3,'Hyunwoo Yoon',88,'Arm shipped',1],[4,'Dain Choi',84,'View runs',0],
           [5,'Minjae Lee',81,'View runs',0]]},
-  say:'Every finisher is ranked, with the recorded runs attached. The top five get a real arm.'},
+  say:'Every finisher is ranked, with the recorded runs attached. We plan to test supervised hardware sessions with selected participants.'},
 
 { sec:38, n:'10', section:'The solution', layout:'doc', rail:3,
-  head:'A company buys a <em>scorecard,</em><br>not a CV.',
-  doc:{ hd:'Candidate report', hdsub:'Jihoon Park &middot; Season 1 &middot; Daeyang Precision task',
+  head:'A <em>scorecard</em> for the interview.',
+  doc:{ hd:'Candidate report', hdsub:'Fictional candidate &middot; sample pick-and-place task',
     rows:[
       ['Pick from a bin','87 / 100 runs',''],
       ['A position never seen before','72 / 100 · generalises','good'],
@@ -1020,9 +1019,9 @@ const BEATS = [
       ['Peer review, on video','4.6 / 5 from 12 peers',''],
       ['Oral defence','PASS · explained the tradeoffs',''],
     ],
-    verdict:['VERDICT','Ready to ship, with hardware onboarding'],
-    ft:'Sample · 100 simulated runs and one supervised session on a real arm'},
-  say:'Jihoon Park ran the Daeyang Precision task. He picked from a bin eighty-seven times out of a hundred. In a position he had never seen he scored seventy-two, so the skill generalizes. He fixed a broken coordinate frame in fourteen minutes. One line is a failure on purpose: he never found the camera fault. Peers scored the video four point six, and he passed the oral defence.'},
+    verdict:['VERDICT','Ask how the candidate ruled out a camera fault'],
+    ft:'Fictional example · simulated runs and a supervised hardware session'},
+  say:'This fictional record shows how a reviewer could prepare an interview. The candidate recovered from a coordinate problem, but left the camera fault unresolved. Ask what they tried before deciding what to investigate next.'},
 
 /* ══ WHY WE WIN — including the two people who can build it ════════════════ */
 { kind:'divider', sec:6, section:'Why we win', head:'Why we win',
@@ -1038,7 +1037,7 @@ const BEATS = [
   say:'Software hiring went from the coding test to task-based projects, because AI made the coding test useless. But AI can do those too. AI cannot make a robot move. Robot hiring is still the CV and the interview.'},
 
 { sec:34, n:'12', section:'Team', layout:'people',
-  head:'One of us decides who gets hired.<br>The other one <em>can find them.</em>',
+  head:'We bring classroom practice<br>and <em>hiring experience.</em>',
   people:[
     {img:'assets/brand/face-jungmin.png', k:'Supply · CEO', big:'Jungmin Hong',
      v:['Main instructor &mdash; K-Digital Training (SK Telecom), Eduwill',
@@ -1047,13 +1046,13 @@ const BEATS = [
         '<i>Before</i> &mdash; AI Product Engineer at Upstage, deploying AI inside customer companies'],
      orgs:[['org-skt.png','SK Telecom'],['org-eduwill.png','Eduwill'],['org-kdt.png','K-Digital Training'],['org-upstage.png','Upstage']]},
     {img:'assets/brand/face-gichan.png', k:'Hiring · CPO', big:'Gichan Lee',
-     v:['Lead of FDE &mdash; hires AI engineers today. Our own customer.',
+     v:['Teaches hands-on AI and has hired deployment engineers',
         'Industrial engineering &mdash; factory lines, not software',
         'Could not judge skill from a CV &mdash; that is why we built this',
         '<i>Before</i> &mdash; embedded engineer at FPT Software Korea, on the Global team with the Vietnam offshore team'],
      orgs:[['org-kiba.png','KIBA'],['org-concentrix.png','Concentrix'],['org-fpt.png','FPT Software']]},
   ],
-  say:'I am a main instructor on K-Digital Training with SK Telecom, and at Eduwill — Korea\'s national AI program. Before that, AI Product Engineer at Upstage. Gichan is Lead of FDE and hires AI engineers today, so he is our own customer. Before that he was an embedded engineer at FPT Software Korea, with the Vietnam offshore team.'},
+  say:'I am a main instructor on K-Digital Training with SK Telecom, and at Eduwill — Korea\'s national AI program. Before that, AI Product Engineer at Upstage. Gichan teaches hands-on AI and brings experience hiring deployment engineers. Before that he was an embedded engineer at FPT Software Korea, with the Vietnam offshore team.'},
 
 /* ══ MARKET ════════════════════════════════════════════════════════════════ */
 { kind:'divider', sec:6, section:'Competitors', head:'Competitors',
@@ -1089,36 +1088,36 @@ const BEATS = [
 
 /* ══ BUSINESS ══════════════════════════════════════════════════════════════ */
 { kind:'divider', sec:4, section:'The business', head:'The business',
-  say:'Here is how we get paid.'},
+  say:'Here are the two revenue assumptions we plan to test.'},
 
 { sec:34, n:'15', section:'Business model', layout:'pays',
-  head:'Two payers.<br>Both budgets <em>already exist.</em>',
+  head:'Two revenue streams<br>to <em>test.</em>',
   /* who pays, what for, how much — in that order, because that is the order
      the question arrives in. The old slide led with the amount. */
   lines:[
     /* the factory reads first. It is the customer the whole deck is about; the
        public budget is how the classroom gets filled, not who we are selling to. */
-    {who:'Factory', mk:'🏭', for:'Every engineer they hire', amt:'10%', unit:'of first-year salary',
-     ev:'About <b>$4,700</b> per hire. A headhunter charges <b>15&ndash;30%</b> to show you one person.'},
-    {who:'Government', mk:'🇰🇷', for:'A season of 30 engineers', amt:'$43,000', unit:'per season',
-     ev:'<b>I already teach on this budget</b> &mdash; K-Digital Training, with SK Telecom'},
+    {who:'Factory', mk:'🏭', for:'Confirmed hire under agreed terms', amt:'10%', unit:'of first-year salary',
+     ev:'About <b>₩7 million</b> per hire at an assumed first-year salary of <b>₩70 million</b>.'},
+    {who:'Government', mk:'🇰🇷', for:'A 30-person training cohort', amt:'$43,000', unit:'per season',
+     ev:'<b>Planning estimate</b> &mdash; requires award and a signed delivery contract.'},
   ],
   src:'MOEL K-Digital Training · Korean recruiting fee ranges · Korean robot-AI junior salary',
-  say:'The factory pays for every engineer it hires, ten percent of first-year salary, about four thousand seven hundred dollars. A headhunter charges fifteen to thirty percent to show you one person. And the government pays for a season of thirty engineers, about forty-three thousand dollars — I already teach on that budget at K-Digital Training, with SK Telecom.'},
+  say:'We model an employer fee of ten percent of first-year salary after an agreed hire. We estimate forty-three thousand dollars for a thirty-person public training cohort, conditional on an award and a signed contract.'},
 
 { sec:32, n:'16', section:'Milestones', layout:'tlbare', focus:1,
-  head:'Start with one factory.<br>End the year with <em>three.</em>',
+  head:'Start with one factory.<br>Then aim for <em>three.</em>',
   marks:[
     {when:'Q1 – Q2', what:'The first factory',
      v:['<b>One factory writes the first task</b>',
-        'One government contract pays for the season &mdash; Seoul and Gyeonggi district offices',
-        'The free online course opens &mdash; anyone, simulator only']},
+        'Explore a public training contract',
+        'Public simulator missions are already available']},
     {when:'Q2 – Q3', what:'Season one',
      v:['30 engineers, two weeks, in the open',
         '<b>Goal: 3 or more companies taking part</b>',
-        'Completion rate and review throughput']},
+        'Completion, review time and interview use']},
   ],
-  say:'This starts with one factory. Korea has thousands of factories with robots and too few people who can run them, and I need one of them to write the first task. In the same half, one government contract pays for the season — I already work inside that budget. Then season one: thirty engineers, two weeks, in the open, and my goal is three companies taking part.'},
+  say:'Start by setting a task with one manufacturer and see whether a work record helps the hiring manager prepare an interview. Then aim for a two-week season with thirty participants and at least three companies. We will also explore a public training contract.'},
 
 /* ══ WHERE NEXT — walked through in three ═════════════════════════════════ */
 { sec:11, n:'17', section:'Where next', layout:'flow', cards:START, focus:0,
@@ -1126,7 +1125,7 @@ const BEATS = [
   say:'Korea has the most robots per factory worker on earth, and the public budget is already there.'},
 { sec:11, n:'17', section:'Where next', layout:'flow', cards:START, focus:1,
   deco:STA_DECO, head:STA_HEAD, sub:STA_SUB,
-  say:'Step two is Vietnam, in the first quarter of 2027. Korean manufacturers already run their lines there.'},
+  say:'If the assessment is useful in Korea, the next target is to explore a pilot with Korean manufacturers in Vietnam.'},
 { sec:10, n:'17', section:'Where next', layout:'flow', cards:START, focus:2,
   deco:STA_DECO, head:STA_HEAD, sub:STA_SUB,
   say:'No government program is needed, and salaries and fees are three times higher.'},
