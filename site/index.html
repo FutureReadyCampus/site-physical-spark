@@ -18,7 +18,28 @@
 <meta name="twitter:image" content="https://physical-spark.com/assets/hero-rally-poster.jpg">
 <title>Physical Spark | 로봇 과제로 확인하는 피지컬 AI 엔지니어의 역량</title>
 <meta name="description" content="로봇 과제를 수행한 영상과 기록으로 엔지니어의 역량을 판단하는 방법을 만듭니다. 공개 로봇팔 미션을 살펴보고, 제조 현장에 맞는 과제와 평가 기준을 제안해 주세요.">
+<script>
+  if (new URLSearchParams(location.search).get('lang') === 'en') {
+    document.documentElement.lang = 'en';
+    document.title = 'Physical Spark | See what engineers can do through robotics tasks';
+  }
+</script>
 <style>
+  html[lang="ko"] [data-hero-lang="en"],
+  html[lang="en"] [data-hero-lang="ko"]{display:none;}
+  .ps-nav-language{flex:0 0 auto; padding:4px 8px; border:1px solid var(--line);
+    border-radius:8px; color:var(--fg); background:var(--card); font-size:13px; font-weight:700; white-space:nowrap;}
+  .ps-nav-language:hover{border-color:var(--red);}
+  @media (max-width:600px){
+    .ps-nav .ps-nav-in{display:grid; height:auto; min-height:76px; gap:6px 10px; padding-block:7px;
+      grid-template-columns:auto minmax(0,1fr) auto auto auto;}
+    .ps-nav .ps-nav-links{grid-column:2 / 5; position:static; background:none; border:0; backdrop-filter:none;}
+    .ps-nav-cta{grid-row:2; grid-column:2; justify-self:end;}
+    .ps-nav-gh{grid-row:2; grid-column:3;}
+    .ps-nav-slot{grid-row:2; grid-column:4 / 6; justify-self:end;}
+    .ps-nav-language{grid-row:1; grid-column:5; justify-self:end;}
+    html:root{scroll-padding-top:88px;}
+  }
   /* single warm-light "Re-Volt" palette — no dark mode (one consistent mood; the game has none) */
   :root{
     --bg:#fbf5e9; --bg2:#f5ecd8; --fg:#2b211a; --muted:#948468; --line:#e8dcc4; --card:#fffdf9;
@@ -228,22 +249,32 @@
 
 <header class="hero"><div class="wrap">
   <div>
-    <h1 class="title">우리 공장에 로봇을 도입할 사람, 어떤 일을 해봤는지 먼저 볼 수 있다면?</h1>
-    <p class="tag">Physical Spark는 로봇 과제를 수행한 영상과 기록으로 엔지니어의 역량을 판단하는 방법을 만들고 있습니다.
-      지금은 노트북에서 시작할 수 있는 로봇팔 미션을 공개하고, 제조 현장에 맞는 과제와 평가 기준을 함께 검증할 팀을 찾고 있습니다.</p>
+    <h1 class="title">
+      <span data-hero-lang="ko">우리 공장에 로봇을 도입할 사람, 어떤 일을 해봤는지 먼저 볼 수 있다면?</span>
+      <span data-hero-lang="en">Hiring for factory robotics? See what engineers have built.</span>
+    </h1>
+    <p class="tag">
+      <span data-hero-lang="ko">Physical Spark는 로봇 과제를 수행한 영상과 기록으로 엔지니어의 역량을 판단하는 방법을 만들고 있습니다.
+        지금은 노트북에서 시작할 수 있는 로봇팔 미션을 공개하고, 제조 현장에 맞는 과제와 평가 기준을 함께 검증할 팀을 찾고 있습니다.</span>
+      <span data-hero-lang="en">Physical Spark is building a way to assess engineers' skills through videos and records of their work on robotics tasks.
+        You can try our public robot arm missions on a laptop. We're looking for manufacturing teams to help test tasks and evaluation criteria that reflect real factory work.</span>
+    </p>
     <div class="cta">
-      <a class="btn btn-start" href="#labs">제조사 협업 알아보기</a>
-      <a class="btn btn-ghost" href="courses/">공개 미션 보기</a>
+      <a class="btn btn-start" href="#labs"><span data-hero-lang="ko">제조사 협업 알아보기</span><span data-hero-lang="en">Manufacturer partnerships</span></a>
+      <a class="btn btn-ghost" href="courses/"><span data-hero-lang="ko">공개 미션 보기</span><span data-hero-lang="en">Browse public missions</span></a>
     </div>
   </div>
   <figure class="hero-figure">
     <video class="hero-shot" src="assets/hero-rally.mp4" poster="assets/hero-rally-poster.jpg"
       controls muted playsinline preload="none" aria-label="로봇팔이 색깔 블록을 쌓는 콘셉트 영상"></video>
-    <figcaption class="shot-cap">콘셉트 영상 · <a href="courses/#/m2">공개 과제에서 물체 집어 옮기기 살펴보기</a></figcaption>
+    <figcaption class="shot-cap">
+      <span data-hero-lang="ko">콘셉트 영상 ·</span><span data-hero-lang="en">Concept video ·</span>
+      <a href="courses/#/m2"><span data-hero-lang="ko">공개 과제에서 물체 집어 옮기기 살펴보기</span><span data-hero-lang="en">See the public pick-and-place mission</span></a>
+    </figcaption>
   </figure>
 </div></header>
 
-<section id="learning-to-hiring" aria-labelledby="learning-story-heading">
+<section id="learning-to-hiring" lang="ko" aria-labelledby="learning-story-heading">
   <div class="wrap learning-story">
     <div>
       <h2 id="learning-story-heading" class="lead">직접 만들고, 피드백을 받고, 다시 고칩니다</h2>
@@ -429,7 +460,7 @@
   <p style="color:var(--muted); font-size:12px; margin-top:10px;">↑ illustrative — the real gallery fills up as runs come in.</p>
 </div></section>
 
-<section id="labs"><div class="wrap">
+<section id="labs" lang="ko"><div class="wrap">
   <h2 class="lead">제조 현장에 맞는 로봇 과제를 함께 만들어요</h2>
   <p>현장에서 엔지니어에게 맡기고 싶은 작업 하나를 알려주세요.
     그 작업을 연습할 과제와 평가 기준을 설계하고, 수행 영상과 기록이 역량을 판단하는 데 도움이 되는지 함께 검증하고자 합니다.</p>
@@ -716,7 +747,12 @@
     refresh();
   })();
 </script>
-<script src="/nav.js"></script>
-<script src="auth.js"></script>
+<script>
+  if (document.documentElement.lang === 'en') {
+    document.querySelector('.hero-shot').setAttribute('aria-label', 'Concept video of a robot arm stacking colored blocks');
+  }
+</script>
+<script src="/nav.js" data-landing></script>
+<script src="auth.js" data-landing></script>
 </body>
 </html>
