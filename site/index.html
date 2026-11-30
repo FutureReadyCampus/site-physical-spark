@@ -87,8 +87,8 @@
 
   .learning-evidence{color:var(--fg);}
   .learning-evidence > .lead{margin:0 0 18px; font-size:clamp(24px,4vw,36px); line-height:1.25; word-break:keep-all;}
-  .learning-evidence .story-intro{max-width:68ch; margin:0 0 24px; word-break:keep-all;}
-  .teaching-results{padding:16px 18px; margin:0 0 22px; border-radius:12px;
+  .story-intro{max-width:68ch; margin:0 0 24px; word-break:keep-all;}
+  .teaching-results{padding:16px 18px; margin:24px 0 22px; border-radius:12px;
     border:1px solid var(--line); background:var(--card);}
   .teaching-results h3{margin:0 0 8px; font-size:20px; line-height:1.3;}
   .teaching-results ul{margin:0 0 6px; padding-left:1.25em;}
@@ -108,6 +108,10 @@
   .teaching-note img{width:84px; height:38px; object-fit:contain; flex:none;}
   .teaching-note p{margin:0; word-break:keep-all;}
   .teaching-note small{display:block; margin-top:4px; font-size:13px;}
+  .learning-evidence h3 + p, .learning-evidence > ul{max-width:72ch;}
+  .learning-evidence > ul{margin-bottom:20px; padding-left:1.4em;}
+  .field-story .evidence-card .lead{margin:0 0 12px;}
+  .field-story .btn{display:inline-block; margin-top:8px; color:var(--fg); text-decoration:none;}
   .learning-story{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;}
   .evidence-card{padding:clamp(15px,2.5vw,22px); border:1px solid var(--line); border-radius:14px; background:var(--card);}
   .evidence-card .lead{display:flex; align-items:center; gap:10px; margin:0 0 12px;
@@ -174,77 +178,23 @@
   /* level select */
   .circuit{width:100%; height:56px; margin-bottom:6px;}
   .levels{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
-  .lvl{position:relative; background:var(--card); border:1px solid var(--line); border-top:3px solid var(--c); border-radius:16px; padding:20px; overflow:hidden; box-shadow:0 6px 20px var(--shadow); cursor:pointer;}
+  .lvl{position:relative; color:inherit; background:var(--card); border:1px solid var(--line); border-top:3px solid var(--c); border-radius:16px; padding:20px; overflow:hidden; box-shadow:0 6px 20px var(--shadow); cursor:pointer;}
   .lvl:hover{border-color:var(--c);}
   .lvl .num{font-family:ui-monospace,monospace; font-size:52px; font-weight:900; line-height:1; color:var(--line); position:absolute; top:8px; right:14px;}
   .lvl .glyph{height:46px; width:auto; display:block; margin-bottom:12px;}
   .lvl .meta{font-family:ui-monospace,monospace; font-size:11px; color:var(--muted); margin-bottom:6px;}
-  /* section illustration — the brand SVGs, sized to sit beside body copy */
-  .illo{display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:center;}
-  .illo img{width:100%; height:auto; display:block;}
-  .illo.rev > img{order:-1;}
-  @media (max-width:760px){ .illo{grid-template-columns:1fr;} .illo.rev > img{order:0;} }
-  .lvl h4{margin:0 0 6px; font-size:19px;} .lvl p{margin:0; color:var(--muted); font-size:14px;}
+  .lvl h3{margin:0 0 6px; font-size:19px;} .lvl p{margin:0; color:var(--muted); font-size:14px;}
   .stars{margin-top:12px; color:var(--gold); letter-spacing:2px; font-size:13px;}
   .pill{display:inline-block; font-size:11px; font-weight:700; color:var(--c); border:1px solid var(--line); border-radius:6px; padding:1px 7px; margin-top:12px;}
 
-  .loop{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px;}
+  .loop{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px 32px; margin:0; padding-left:22px;}
   .step{background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:18px;}
-  .step .k{font-family:ui-monospace,monospace; color:var(--red); font-weight:800; font-size:13px;}
-  .step h4{margin:8px 0 4px; font-size:16px;} .step p{margin:0; color:var(--muted); font-size:13.5px;}
-  /* what a step leaves behind — the reason the loop is an engine and not a syllabus */
-  .step .out{margin:9px 0 0; font-family:ui-monospace,monospace; font-size:11.5px;
-    letter-spacing:.03em; text-transform:uppercase; color:var(--red);
-    border-top:1px dashed var(--line); padding-top:8px;}
-  /* stat variant of .step — a handful of headline numbers, not a chart */
-  .step.stat .big{font-weight:900; font-size:clamp(24px,3.4vw,32px); letter-spacing:-.02em; line-height:1.1; margin-bottom:4px;}
-  .step.stat .src{font-family:ui-monospace,monospace; font-size:11px; color:var(--muted); margin-top:8px;}
-  .whynow{display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:center;}
-  .whynow img{width:100%; height:auto; display:block;}
-  @media (max-width:760px){ .whynow{grid-template-columns:1fr;} }
-
+  .step h3{margin:8px 0 4px; font-size:16px;} .step p{margin:0; color:var(--muted); font-size:13.5px;}
   /* real setup */
   .setup{display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center;}
   .setup img{width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:0 12px 34px var(--shadow);}
-  /* the miniature set the pitch deck uses — same table, same light, so the page and
-     the deck read as one thing rather than two */
-  img.mini{width:100%; height:auto; display:block; border-radius:14px;
-    border:1px solid var(--line); box-shadow:0 10px 28px var(--shadow);}
   .setup .attr{font-size:11px; color:var(--muted); margin-top:8px;}
   @media (max-width:720px){ .setup{grid-template-columns:1fr;} }
-
-  .scenes{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
-  .scene{position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); aspect-ratio:16/9;}
-  .scene img{width:100%; height:100%; object-fit:cover; display:block;}
-  .scene .lbl{position:absolute; left:0; right:0; bottom:0; padding:14px 16px; font-weight:700; font-size:14px; color:#fff;
-    background:linear-gradient(to top, rgba(0,0,0,.78), transparent);}
-  @media (max-width:640px){ .scenes{grid-template-columns:1fr;} }
-
-
-  /* reading map — the "read it one by one" path */
-  /* The card is a <div>, not an <a>: card 2 carries its own guide links, and an <a>
-     inside an <a> is invalid — the parser closes the outer one early and the layout
-     falls apart from that card on. The title link is stretched over the whole card
-     instead, so the card stays fully clickable with valid markup. */
-    border-left:5px solid var(--c); border-radius:14px; padding:16px 18px; box-shadow:0 6px 18px var(--shadow);
-    color:var(--fg); transition:transform .1s ease, box-shadow .2s;}
-  /* sits above the stretched overlay so the guide links stay separately clickable */
-
-  /* chapter pager — walks the reading path in order. Lives inside a .wrap on every page,
-     so it carries no max-width/padding of its own. Body colour uses a fallback chain
-     because some pages name their text token --ink while the rest use --fg. */
-  .chapnav{display:flex; gap:12px; align-items:stretch; margin:40px 0 34px;}
-  .chapnav>*{flex:1; min-width:0;}
-  .chapnav a{display:flex; flex-direction:column; gap:3px; justify-content:center;
-    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px;
-    color:var(--fg, var(--ink)); text-decoration:none; transition:border-color .15s, transform .1s ease;}
-  .chapnav a:hover{border-color:var(--accent); transform:translateY(-1px);}
-  .chapnav .cn-k{font-family:ui-monospace,monospace; font-size:11px; font-weight:700; color:var(--muted);
-    text-transform:uppercase; letter-spacing:.09em;}
-  .chapnav .cn-t{font-size:15px; font-weight:800;}
-  .chapnav .next{text-align:right; align-items:flex-end;}
-  .chapnav .next .cn-t{color:var(--accent);}
-  @media(max-width:560px){.chapnav{flex-direction:column;} .chapnav span.prev{display:none;}}
 
   footer{border-top:1px solid var(--line); padding:30px 0; color:var(--muted); font-size:13px; text-align:center;}
 
@@ -268,12 +218,6 @@
     }
   }
 
-  /* #why-now becomes a sticky sequence: the curve holds still while the argument
-     scrolls past it. Pure position:sticky — the reader keeps full scroll control. */
-  @media (min-width:900px){
-    .whynow{align-items:start;}
-    .whynow > img{position:sticky; top:96px;}
-  }
 </style>
 </head>
 <body>
@@ -281,18 +225,16 @@
 <header class="hero"><div class="wrap">
   <div>
     <h1 class="title">
-      <span data-copy-lang="ko">우리 공장에 로봇을 도입할 사람, 어떤 일을 해봤는지 먼저 볼 수 있다면?</span>
-      <span data-copy-lang="en">Hiring for factory robotics? See what engineers have built.</span>
+      <span data-copy-lang="ko">공장의 첫 피지컬 AI 엔지니어, 어떻게 알아볼까요?</span>
+      <span data-copy-lang="en">How do you assess your factory’s first physical AI engineer?</span>
     </h1>
     <p class="tag">
-      <span data-copy-lang="ko">피지컬 스파크는 로봇 과제를 수행한 영상과 기록으로 엔지니어의 역량을 판단하는 방법을 만들고 있습니다.
-        지금은 노트북에서 시작할 수 있는 로봇팔 미션을 공개하고, 제조 현장에 맞는 과제와 평가 기준을 함께 검증할 팀을 찾고 있습니다.</span>
-      <span data-copy-lang="en">Physical Spark is building a way to assess engineers' skills through videos and records of their work on robotics tasks.
-        You can try our public robot arm missions on a laptop. We're looking for manufacturing teams to help test tasks and evaluation criteria that reflect real factory work.</span>
+      <span data-copy-lang="ko">피지컬 스파크는 제조사의 실제 작업을 개발자가 연습할 로봇 과제로 바꾸고, 그 수행 기록을 채용에 활용하는 방법을 만들고 있습니다.</span>
+      <span data-copy-lang="en">Physical Spark is turning factory work into robotics tasks developers can practice and testing how the resulting records can help manufacturers hire.</span>
     </p>
     <div class="cta">
-      <a class="btn btn-start" href="#labs"><span data-copy-lang="ko">제조사 협업 알아보기</span><span data-copy-lang="en">Manufacturer partnerships</span></a>
-      <a class="btn btn-ghost" href="courses/"><span data-copy-lang="ko">공개 미션 보기</span><span data-copy-lang="en">Browse public missions</span></a>
+      <a class="btn btn-start" href="#how"><span data-copy-lang="ko">평가 방식 보기</span><span data-copy-lang="en">See how it works</span></a>
+      <a class="btn btn-ghost" href="#missions"><span data-copy-lang="ko">공개 미션 보기</span><span data-copy-lang="en">Browse public missions</span></a>
     </div>
   </div>
   <figure class="hero-figure">
@@ -305,15 +247,79 @@
   </figure>
 </div></header>
 
+<section id="problem"><div class="wrap">
+  <h2 class="lead"><span data-copy-lang="ko">제조사는 채용 근거가, 개발자는 연습할 과제가 필요합니다</span><span data-copy-lang="en">Factories need hiring evidence. Developers need a task to practice.</span></h2>
+  <div class="learning-story">
+    <article class="evidence-card">
+      <h3 class="lead"><span data-copy-lang="ko">제조사는 실제 작업을 맡길 사람을 찾습니다</span><span data-copy-lang="en">Manufacturers need someone who can do the work</span></h3>
+      <p><span data-copy-lang="ko">이력서에서 사용한 도구는 알 수 있습니다. 하지만 부품을 놓쳤을 때 원인을 어떻게 찾고, 다음 시도에서 무엇을 바꾸는지는 읽기 어렵습니다. 자체 실기 시험을 만들기 어려운 제조사라면 이 판단이 더 어렵습니다.</span><span data-copy-lang="en">A résumé can tell you what tools someone used. It is harder to tell how they would diagnose a dropped part or what they would change on the next attempt. The problem is particularly hard for manufacturers that lack the resources to set up their own assessment.</span></p>
+    </article>
+    <article class="evidence-card">
+      <h3 class="lead"><span data-copy-lang="ko">개발자는 로봇을 다뤄볼 환경이 필요합니다</span><span data-copy-lang="en">Developers need a place to practice</span></h3>
+      <p><span data-copy-lang="ko">코드로 문제를 풀던 개발자에게는 로봇을 움직여 보고 그 경험을 보여줄 기회가 필요합니다. 제조사가 실제로 맡길 일을 실습 과제로 열면, 지원자는 연습할 목표를 얻고 기업은 판단할 근거를 얻습니다.</span><span data-copy-lang="en">Developers who solve problems in code need a way to practice with robots and show what they did. A practice task based on real work gives candidates something to train for and employers something to review.</span></p>
+    </article>
+  </div>
+</div></section>
+
+<section id="why-now"><div class="wrap field-story">
+  <h2><span data-copy-lang="ko">왜 지금인가</span><span data-copy-lang="en">Why now</span></h2>
+  <p><span data-copy-lang="ko">기업의 업무에 AI를 붙이는 엔지니어는 고객의 문제를 이해하고, 현장 조건에 맞게 시스템을 조정합니다. AI가 제조 현장의 로봇과 연결되면 그 역할에도 새로운 과제가 생깁니다. 카메라에서 본 장면을 바탕으로 부품을 집고, 조명이나 부품 위치가 달라져도 동작해야 합니다.</span><span data-copy-lang="en">Engineers who deploy AI inside companies learn the customer’s workflow and adapt the system to local conditions. Putting AI on factory robots brings new tasks. A robot may need to pick a part using a camera and keep working when the lighting or the part position changes.</span></p>
+  <p><span data-copy-lang="ko">한국 제조 현장에는 이미 산업용 로봇이 널리 쓰입니다. 2025년 기준 제조업 종사자 1만 명당 1,066대로, 국제로봇연맹 집계에서 가장 높았습니다. <a href="https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany">국제로봇연맹 2026년 발표</a></span><span data-copy-lang="en">Industrial robots are already widely used in Korean factories. In 2025, Korea led the International Federation of Robotics figures with 1,066 industrial robots per 10,000 manufacturing workers. <a href="https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany">IFR’s 2026 release</a></span></p>
+  <p><span data-copy-lang="ko">시뮬레이터가 있으면 장비가 없는 개발자도 이런 조건을 바꿔보며 시작할 수 있습니다. 제조사는 어느 조건에서 실패했고 지원자가 어떻게 대응했는지 같은 과제에서 비교할 수 있습니다.</span><span data-copy-lang="en">With a simulator, developers can start changing those conditions before they have hardware. A shared task lets manufacturers compare where each candidate got stuck and how they responded.</span></p>
+  <p><a href="/docs#docs%2F02-market%2Fglobal-market.md"><span data-copy-lang="ko">시장 조사 읽기</span><span data-copy-lang="en">Read the market research</span></a></p>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2 class="lead"><span data-copy-lang="ko">제조사가 낸 과제를 채용 근거로 만드는 방법</span><span data-copy-lang="en">How a factory task can become evidence for hiring</span></h2>
+  <p class="story-intro"><span data-copy-lang="ko">예를 들어 통 안에 위치가 제각각인 부품을 집어 옮기는 과제를 생각해볼 수 있습니다. 이 예시로 저희가 검증하려는 과정을 설명합니다.</span><span data-copy-lang="en">Consider a task that asks candidates to pick parts from a bin, wherever they land. This example shows how we plan to test the process.</span></p>
+  <ol class="loop">
+    <li class="step"><h3><span data-copy-lang="ko">현장 과제와 기준을 정합니다</span><span data-copy-lang="en">Define the task and criteria</span></h3><p><span data-copy-lang="ko">제조사와 작업 조건을 정합니다. 처음 보는 부품 위치에서 성공하는지, 놓친 뒤 얼마나 잘 복구하는지 같은 기준을 시작 전에 공개합니다.</span><span data-copy-lang="en">Set the conditions with the manufacturer. Publish the criteria before learners start, including how they handle unfamiliar positions and recover after dropping a part.</span></p></li>
+    <li class="step"><h3><span data-copy-lang="ko">실행 영상과 재시도를 남깁니다</span><span data-copy-lang="en">Record attempts and retries</span></h3><p><span data-copy-lang="ko">지원자가 시뮬레이터에서 작업을 수행합니다. 잘된 실행과 실패한 장면, 다음에 바꾼 조건을 기록합니다.</span><span data-copy-lang="en">Candidates run the task in a simulator and keep evidence of successful runs, failed attempts, and what they change next.</span></p></li>
+    <li class="step"><h3><span data-copy-lang="ko">동료가 보고 질문합니다</span><span data-copy-lang="en">Have peers review and ask questions</span></h3><p><span data-copy-lang="ko">같은 과제를 해본 동료가 영상을 보고, 지원자가 어떤 근거로 원인을 좁히고 다음 방법을 골랐는지 묻습니다.</span><span data-copy-lang="en">Peers who have attempted the same task watch the videos and ask how the candidate identified likely causes and chose what to try next.</span></p></li>
+    <li class="step"><h3><span data-copy-lang="ko">기업이 평가 기록을 살펴봅니다</span><span data-copy-lang="en">Give employers a record to review</span></h3><p><span data-copy-lang="ko">기업에 기준별 결과와 관련 영상을 보여줍니다. 담당자는 그 기록에서 확인하고 싶은 점을 골라 면접에서 물을 수 있습니다.</span><span data-copy-lang="en">Employers get a breakdown against the criteria with the relevant videos. Reviewers can use the record to decide what to ask in an interview.</span></p></li>
+  </ol>
+</div></section>
+
 <section id="learning-to-hiring">
   <div class="wrap">
     <div class="learning-evidence" lang="ko" data-copy-lang="ko">
-      <h2 id="learning-story-heading" class="lead">내가 만든 것을 설명해 보면, 다음에 고칠 것이 보입니다</h2>
-      <p class="story-intro">2026년 9월부터 대전에서 누적 50명의 학습자를 A·B 두 그룹으로 나눠 지도하고 있습니다.
-        두 창업자가 한 그룹씩 맡아, 학습자가 에이전틱 AI를 자기 과제에 어떻게 쓰고 있는지 1:1 멘토링에서 살핍니다.</p>
+      <h2 id="learning-story-heading" class="lead">대전 수업에서 먼저 이 방식을 운영했습니다</h2>
+      <p class="story-intro">장비를 기다리는 동안 이미 운영하던 에이전틱 AI 수업과 직접 만든 학습 플랫폼으로 과제와 피드백 방식을 다듬었습니다. 2026년 9월부터 두 창업자가 A·B반을 한 반씩 맡아 누적 50명을 지도했습니다.</p>
       <div class="teaching-note">
         <img src="assets/learn-evidence/skt.svg" alt="SK텔레콤" width="84" height="38">
         <p><strong>대전 SKT ALEPH K-뉴딜 아카데미 · 에이전틱 AI 주강사</strong><small>이기찬·홍정민이 AI 에이전트와 AX 실습을 지도하고 있습니다. <a href="https://futurereadycampus.com/about.html">퓨쳐레디캠퍼스 강사 이력</a> · <a href="https://www.daejeonyouthportal.kr/board/BBSMSTR_000000000251/articleView.do?commonMenuNo=438_323_515_525&amp;searchSeq=17089&amp;section=2">대전 과정 공고</a></small></p>
+      </div>
+      <h3>만들고, 동료에게 써보게 하고, 다시 고칩니다</h3>
+      <p>1:1 멘토링에서는 만들고 싶은 결과와 막힌 지점을 짚습니다. 캡스톤에서는 동료가 처음 쓰는 사람처럼 5분간 서비스를 써봅니다. 만든 사람은 설명을 멈추고 상대가 어디에서 막히는지 지켜본 뒤, 바꿀 점을 함께 정합니다. 역할을 바꾸면 같은 질문으로 동료의 프로젝트를 살펴봅니다.</p>
+      <p>이 과정에서 세 가지 사고를 연습합니다.</p>
+      <ul>
+        <li><strong>비판적 사고.</strong> AI가 내놓은 답을 실행해 보고, 그 답을 뒷받침하는 근거를 확인합니다.</li>
+        <li><strong>컴퓨팅 사고.</strong> 큰 과제를 작게 나누고, 어디서 예상과 달라졌는지 한 단계씩 확인합니다.</li>
+        <li><strong>확률적 사고.</strong> 가능한 설명들을 비교하고, 새로운 증거가 생기면 처음 생각한 원인을 바꿉니다.</li>
+      </ul>
+      <div class="learning-story">
+        <article class="evidence-card">
+          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#feedback"></use></svg>동료에게 게임의 전후 버전을 보여줬습니다</h3>
+          <p>한 학습자가 게임의 두 버전을 실행하며 달라진 점을 설명했습니다. 동료는 일시정지 조작이 쉬워진 점을 짚었고, 이어 난이도에 맞춰 배경과 진행 속도를 어떻게 조정할지 의견을 나눴습니다.</p>
+          <p>학습 플랫폼에서는 오늘 할 미션을 열고, 막힌 부분은 파이썬·네트워크·보안 자동화 실습에서 다시 연습할 수 있습니다.</p>
+          <div class="evidence-media">
+          <figure>
+            <a href="https://learn.futurereadycampus.com/"><img src="assets/learn-evidence/learn-missions.webp" alt="학습 플랫폼의 오늘 미션 카드" loading="lazy" decoding="async"></a>
+            <figcaption>퓨쳐레디캠퍼스 학습 플랫폼 · 오늘의 미션 화면 발췌</figcaption>
+          </figure>
+          </div>
+        </article>
+        <article class="evidence-card">
+          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#assessment"></use></svg>외부 AX 과제에도 도전했습니다</h3>
+          <p>AI 프로젝트 경험이 적었던 학습자들도 기업이 낸 문제를 읽고, 작동하는 결과물을 만들어 제출했습니다. 수업에서 써 본 방법을 처음 보는 실무 문제에 적용해 보는 기회였습니다.</p>
+          <p>주최 측은 결과물과 AI를 활용한 과정까지 평가 자료로 받았습니다.</p>
+          <div class="evidence-media">
+          <figure>
+            <a href="https://jocodingax.ai/blog/samil-pwc-ax-talent-war-online"><img src="assets/learn-evidence/ax-brief.webp" alt="삼일PwC 출제 AX 인재전쟁 온라인 공식 안내 제목" loading="lazy" decoding="async"></a>
+            <figcaption>조코딩AX파트너스 · 과제 안내 화면</figcaption>
+          </figure>
+          </div>
+        </article>
       </div>
       <div class="teaching-results">
         <h3>수업이 끝나기 전에, 배운 것으로 바깥에 도전했습니다</h3>
@@ -350,64 +356,45 @@
           </figure></li>
         </ul>
       </div>
-      <div class="learning-story">
-        <article class="evidence-card">
-          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#feedback"></use></svg>동료에게 게임의 전후 버전을 보여줬습니다</h3>
-          <p>한 학습자가 게임의 두 버전을 실행하며 달라진 점을 설명했습니다. 동료는 일시정지 조작이 쉬워진 점을 짚었고, 이어 난이도에 맞춰 배경과 진행 속도를 어떻게 조정할지 의견을 나눴습니다.</p>
-          <p>학습 플랫폼에서는 오늘 할 미션을 열고, 막힌 부분은 파이썬·네트워크·보안 자동화 실습에서 다시 연습할 수 있습니다.</p>
-          <div class="evidence-media">
-          <figure>
-            <a href="https://learn.futurereadycampus.com/"><img src="assets/learn-evidence/learn-missions.webp" alt="학습 플랫폼의 오늘 미션 카드" loading="lazy" decoding="async"></a>
-            <figcaption>퓨쳐레디캠퍼스 학습 플랫폼 · 오늘의 미션 화면 발췌</figcaption>
-          </figure>
-          </div>
-        </article>
-        <article class="evidence-card">
-          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#assessment"></use></svg>외부 AX 과제에도 도전했습니다</h3>
-          <p>AI 프로젝트 경험이 적었던 학습자들도 기업이 낸 문제를 읽고, 작동하는 결과물을 만들어 제출했습니다. 수업에서 써 본 방법을 처음 보는 실무 문제에 적용해 보는 기회였습니다.</p>
-          <p>주최 측은 결과물과 AI를 활용한 과정까지 평가 자료로 받았습니다.</p>
-          <div class="evidence-media">
-          <figure>
-            <a href="https://jocodingax.ai/blog/samil-pwc-ax-talent-war-online"><img src="assets/learn-evidence/ax-brief.webp" alt="삼일PwC 출제 AX 인재전쟁 온라인 공식 안내 제목" loading="lazy" decoding="async"></a>
-            <figcaption>조코딩AX파트너스 · 과제 안내 화면</figcaption>
-          </figure>
-          </div>
-        </article>
-        <article class="evidence-card">
-          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#printer"></use></svg>로봇을 기다리며 부품 제작부터 시작했습니다</h3>
-          <p>폴렌 로보틱스의 마이크로덕 주문은 <strong>2026년 9월 2일 확인</strong>됐고 배송을 기다리고 있습니다. 그 사이 <strong>뱀부랩 A1 3D 프린터</strong>를 구입했습니다.</p>
-          <p>학습자와 함께 공용 프린터의 출력 대기 목록을 만들고 있습니다. 자기 부품의 파일과 요청을 남기고 출력 차례를 확인할 수 있게 하려는 겁니다. 출력한 부품이 맞지 않으면 설계를 고쳐 다음 요청에 올리는 데 쓸 수 있습니다.</p>
-          <div class="evidence-media paired">
-          <figure>
-            <a href="https://pollen-robotics.com/microduck/blog/introducing-microduck/"><img src="assets/learn-evidence/microduck.webp" alt="폴렌 로보틱스가 공개한 마이크로덕 실물 사진" loading="lazy" decoding="async"></a>
-            <figcaption>마이크로덕 · 제조사 공개 사진</figcaption>
-          </figure>
-          <figure>
-            <a href="https://kr.store.bambulab.com/products/a1"><img src="assets/learn-evidence/bambu-a1.webp" alt="뱀부랩 A1 3D 프린터 제품 사진" loading="lazy" decoding="async"></a>
-            <figcaption>뱀부랩 A1 · 구매 내역의 제품 사진</figcaption>
-          </figure>
-          </div>
-        </article>
-        <article class="evidence-card">
-          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#factory"></use></svg>현장 과제로 평가 기준을 함께 검증합니다</h3>
-          <p>KGM 엔지니어 및 피지컬 AI 부트캠프를 진행 중인 김범수 강사와 로봇 과제 준비를 위해 협업하고 있습니다.</p>
-          <p>지금은 <a href="courses/">공개 로봇팔 미션</a>에서 시작할 수 있습니다. 다음에는 제조 현장에 맞는 과제와 평가 기준을 정하고, 실패와 재시도를 담은 수행 기록이 면접에 도움이 되는지 검증하려 합니다.</p>
-          <div class="evidence-media">
-          <figure>
-            <a href="courses/"><img src="assets/learn-evidence/robot-missions.webp" alt="설치와 첫 시뮬레이션을 포함한 공개 로봇팔 미션 목록" loading="lazy" decoding="async"></a>
-            <figcaption>피지컬 스파크 · 현재 공개된 로봇팔 미션</figcaption>
-          </figure>
-          </div>
-        </article>
-      </div>
     </div>
     <div class="learning-evidence" lang="en" data-copy-lang="en">
-      <h2 id="learning-story-heading-en" class="lead">Explaining what you built shows you what to improve next</h2>
-      <p class="story-intro">Since September 2026, we have taught 50 learners in Daejeon across two groups, A and B.
-        Each founder leads one group and uses one-to-one mentoring to follow how learners put agentic AI to work on their own projects.</p>
+      <h2 id="learning-story-heading-en" class="lead">We tried the approach in our Daejeon classes</h2>
+      <p class="story-intro">While waiting for the robot, we used our existing agentic AI classes and the learning platform we had built to refine how people practice and get feedback. Since September 2026, the two founders have led one cohort each, teaching 50 learners in total.</p>
       <div class="teaching-note">
         <img src="assets/learn-evidence/skt.svg" alt="SK Telecom" width="84" height="38">
         <p><strong>Lead instructors in agentic AI · SKT ALEPH K-New Deal Academy, Daejeon</strong><small>Gichan Lee and Jungmin Hong teach hands-on AI agent and transformation projects. <a href="https://futurereadycampus.com/about.html">Instructor profiles</a> · <a href="https://www.daejeonyouthportal.kr/board/BBSMSTR_000000000251/articleView.do?commonMenuNo=438_323_515_525&amp;searchSeq=17089&amp;section=2">Daejeon program announcement</a></small></p>
+      </div>
+      <h3>Build it, watch a peer use it, and revise it</h3>
+      <p>In one-to-one mentoring, we identify what the learner wants to build and where they are stuck. During the capstone, a peer tries the project as a first-time user for five minutes. The creator pauses the explanation, watches where the peer hesitates, and discusses what to change. They then switch roles and use the same questions.</p>
+      <p>Learners practice three ways of thinking during this work.</p>
+      <ul>
+        <li><strong>Critical thinking.</strong> Run what AI suggests and check the evidence behind the answer.</li>
+        <li><strong>Computational thinking.</strong> Break the task into steps and find where the result diverges from expectations.</li>
+        <li><strong>Probabilistic thinking.</strong> Compare possible explanations and change your mind when new evidence comes in.</li>
+      </ul>
+      <div class="learning-story">
+        <article class="evidence-card">
+          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#feedback"></use></svg>Showing a peer what changed in a game</h3>
+          <p>One learner ran two versions of their game and explained what had changed. A peer pointed out that keyboard controls made it easier to pause. They then discussed how to adjust backgrounds and speed for different difficulty levels.</p>
+          <p>Learners start with a daily mission and can revisit Python, networking or security automation when they get stuck.</p>
+          <div class="evidence-media">
+          <figure>
+            <a href="https://learn.futurereadycampus.com/"><img src="assets/learn-evidence/learn-missions.webp" alt="The daily mission cards on the Future Ready Campus learning platform" loading="lazy" decoding="async"></a>
+            <figcaption>Future Ready Campus Learn · Daily missions</figcaption>
+          </figure>
+          </div>
+        </article>
+        <article class="evidence-card">
+          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#assessment"></use></svg>Taking on an external AI challenge</h3>
+          <p>Learners with limited AI project experience read a real business problem and submitted a working result. The task gave them a chance to apply what they had practiced in class to an unfamiliar problem.</p>
+          <p>The organizer collected both the submissions and records of how participants used AI.</p>
+          <div class="evidence-media">
+          <figure>
+            <a href="https://jocodingax.ai/blog/samil-pwc-ax-talent-war-online"><img src="assets/learn-evidence/ax-brief.webp" alt="Organizer’s announcement for the AX Talent War online task from PwC Korea" loading="lazy" decoding="async"></a>
+            <figcaption>JoCoding AX Partners · Official task announcement (Korean)</figcaption>
+          </figure>
+          </div>
+        </article>
       </div>
       <div class="teaching-results">
         <h3>Learners put their work to the test before the course ended</h3>
@@ -444,95 +431,15 @@
           </figure></li>
         </ul>
       </div>
-      <div class="learning-story">
-        <article class="evidence-card">
-          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#feedback"></use></svg>Showing a peer what changed in a game</h3>
-          <p>One learner ran two versions of their game and explained what had changed. A peer pointed out that keyboard controls made it easier to pause. They then discussed how to adjust backgrounds and speed for different difficulty levels.</p>
-          <p>Learners start with a daily mission and can revisit Python, networking or security automation when they get stuck.</p>
-          <div class="evidence-media">
-          <figure>
-            <a href="https://learn.futurereadycampus.com/"><img src="assets/learn-evidence/learn-missions.webp" alt="The daily mission cards on the Future Ready Campus learning platform" loading="lazy" decoding="async"></a>
-            <figcaption>Future Ready Campus Learn · Daily missions</figcaption>
-          </figure>
-          </div>
-        </article>
-        <article class="evidence-card">
-          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#assessment"></use></svg>Taking on an external AI challenge</h3>
-          <p>Learners with limited AI project experience read a real business problem and submitted a working result. The task gave them a chance to apply what they had practiced in class to an unfamiliar problem.</p>
-          <p>The organizer collected both the submissions and records of how participants used AI.</p>
-          <div class="evidence-media">
-          <figure>
-            <a href="https://jocodingax.ai/blog/samil-pwc-ax-talent-war-online"><img src="assets/learn-evidence/ax-brief.webp" alt="Organizer’s announcement for the AX Talent War online task from PwC Korea" loading="lazy" decoding="async"></a>
-            <figcaption>JoCoding AX Partners · Official task announcement (Korean)</figcaption>
-          </figure>
-          </div>
-        </article>
-        <article class="evidence-card">
-          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#printer"></use></svg>Starting with parts while we wait for the robot</h3>
-          <p>Pollen Robotics confirmed the Microduck order on <strong>September 2, 2026</strong>. While we wait for delivery, we bought a <strong>Bambu Lab A1 3D printer</strong>.</p>
-          <p>We're building a shared print queue with a learner. Each person can attach a part file and see when their turn is coming. If a printed part doesn’t fit, they can revise the design and add the next version to the queue.</p>
-          <div class="evidence-media paired">
-          <figure>
-            <a href="https://pollen-robotics.com/microduck/blog/introducing-microduck/"><img src="assets/learn-evidence/microduck.webp" alt="A real Microduck from Pollen Robotics" loading="lazy" decoding="async"></a>
-            <figcaption>Microduck · Manufacturer’s photo</figcaption>
-          </figure>
-          <figure>
-            <a href="https://kr.store.bambulab.com/products/a1"><img src="assets/learn-evidence/bambu-a1.webp" alt="Bambu Lab A1 3D printer" loading="lazy" decoding="async"></a>
-            <figcaption>Bambu Lab A1 · Product photo from purchase record</figcaption>
-          </figure>
-          </div>
-        </article>
-        <article class="evidence-card">
-          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#factory"></use></svg>Testing robotics tasks with manufacturing practitioners</h3>
-          <p>We're collaborating on robotics task preparation with a KGM engineer and Physical AI Bootcamp instructor Beomsu Kim.</p>
-          <p>Start with our <a href="courses/">public robot arm missions</a>. Next, we plan to define a shop-floor task and its evaluation criteria, then test whether candidate records of mistakes and retries help in an interview.</p>
-          <div class="evidence-media">
-          <figure>
-            <a href="courses/"><img src="assets/learn-evidence/robot-missions.webp" alt="The public robot arm mission list with setup and first simulation" loading="lazy" decoding="async"></a>
-            <figcaption>Physical Spark · Public robot arm missions</figcaption>
-          </figure>
-          </div>
-        </article>
-      </div>
     </div>
   </div>
 </section>
 
 <section id="field-story">
-  <div class="wrap field-story">
+  <div class="wrap field-story" id="scenes">
     <article lang="ko" data-copy-lang="ko">
-      <h2>로봇을 기다리는 동안, 실력을 기르는 방법을 다듬었습니다</h2>
-
-      <h3>우리가 이미 가진 수업에서 먼저 시작했습니다</h3>
-      <p>로봇을 다룰 사람을 어떻게 기르고 알아볼지 고민했습니다. 장비가 도착하기 전에 해볼 수 있는 중간 단계가 있었습니다.
-        이미 맡고 있던 대전 에이전틱 AI 수업과 직접 만든 학습 플랫폼을 활용하는 일이었습니다. 두 반에서 학습자가 과제를 선택하고,
-        다른 사람이 써보는 모습을 보고, 디버깅과 재시도를 해보도록 수업을 운영했습니다.</p>
-      <p>창업 멘토링에서는 채용 담당자가 현장에 보낼 사람의 역량을 어떻게 알아볼지 먼저 생각해 보자는 의견을 들었습니다.
-        소프트웨어 수업에서 실제로 확인한 그 과정을, 다음에는 로봇을 다루는 일에서도 관찰할 수 있을지 시험하려 합니다.</p>
-
-      <h3>처음엔 무엇부터 배워야 할지 물었습니다</h3>
-      <p>대전의 에이전틱 AI 수업에서 처음 만난 학습자들은 자격증이 필요한지, 기본기가 무엇인지, AI를 자기 과제에 어떻게 쓸지 물었습니다. 1:1 멘토링에서 만들고 싶은 결과와 당장 막힌 지점을 짚었습니다. 학습 플랫폼에서는 오늘의 미션을 열고, 필요한 파이썬·네트워크·보안 자동화 실습으로 돌아가 다시 시도했습니다.</p>
-      <h3>처음 쓰는 동료에게, 말없이 화면을 맡겨 봅니다</h3>
-      <p>캡스톤에서는 두 강사가 각자의 학습 기록을 보고, 서로 도움을 줄 수 있는 사람을 짝지었습니다.
-        학습자는 미리 그날의 질문을 보고 자기 답을 준비합니다. 동료가 처음 쓰는 사람처럼 5분간 서비스를 써보면,
-        만든 사람은 설명을 잠시 멈추고 상대가 어디서 망설이는지 지켜봅니다. 역할을 바꿔 같은 질문으로 한 번 더 해봅니다.</p>
-      <p>동료는 좋았던 점을 구체적으로 말하고, 다음에 바꿔볼 것을 함께 찾습니다. 한 학습자의 사용 설명서를 본 동료는
-        처음 쓰는 사람이 따라갈 수 있게 만든 점을 특히 좋게 봤습니다. 게임을 만든 다른 학습자는 일시정지가 쉬워진 버전을 보여주고
-        난이도에 따라 배경과 속도를 바꿔볼지 의논했습니다. 정기 멘토링에서는 잠시 화면에서 물러나 프로젝트가 풀고 싶은 문제와 방향을 다시 봅니다.</p>
-
-      <h3>직접 만들고 설명할 때 세 가지 사고를 연습합니다</h3>
-      <ul>
-        <li><strong>비판적 사고.</strong> AI가 내놓은 답을 실행해 보고, 그 답을 뒷받침하는 근거를 확인합니다.</li>
-        <li><strong>컴퓨팅 사고.</strong> 큰 과제를 작게 나누고, 어디서 예상과 달라졌는지 한 단계씩 확인합니다.</li>
-        <li><strong>확률적 사고.</strong> 가능한 설명들을 비교하고, 새로운 증거가 생기면 처음 생각한 원인을 바꿉니다.</li>
-      </ul>
-
-      <h3>로봇 교육을 하는 사람들에게 물었습니다</h3>
-      <p>11월 12일에는 대전에서 로봇 교육과정을 준비하는 김범수 강사를 만나, 처음 로봇을 다루는 학습자에게 어떤 순서로 실습을 열어줄지 이야기를 들었습니다.
-        SKT 알레프 교육 설계 경험이 있는 최주용 강사와는 부트캠프를 운영하며 학습 기록을 어떻게 관리하고 개선할지 논의했습니다.</p>
-
-      <h3>다음 실험은 시뮬레이션에서 시작합니다</h3>
-      <p>마이크로덕 실물을 기다리는 동안 에이전틱 AI 수업에서 익힌 방식을 로봇 과제에도 적용하려 합니다. 노트북에서 할 수 있는 로봇팔 미션을 공개했고, 부품 출력 요청을 순서대로 처리할 웹 서비스도 개발 중입니다.</p>
+      <h2>같은 실습 방식을 로봇 과제로 옮기고 있습니다</h2>
+      <p>다음 단계는 노트북에서 로봇을 움직이고, 조건을 바꿔 결과가 어떻게 달라지는지 기록하는 일입니다. 마이크로덕의 동작을 공식 시뮬레이터에서 실행해 봤고, 로봇팔 입문 과제도 공개했습니다.</p>
       <div class="simulation-shots">
         <figure>
           <a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator"><img src="assets/learn-evidence/microduck-simulator.webp" alt="공식 무조코 시뮬레이터에서 실행한 가상 마이크로덕" loading="lazy" decoding="async" width="960" height="601"></a>
@@ -550,42 +457,39 @@
           <figcaption>무조코 양팔 로봇의 큐브 옮기기 실습 환경 · <a href="courses/pat-me-on-the-back.html">시뮬레이터 실습 안내</a></figcaption>
         </figure>
       </div>
-      <p>예를 들어 로봇팔이 물체를 옮기다 떨어뜨리면, 어디서 놓쳤는지와 다음에 무엇을 바꿨는지를 남깁니다. 제조사와 과제 조건을 함께 정하고, 담당자가 그 기록에서 실제 면접 질문을 만들 수 있는지 확인하려 합니다.</p>
-      <p><a href="courses/#/m2">물체 집어 옮기기 미션 보기</a> · <a href="#labs">제조 현장 과제 함께 정하기</a></p>
+      <p>11월 12일에는 김범수 강사와 초보자가 로봇 실습을 시작할 순서를, 최주용 강사와는 부트캠프에서 학습 기록을 관리하는 방법을 논의했습니다.</p>
+      <div class="learning-story">
+        <article class="evidence-card">
+          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#printer"></use></svg>로봇을 기다리며 부품 제작부터 시작했습니다</h3>
+          <p>폴렌 로보틱스의 마이크로덕 주문은 <strong>2026년 9월 2일 확인</strong>됐고 배송을 기다리고 있습니다. 그 사이 <strong>뱀부랩 A1 3D 프린터</strong>를 구입했습니다.</p>
+          <p>학습자와 함께 공용 프린터의 출력 대기 목록을 만들고 있습니다. 자기 부품의 파일과 요청을 남기고 출력 차례를 확인할 수 있게 하려는 겁니다. 출력한 부품이 맞지 않으면 설계를 고쳐 다음 요청에 올리는 데 쓸 수 있습니다.</p>
+          <div class="evidence-media paired">
+          <figure>
+            <a href="https://pollen-robotics.com/microduck/blog/introducing-microduck/"><img src="assets/learn-evidence/microduck.webp" alt="폴렌 로보틱스가 공개한 마이크로덕 실물 사진" loading="lazy" decoding="async"></a>
+            <figcaption>마이크로덕 · 제조사 공개 사진</figcaption>
+          </figure>
+          <figure>
+            <a href="https://kr.store.bambulab.com/products/a1"><img src="assets/learn-evidence/bambu-a1.webp" alt="뱀부랩 A1 3D 프린터 제품 사진" loading="lazy" decoding="async"></a>
+            <figcaption>뱀부랩 A1 · 구매 내역의 제품 사진</figcaption>
+          </figure>
+          </div>
+        </article>
+        <article class="evidence-card">
+          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#factory"></use></svg>현장 과제를 준비하는 사람들과 협업하고 있습니다</h3>
+          <p>KGM 엔지니어 및 피지컬 AI 부트캠프를 진행 중인 김범수 강사와 로봇 과제 준비를 위해 협업하고 있습니다.</p>
+          <p><a href="courses/">공개 로봇팔 미션</a>에는 설치부터 첫 시뮬레이션까지 따라 할 수 있는 안내를 담았습니다.</p>
+          <div class="evidence-media">
+          <figure>
+            <a href="courses/"><img src="assets/learn-evidence/robot-missions.webp" alt="설치와 첫 시뮬레이션을 포함한 공개 로봇팔 미션 목록" loading="lazy" decoding="async"></a>
+            <figcaption>피지컬 스파크 · 현재 공개된 로봇팔 미션</figcaption>
+          </figure>
+          </div>
+        </article>
+      </div>
     </article>
-
     <article lang="en" data-copy-lang="en">
-      <h2>While waiting for the robot, we refined how learners build their skills</h2>
-
-      <h3>We started with the classes we already taught</h3>
-      <p>We wanted to understand how to train and recognize people who can work with robots. There was something we could do while waiting for the equipment:
-        use our agentic AI classes in Daejeon and the learning platform we had built. In both cohorts, learners chose a task, watched someone else try what they had built, and debugged and tried again.</p>
-      <p>A startup mentor asked how a hiring manager could assess someone they might put on a factory floor.
-        Our next experiment is to see if we can observe the same kinds of decisions in robotics that we saw in software projects.</p>
-
-      <h3>Learners started by asking what to learn first</h3>
-      <p>In our agentic AI classes in Daejeon, learners asked whether they needed a certification, what foundations mattered, and how to use AI in their own projects. In one-to-one mentoring, we identified the result they wanted and where they were stuck. On our learning platform, they could open the daily mission, revisit Python, networking, or security automation exercises, and try again.</p>
-      <h3>Let a first-time user try it without coaching</h3>
-      <p>During the capstone, the two instructors looked at each learner’s work and paired people who could help each other.
-        Learners prepared answers to the day’s questions. Then a peer tried the app as a first-time user for five minutes, while its creator paused
-        the explanation and watched for hesitation. The learners then swapped roles and used the same questions.</p>
-      <p>Peers pointed out what worked and discussed what they might change next. One peer appreciated an instruction guide that a first-time user could follow.
-        Another learner showed a version of their game that was easier to pause and discussed how the background and speed could change with difficulty.
-        In regular mentoring, we then took a step back to revisit the problem each project was trying to solve.</p>
-
-      <h3>Building and explaining gives learners three ways to think</h3>
-      <ul>
-        <li><strong>Critical thinking.</strong> Run what AI suggests and check the evidence behind the answer.</li>
-        <li><strong>Computational thinking.</strong> Break the task into steps and find where the result diverges from expectations.</li>
-        <li><strong>Probabilistic thinking.</strong> Compare possible explanations and change your mind when new evidence comes in.</li>
-      </ul>
-
-      <h3>We spoke with robotics and bootcamp instructors</h3>
-      <p>On November 12, we spoke with Beomsu Kim, who was preparing a robotics curriculum in Daejeon, about how to sequence practice for beginners.
-        We also discussed bootcamp operations and how to improve learning records with Juyong Choi, who has designed education for SKT ALEPH.</p>
-
-      <h3>The next experiment starts in simulation</h3>
-      <p>While waiting for the Microduck hardware, we plan to apply the approach from our agentic AI classes to robotics. We've published robot arm missions that run on a laptop and are developing a web app to queue requests for printed parts.</p>
+      <h2>We are bringing the same approach to robotics</h2>
+      <p>The next step is to run a robot on a laptop and record what changes when we vary a condition. We ran Microduck in the official simulator and published introductory robot arm missions.</p>
       <div class="simulation-shots">
         <figure>
           <a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator"><img src="assets/learn-evidence/microduck-simulator.webp" alt="A virtual Microduck running in the official MuJoCo simulator" loading="lazy" decoding="async" width="960" height="601"></a>
@@ -603,109 +507,44 @@
           <figcaption>Starting scene of the MuJoCo two-arm cube transfer environment · <a href="courses/pat-me-on-the-back.html">Read the simulator guide</a></figcaption>
         </figure>
       </div>
-      <p>If an arm drops an object while moving it, for example, we want to record where it went wrong and what changed on the next attempt. We plan to agree on task conditions with a manufacturer and see whether the person reviewing the record can turn it into a useful interview question.</p>
-      <p><a href="courses/#/m2">Try the pick-and-place mission</a> · <a href="#labs">Help define a shop-floor task</a></p>
+      <p>On November 12, we spoke with Beomsu Kim about how to sequence practice for robotics beginners and with Juyong Choi about managing learning records in a bootcamp.</p>
+      <div class="learning-story">
+        <article class="evidence-card">
+          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#printer"></use></svg>Starting with parts while we wait for the robot</h3>
+          <p>Pollen Robotics confirmed the Microduck order on <strong>September 2, 2026</strong>. While we wait for delivery, we bought a <strong>Bambu Lab A1 3D printer</strong>.</p>
+          <p>We're building a shared print queue with a learner. Each person can attach a part file and see when their turn is coming. If a printed part doesn’t fit, they can revise the design and add the next version to the queue.</p>
+          <div class="evidence-media paired">
+          <figure>
+            <a href="https://pollen-robotics.com/microduck/blog/introducing-microduck/"><img src="assets/learn-evidence/microduck.webp" alt="A real Microduck from Pollen Robotics" loading="lazy" decoding="async"></a>
+            <figcaption>Microduck · Manufacturer’s photo</figcaption>
+          </figure>
+          <figure>
+            <a href="https://kr.store.bambulab.com/products/a1"><img src="assets/learn-evidence/bambu-a1.webp" alt="Bambu Lab A1 3D printer" loading="lazy" decoding="async"></a>
+            <figcaption>Bambu Lab A1 · Product photo from purchase record</figcaption>
+          </figure>
+          </div>
+        </article>
+        <article class="evidence-card">
+          <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#factory"></use></svg>Preparing tasks with robotics practitioners</h3>
+          <p>We're collaborating on robotics task preparation with a KGM engineer and Physical AI Bootcamp instructor Beomsu Kim.</p>
+          <p>Our <a href="courses/">public robot arm missions</a> walk learners through setup and their first simulation.</p>
+          <div class="evidence-media">
+          <figure>
+            <a href="courses/"><img src="assets/learn-evidence/robot-missions.webp" alt="The public robot arm mission list with setup and first simulation" loading="lazy" decoding="async"></a>
+            <figcaption>Physical Spark · Public robot arm missions</figcaption>
+          </figure>
+          </div>
+        </article>
+      </div>
     </article>
   </div>
 </section>
 
-<section id="missions"><div class="wrap">
-  <h2 class="sec"><span data-copy-lang="ko">로봇팔 미션</span><span data-copy-lang="en">Level select · mission map</span></h2>
-  <h3 class="lead"><span data-copy-lang="ko">세 가지 미션으로 시작하세요</span><span data-copy-lang="en">Three tracks to start.</span></h3>
-  <svg class="circuit" viewBox="0 0 900 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M60 40 C 260 6, 360 6, 460 30 S 700 54, 840 16" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="7 7"/>
-    <circle cx="60" cy="40" r="9" fill="var(--red)"/><circle cx="460" cy="30" r="9" fill="var(--blue)"/><circle cx="840" cy="16" r="9" fill="var(--gold)"/>
-  </svg>
-  <div class="levels">
-    <div class="lvl" style="--c:var(--red)" onclick="location.href='courses/#/m1'">
-      <div class="num">1</div><img class="glyph" src="assets/brand/mission-1-pat.svg" alt="어깨 위로 굽어 올라가는 로봇팔" data-en-alt="An arm arcing over toward a shoulder"><div class="meta"><span data-copy-lang="ko">입문 · 약 1시간</span><span data-copy-lang="en">BEGINNER · ~1h</span></div><h4><span data-copy-lang="ko">등을 토닥이는 로봇팔</span><span data-copy-lang="en">Pat me on the back</span></h4>
-      <p><span data-copy-lang="ko">로봇팔을 조립해 등을 가볍게 토닥이는 동작을 만들어 보세요.</span><span data-copy-lang="en">Build the arm, make it gently pat your back. A warm first win.</span></p>
-      <div class="stars">★☆☆☆☆</div><br><span class="pill"><span data-copy-lang="ko">맥에서 실습 가능</span><span data-copy-lang="en">Mac-friendly</span></span>
-    </div>
-    <div class="lvl" style="--c:var(--blue)" onclick="location.href='courses/#/m2'">
-      <div class="num">2</div><img class="glyph" src="assets/brand/mission-2-pick.svg" alt="두 받침대 사이에서 블록을 들어 올리는 집게" data-en-alt="A gripper lifting a cube between two pads"><div class="meta"><span data-copy-lang="ko">입문 · 약 2시간</span><span data-copy-lang="en">BEGINNER · ~2h</span></div><h4><span data-copy-lang="ko">물체 집어 옮기기</span><span data-copy-lang="en">Pick &amp; place</span></h4>
-      <p><span data-copy-lang="ko">물체를 집어 다른 곳에 놓으면서 로봇팔 조작의 기본을 익힙니다.</span><span data-copy-lang="en">Grab an object, move it. The "Hello World" of manipulation.</span></p>
-      <div class="stars">★★☆☆☆</div><br><span class="pill"><span data-copy-lang="ko">시뮬레이션 또는 실물</span><span data-copy-lang="en">sim or real</span></span>
-    </div>
-    <div class="lvl" style="--c:var(--gold)" onclick="location.href='courses/#/m3'">
-      <div class="num">3</div><img class="glyph" src="assets/brand/mission-3-light.svg" alt="평평해지는 음성 파형 옆에 켜진 빨간 정지 신호" data-en-alt="A red stop signal beside a waveform flattening to a line"><div class="meta"><span data-copy-lang="ko">중급 · 약 4시간</span><span data-copy-lang="en">INTERMEDIATE · ~4h</span></div><h4><span data-copy-lang="ko">무궁화꽃이 피었습니다</span><span data-copy-lang="en">Red Light, Green Light</span></h4>
-      <p><span data-copy-lang="ko">말하는 동안 로봇이 움직이고, 말이 끊기는 순간 멈추게 합니다.</span><span data-copy-lang="en">The robot moves while you speak, freezes the instant you stop. The one Squid Game made famous.</span></p>
-      <div class="stars">★★★★☆</div><br><span class="pill"><span data-copy-lang="ko">동료 리뷰에 적합</span><span data-copy-lang="en">peer-review shines</span></span>
-    </div>
-  </div>
-  <div style="text-align:center; margin-top:26px;">
-    <a class="btn btn-start mono" style="display:inline-block;" href="courses/"><span data-copy-lang="ko">▶ 전체 미션 보기</span><span data-copy-lang="en">▶ Open the mission map</span></a>
-  </div>
-</div></section>
-
-<section id="why-now"><div class="wrap">
-  <h2 class="sec"><span data-copy-lang="ko">왜 지금인가</span><span data-copy-lang="en">Why now</span></h2>
-  <h3 class="lead"><span data-copy-lang="ko">기업은 로봇을 도입할 사람을 찾고 있습니다. 그 역량은 어떻게 알아볼까요?</span><span data-copy-lang="en">Everyone is hiring for this. Nobody can tell who is any good at it.</span></h3>
-  <div class="whynow">
-    <div>
-      <p style="margin-top:0"><span data-copy-lang="ko">우리가 만드는 것의 상당수는 서비스형 소프트웨어, 사내 자동화, 인공지능 전환 도구입니다. 이제 클로드, 챗지피티, 제미나이가 이 소프트웨어 작업의 일부를 맡습니다. 소프트웨어를 만드는 일이 쉬워질수록 <b>실제 장비를 움직이는 능력</b>이 중요해집니다.</span><span data-copy-lang="en">Most of what we build is software — SaaS, internal automation, AX. And
-        that work is being done by Claude and ChatGPT and Gemini now, precisely <i>because</i> it is
-        software. When making software becomes a commodity, what is left is <b>the side with a
-        body</b>.</span></p>
-      <p><span data-copy-lang="ko"><b>이제 자연어로 로봇을 다룰 수 있게 됐습니다.</b> 예전에는 로봇에게 “저 상자를 옮겨 줘”라고 해도 동작으로 이어지기 어려웠습니다. 지금은 시각 정보와 언어를 로봇 동작으로 연결하는 <b>시각·언어·행동 모델(VLA)</b>이 그 간격을 좁히고 있습니다.</span><span data-copy-lang="en"><b>And that side just became addressable.</b> Five years ago, telling a robot "move that box
-        over there" did nothing at all — the same way talking to AI did nothing before LLMs. Now you do
-        that ten times a day. The equivalent shift is happening in robots right now, and it has one
-        name worth learning: <b>VLA</b>.</span></p>
-      <p><span data-copy-lang="ko"><b>한국에는 이를 시험할 제조 현장이 있습니다.</b> 제조업 종사자 1만 명당 로봇은 1,220대로 세계 1위입니다. 미국의 네 배, 세계 평균의 아홉 배 수준입니다(<a href="https://ifr.org/" target="_blank" rel="noopener">국제로봇연맹 2025년 보고서</a>). 정부도 2030년 피지컬 AI 세계 1위를 정책 목표로 세웠습니다.</span><span data-copy-lang="en"><b>Korea is where you would test it.</b> 1,220 robots per 10,000 manufacturing workers —
-        first in the world, <b>four times the US</b> and nine times the global average
-        (<a href="https://ifr.org/" target="_blank" rel="noopener">IFR World Robotics 2025</a>). The
-        government has written "first in the world in Physical AI by 2030" into national policy. The
-        testbed is already here.</span></p>
-      <p><span data-copy-lang="ko"><b>기업이 맞닥뜨린 문제는 역량을 알아보기 어렵다는 점입니다.</b> 현장에서 인공지능을 도입하는 엔지니어는 생긴 지 오래되지 않은 직무입니다. 이력서만 봐서는 실제로 문제를 해결할 수 있는 사람인지 알기 어렵습니다. 기업이 직접 과제를 내는 해커톤을 여는 이유입니다.</span><span data-copy-lang="en"><b>So here is the bottleneck.</b> Companies want to hire AI forward deployed engineers right
-        now and cannot — not for lack of budget, but because they cannot tell candidates apart. There
-        is no track record to read: the role is too new for anyone to have ten years of it, so a CV
-        does not discriminate. <b>Which is why they run hackathons.</b> That is the market admitting,
-        in public, that it cannot see this on paper.</span></p>
-      <p><span data-copy-lang="ko"><b>피지컬 AI에서는 장비가 현장마다 다릅니다.</b> 비슷한 경력을 가진 두 사람도 어떤 장비와 환경을 다뤘는지 비교하기 어렵습니다. 채용 담당자에게 필요한 것은 지원자가 실제로 어떻게 일하는지 보여주는 기록입니다.</span><span data-copy-lang="en"><b>Physical AI makes it worse.</b> The hardware differs from shop to shop, so even two people
-        with real experience have experience that does not compare. So the question a hiring manager
-        is actually stuck on is not "where do I find them" — it is
-        <b>"how would I recognise one?"</b></span></p>
-      <p><span data-copy-lang="ko"><b>소프트웨어 엔지니어가 그 일을 배울 수 있습니다.</b> 분산 시스템에서 문제를 찾아 고친 경험은 로봇 작업 장비의 오류를 진단하는 데도 도움이 됩니다. 필요한 것은 배울 경로와 실제로 해본 일을 보여줄 방법입니다.</span><span data-copy-lang="en"><b>The people are already here.</b> The same commoditization that started this left the
-        largest pool of retrainable engineers there has ever been. Someone who can debug a distributed
-        system is most of the way to debugging a robot cell. What is missing is not aptitude — it is a
-        path, and a way to prove you walked it.</span></p>
-      <p><span data-copy-lang="ko"><b>그래서 상시 도전할 수 있는 로봇 과제를 만들고 있습니다.</b> 시뮬레이터에서 시작해 오픈소스 로봇팔로 이어지는 과정입니다. 날짜가 남은 수행 영상과 같은 과제에 도전한 동료의 의견을 함께 볼 수 있는 방식을 구상합니다. 저희 두 사람은 에콜 42에서 2년간, 학위 없이도 직접 한 일과 동료의 검토를 기록하는 방식을 경험했습니다.</span><span data-copy-lang="en"><b>So we run that hackathon permanently.</b> It starts in a simulator and ends on an
-        open-source arm, and every attempt stays on video. Nothing to be intimidated by — it is built
-        to be fun. And the footage is exactly the thing a hiring manager could not get otherwise:
-        a dated, watchable record of a person doing the actual work, judged by people who tried the
-        same task. <b>École 42</b> already proved a peer-reviewed, degree-free record can carry weight
-        in a real labour market; two of us spent two years inside it.</span></p>
-      <p style="margin-bottom:0"><a href="/docs#docs%2F02-market%2Fglobal-market.md"><span data-copy-lang="ko">세 나라에서 누가 비용을 지불할까요? →</span><span data-copy-lang="en">Who actually pays for this, in three countries →</span></a></p>
-    </div>
-    <img class="mini" src="assets/toy/cv.jpg"
-      alt="빈 카드 여섯 장 뒤에서 머리만 내민 나무 인형" data-en-alt="A fan of six identical blank cards with a wooden figure behind them, only its head showing">
-  </div>
-</div></section>
-
-<section id="how"><div class="wrap">
-  <h2 class="sec"><span data-copy-lang="ko">미션 진행 방식</span><span data-copy-lang="en">The loop</span></h2>
-  <h3 class="lead"><span data-copy-lang="ko">네 단계로 로봇 과제를 수행하고 검토 가능한 기록을 남깁니다</span><span data-copy-lang="en">Four steps, and the record at the end of them cannot be faked.</span></h3>
-  <img class="mini" src="assets/toy/peers.jpg"
-      alt="작은 장난감 로봇팔을 둘러싼 나무 인형 여섯 개" data-en-alt="Six wooden figures standing in a circle around one small toy robot arm">
-  <div class="loop">
-    <div class="step"><div class="k"><span data-copy-lang="ko">01 · 수행</span><span data-copy-lang="en">01 · PLAY</span></div><h4><span data-copy-lang="ko">미션 도전하기</span><span data-copy-lang="en">Take a mission</span></h4><p><span data-copy-lang="ko">시뮬레이터에서 로봇팔 과제를 수행합니다. 실물 과제는 이후에 진행합니다.</span><span data-copy-lang="en">Run a robot-arm challenge — in sim today, on real hardware later.</span></p><p class="out"><span data-copy-lang="ko">남는 기록 → 시각이 찍힌 시도 한 건</span><span data-copy-lang="en">Output → one attempt, timestamped.</span></p></div>
-    <div class="step"><div class="k"><span data-copy-lang="ko">02 · 공유</span><span data-copy-lang="en">02 · POST</span></div><h4><span data-copy-lang="ko">수행 영상 올리기</span><span data-copy-lang="en">Upload your run</span></h4><p><span data-copy-lang="ko">과정을 영상으로 남깁니다. 실패한 시도도 결과를 검토하는 데 도움이 됩니다.</span><span data-copy-lang="en">Drop the clip. The takes that failed count too — those are the ones the models never get to see.</span></p><p class="out"><span data-copy-lang="ko">남는 기록 → 실패 장면을 포함한 수행 영상</span><span data-copy-lang="en">Output → one attempt on video, failures included.</span></p></div>
-    <div class="step"><div class="k"><span data-copy-lang="ko">03 · 검토</span><span data-copy-lang="en">03 · REVIEW</span></div><h4><span data-copy-lang="ko">동료와 서로 검토하기</span><span data-copy-lang="en">Peer-review</span></h4><p><span data-copy-lang="ko">같은 과제에 도전한 동료끼리 서로의 수행 과정을 검토합니다. 에콜 42의 동료 평가 방식에서 배웠습니다.</span><span data-copy-lang="en">You judge other people's runs; they judge yours. École-42 style — no lecturer, no answer key.</span></p><p class="out"><span data-copy-lang="ko">남는 기록 → 같은 과제를 수행한 동료의 의견</span><span data-copy-lang="en">Output → a judgement from someone who tried the same task.</span></p></div>
-    <div class="step"><div class="k"><span data-copy-lang="ko">04 · 순위</span><span data-copy-lang="en">04 · RISE</span></div><h4><span data-copy-lang="ko">순위표에 오르기</span><span data-copy-lang="en">Climb the board</span></h4><p><span data-copy-lang="ko">검토를 거친 수행 결과가 순위표에 오릅니다. 순위가 바뀌어도 수행 기록은 남습니다.</span><span data-copy-lang="en">The runs that survive review take pole. Rankings move. The record does not.</span></p><p class="out"><span data-copy-lang="ko">남는 기록 → 실제로 한 일을 보여주는 수행 기록</span><span data-copy-lang="en">Output → a proof-of-work record no résumé can fake.</span></p></div>
-  </div>
-</div></section>
-
 <section id="setup"><div class="wrap">
-  <h2 class="sec"><span data-copy-lang="ko">실습 장비</span><span data-copy-lang="en">The real setup</span></h2>
-  <h3 class="lead"><span data-copy-lang="ko">작은 로봇팔로 실제 동작을 연습합니다</span><span data-copy-lang="en">The dream is a toy. The tool is real.</span></h3>
+  <h2 class="lead"><span data-copy-lang="ko">공개 미션에 쓰는 로봇팔</span><span data-copy-lang="en">The robot arm for the public missions</span></h2>
   <div class="setup">
     <div>
-      <p><span data-copy-lang="ko">미션에는 허깅페이스의 르로봇 프로젝트에서 지원하는 오픈소스 로봇팔 <b>SO-101</b>을 사용합니다. 부품을 3차원으로 출력해 조립할 수 있는 장비입니다. 먼저 <b>노트북에 시뮬레이터를 띄워</b> 연습하고 준비되면 로봇팔을 마련하세요. 저렴하고 공개된 장비를 쓰면 더 많은 사람이 같은 동작을 실험하고 기록할 수 있습니다.</span><span data-copy-lang="en">No RC car, really — the missions run on the <b>SO-101</b>, the low-cost, open-source 3D-printed
-      robot arm from the Hugging Face LeRobot ecosystem. Learn it in <b>simulation on your own laptop</b> first;
-      buy the arm only when you're ready. That is the whole thesis in hardware form: the arm the big
-      labs treat as a toy is the one anyone can own, print and break. Cheap, open and everywhere beats
-      expensive, closed and rare — it is the only way this data gets made by more than five companies.</span></p>
-      <p class="mono" style="font-size:13px; color:var(--muted);"><span data-copy-lang="ko">6자유도 · 오픈소스(Apache-2.0) · 수백 달러대 · 맥에서 시뮬레이션 가능</span><span data-copy-lang="en">6-DOF · open-source (Apache-2.0) · a few hundred dollars · Mac-friendly sim path</span></p>
+      <p><span data-copy-lang="ko">공개 미션은 허깅페이스 르로봇에서 지원하는 오픈소스 로봇팔 <b>SO-101</b>을 기준으로 합니다. 3D 프린터로 부품을 출력해 조립할 수 있고, 장비가 없어도 노트북 시뮬레이터에서 동작을 먼저 연습할 수 있습니다.</span><span data-copy-lang="en">The public missions use the open-source <b>SO-101</b> robot arm supported by Hugging Face LeRobot. Its parts can be 3D-printed, and you can practice movements on a laptop before assembling the arm.</span></p>
     </div>
     <div>
       <img src="assets/so101-real.jpg" alt="책상 위 집게가 달린 6자유도 오픈소스 로봇팔 SO-101" data-en-alt="The real SO-101 open-source 3D-printed 6-DOF robot arm with a gripper on a desk">
@@ -714,48 +553,46 @@
   </div>
 </div></section>
 
-<section id="scenes"><div class="wrap">
-  <h2 class="sec"><span data-copy-lang="ko">미션 무대</span><span data-copy-lang="en">The arena</span></h2>
-  <h3 class="lead"><span data-copy-lang="ko">같은 로봇팔, 다른 환경</span><span data-copy-lang="en">Same robot. Different worlds.</span></h3>
-  <div class="scenes">
-    <div class="scene"><img src="assets/playroom.jpg" alt="나무 블록과 공룡 장난감 사이의 로봇팔 차량" data-en-alt="Robot-arm RC car among wooden toy blocks and a toy dinosaur" loading="lazy"><span class="lbl"><span data-copy-lang="ko">미션 2 · 놀이방에서 물체 집어 옮기기</span><span data-copy-lang="en">Mission 2 — pick &amp; place, on the playroom floor</span></span></div>
-    <div class="scene"><img src="assets/museum.jpg" alt="이집트 유물을 전시한 박물관의 로봇팔 차량" data-en-alt="Robot-arm RC car in a moody Egyptian museum hall" loading="lazy"><span class="lbl"><span data-copy-lang="ko">다른 환경에서 더 어려운 과제에 도전하기</span><span data-copy-lang="en">Harder tracks — new worlds to master</span></span></div>
+<section id="missions"><div class="wrap" id="gallery">
+  <h2 class="lead"><span data-copy-lang="ko">지금 해볼 수 있는 로봇팔 미션</span><span data-copy-lang="en">Robot arm missions you can try now</span></h2>
+  <svg class="circuit" viewBox="0 0 900 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M60 40 C 260 6, 360 6, 460 30 S 700 54, 840 16" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="7 7"/>
+    <circle cx="60" cy="40" r="9" fill="var(--red)"/><circle cx="460" cy="30" r="9" fill="var(--blue)"/><circle cx="840" cy="16" r="9" fill="var(--gold)"/>
+  </svg>
+  <div class="levels">
+    <a class="lvl" style="--c:var(--red)" href="courses/#/m1">
+      <div class="num">1</div><img class="glyph" src="assets/brand/mission-1-pat.svg" alt="어깨 위로 굽어 올라가는 로봇팔" data-en-alt="An arm arcing over toward a shoulder"><div class="meta"><span data-copy-lang="ko">입문 · 약 1시간</span><span data-copy-lang="en">BEGINNER · ~1h</span></div><h3><span data-copy-lang="ko">등을 토닥이는 로봇팔</span><span data-copy-lang="en">Pat me on the back</span></h3>
+      <p><span data-copy-lang="ko">로봇팔을 조립해 등을 가볍게 토닥이는 동작을 만들어 보세요.</span><span data-copy-lang="en">Build the arm, make it gently pat your back. A warm first win.</span></p>
+      <div class="stars">★☆☆☆☆</div><br><span class="pill"><span data-copy-lang="ko">맥에서 실습 가능</span><span data-copy-lang="en">Mac-friendly</span></span>
+    </a>
+    <a class="lvl" style="--c:var(--blue)" href="courses/#/m2">
+      <div class="num">2</div><img class="glyph" src="assets/brand/mission-2-pick.svg" alt="두 받침대 사이에서 블록을 들어 올리는 집게" data-en-alt="A gripper lifting a cube between two pads"><div class="meta"><span data-copy-lang="ko">입문 · 약 2시간</span><span data-copy-lang="en">BEGINNER · ~2h</span></div><h3><span data-copy-lang="ko">물체 집어 옮기기</span><span data-copy-lang="en">Pick &amp; place</span></h3>
+      <p><span data-copy-lang="ko">물체를 집어 다른 곳에 놓으면서 로봇팔 조작의 기본을 익힙니다.</span><span data-copy-lang="en">Grab an object, move it. The "Hello World" of manipulation.</span></p>
+      <div class="stars">★★☆☆☆</div><br><span class="pill"><span data-copy-lang="ko">시뮬레이션 또는 실물</span><span data-copy-lang="en">sim or real</span></span>
+    </a>
+    <a class="lvl" style="--c:var(--gold)" href="courses/#/m3">
+      <div class="num">3</div><img class="glyph" src="assets/brand/mission-3-light.svg" alt="평평해지는 음성 파형 옆에 켜진 빨간 정지 신호" data-en-alt="A red stop signal beside a waveform flattening to a line"><div class="meta"><span data-copy-lang="ko">중급 · 약 4시간</span><span data-copy-lang="en">INTERMEDIATE · ~4h</span></div><h3><span data-copy-lang="ko">무궁화꽃이 피었습니다</span><span data-copy-lang="en">Red Light, Green Light</span></h3>
+      <p><span data-copy-lang="ko">말하는 동안 로봇이 움직이고, 말이 끊기는 순간 멈추게 합니다.</span><span data-copy-lang="en">Make the robot move while you speak and stop when you go quiet.</span></p>
+      <div class="stars">★★★★☆</div><br><span class="pill"><span data-copy-lang="ko">동료 리뷰에 적합</span><span data-copy-lang="en">peer-review shines</span></span>
+    </a>
+  </div>
+  <div style="text-align:center; margin-top:26px;">
+    <a class="btn btn-start mono" style="display:inline-block;" href="courses/"><span data-copy-lang="ko">▶ 전체 미션 보기</span><span data-copy-lang="en">▶ Open the mission map</span></a>
   </div>
 </div></section>
 
-<section id="gallery"><div class="wrap">
-  <h2 class="sec"><span data-copy-lang="ko">공개 자료</span><span data-copy-lang="en">Published material</span></h2>
-  <h3 class="lead"><span data-copy-lang="ko">지금 확인할 수 있는 학습 기록과 실습</span><span data-copy-lang="en">Learning records and exercises you can see now</span></h3>
-  <p data-copy-lang="ko"><a href="#learning-to-hiring">멘토링 발언과 두 반의 활동 성과 보기</a> · <a href="courses/">공개 로봇팔 미션 시작하기</a></p>
-  <p data-copy-lang="en"><a href="#learning-to-hiring">Read mentoring excerpts and cohort outcomes</a> · <a href="courses/">Start a public robot arm mission</a></p>
-</div></section>
-
-<section id="labs"><div class="wrap">
+<section id="labs"><div class="wrap field-story" id="roadmap">
   <div data-copy-lang="ko">
-  <h2 class="lead">제조 현장에 맞는 로봇 과제를 함께 만들어요</h2>
-  <p>현장에서 엔지니어에게 맡기고 싶은 작업 하나를 알려주세요.
-    그 작업을 연습할 과제와 평가 기준을 설계하고, 수행 영상과 기록이 역량을 판단하는 데 도움이 되는지 함께 검증하고자 합니다.</p>
-  <p><a class="btn btn-ghost" style="display:inline-block;"
-    href="https://github.com/FutureReadyCampus/site-physical-spark/issues">깃허브에서 현장 과제 제안하기</a></p>
+    <h2>다음 검증은 제조사의 작업 하나에서 시작합니다</h2>
+    <p>현장에서 엔지니어에게 맡기고 싶은 작업 하나를 알려주세요. 먼저 작업 조건과 평가 기준을 정해 시뮬레이터에서 시도하고, 이어 같은 과제를 실제 장비에서 시험하려 합니다.</p>
+    <p>마지막으로 제조사 담당자가 수행 영상과 재시도 기록을 보고 지원자의 판단을 이해하거나 면접 질문을 만들 수 있는지 확인하겠습니다.</p>
+    <a class="btn btn-ghost" href="https://github.com/FutureReadyCampus/site-physical-spark/issues">현장 과제 제안하기</a>
   </div>
   <div data-copy-lang="en">
-  <h2 class="lead">Help us build a robotics task for your factory</h2>
-  <p>Tell us one job you want an engineer to perform on your shop floor.
-    Together we can define a practice task and evaluation criteria, then test whether videos and work records help you assess candidates.</p>
-  <p><a class="btn btn-ghost" style="display:inline-block;"
-    href="https://github.com/FutureReadyCampus/site-physical-spark/issues">Suggest a factory task on GitHub</a></p>
-  </div>
-</div></section>
-
-<section id="roadmap"><div class="wrap">
-  <h2 class="sec"><span data-copy-lang="ko">다음 실습 계획</span><span data-copy-lang="en">What we plan to test next</span></h2>
-  <div data-copy-lang="ko">
-    <p>브라우저에서 로봇 동작을 관찰하고 조건을 한 가지씩 바꾸는 미션부터 시작합니다. 다음에는 실제 장비에서도 같은 과제를 시도하고, 학습자가 어디에서 막혔는지 수행 기록으로 확인하겠습니다.</p>
-    <p>제조 현장의 작업을 실습으로 옮길 때는 현장 담당자와 함께 과제와 평가 기준을 정하려 합니다. <a href="join.html">함께 만들기 →</a></p>
-  </div>
-  <div data-copy-lang="en">
-    <p>We plan to start with missions where learners observe the robot in a browser and change one condition at a time. Then we’ll try the same task on real hardware and review the work logs to see where learners get stuck.</p>
-    <p>For tasks drawn from manufacturing, we plan to define the exercise and assessment criteria with practitioners. <a href="join.html">Come build it with us →</a></p>
+    <h2>The next test starts with one factory task</h2>
+    <p>Tell us one job you want an engineer to perform on your shop floor. We plan to agree on the task conditions and criteria, try it in simulation, and then run the same task on real hardware.</p>
+    <p>We will then ask the manufacturer whether the videos and records of retries help reviewers understand candidates’ decisions and form interview questions.</p>
+    <a class="btn btn-ghost" href="https://github.com/FutureReadyCampus/site-physical-spark/issues">Suggest a factory task</a>
   </div>
 </div></section>
 
