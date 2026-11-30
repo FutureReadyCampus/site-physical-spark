@@ -1,32 +1,23 @@
 # Deployment & CD
 
-How `physical-spark.com` ships, following the same pattern as the
-other services on the bit-habit k3s box (`static-web`, `llm-app-lab`, …).
+## Current publishing path
 
-## TL;DR
+Physical Spark is a Future Ready Campus service. Its repository is
+[FutureReadyCampus/site-physical-spark](https://github.com/FutureReadyCampus/site-physical-spark).
+The local company workspace uses `site-physical-spark/`. The production
+checkout remains at `/home/ubuntu/workspace/physical-spark`, which the site pod mounts.
 
-Push to `main` → GitHub Actions SSHes into the server → the server pulls this
-repo, restarts what needs restarting, and re-applies the k8s manifests. No
-manual step.
+Open [Branding → 사이트 → Physical Spark](https://studio.futurereadycampus.com/br-branding/sites/?site=spark)
+to save a private draft, preview the page and publish. Studio runs the content
+checks, pushes the approved revision, waits for GitHub CI, fast-forwards the
+production checkout and compares the public response with that revision.
+The operator can retry a failed release or prepare a draft of the previous body.
 
-```
-git push origin main      # that's the whole deploy
-```
+For application code and infrastructure, review the exact commit and its CI
+results before using the production deployment script. The legacy GitHub SSH
+deployment workflow described below is disabled.
 
-**Kubernetes does not watch GitHub.** It only keeps a declared state true
-("one Pod must be running"), so it restarts crashed Pods but will never notice
-that you pushed. Something outside the cluster has to say "there is new code" —
-here that is GitHub Actions. This trips up nearly everyone; there is no
-in-cluster CD tool (no Flux/Argo) on this box.
-
-You can also trigger it by hand from the repo's **Actions** tab
-(`workflow_dispatch`), or run it directly on the box:
-
-```
-ssh bit-habit ~/workspace/physical-spark-deploy.sh
-```
-
-## The CD pattern (shared across the cluster)
+## Historical SSH deployment configuration
 
 The box has **no in-cluster CD tool** (no Flux/Argo/Keel) and **no cron**.
 Every service deploys the same way: a per-repo **GitHub Actions** workflow SSHes
