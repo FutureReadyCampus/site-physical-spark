@@ -88,11 +88,20 @@
   .learning-evidence{color:var(--fg);}
   .learning-evidence > .lead{margin:0 0 18px; font-size:clamp(24px,4vw,36px); line-height:1.25; word-break:keep-all;}
   .learning-evidence .story-intro{max-width:68ch; margin:0 0 24px; word-break:keep-all;}
-  .learning-metrics{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 0 8px;}
-  .learning-metrics > div{padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--card);}
-  .learning-metrics dt{font-size:13px; color:#6e5e48; word-break:keep-all;}
-  .learning-metrics dd{margin:0; font-size:clamp(22px,4vw,32px); font-weight:900; line-height:1.25;}
-  .learning-evidence .story-source{margin:0 0 30px; font-size:13px; color:#6e5e48;}
+  .teaching-results{padding:16px 18px; margin:0 0 22px; border-radius:12px;
+    border:1px solid var(--line); background:var(--card);}
+  .teaching-results h3{margin:0 0 8px; font-size:20px; line-height:1.3;}
+  .teaching-results ul{margin:0 0 6px; padding-left:1.25em;}
+  .teaching-results li{margin:5px 0; word-break:keep-all;}
+  .teaching-results small{color:#6e5e48;}
+  .mentoring-voices{margin:26px 0 32px;}
+  .mentoring-voices h3{margin:0 0 8px; font-size:clamp(21px,3vw,28px); word-break:keep-all;}
+  .mentoring-voices > p{margin:0 0 14px; color:#6e5e48; font-size:13px;}
+  .voice-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; margin:0; padding:0; list-style:none;}
+  .voice-list figure{margin:0; padding:14px 16px; border-left:2px solid var(--red); background:var(--card);}
+  .voice-list blockquote{margin:0 0 6px; word-break:keep-all;}
+  .voice-list figcaption{color:#6e5e48; font-size:13px;}
+  @media (max-width:600px){.voice-list{grid-template-columns:minmax(0,1fr);}}
   .learning-evidence a{color:#a83226; text-decoration:underline; text-underline-offset:.18em;}
   .teaching-note{display:flex; align-items:flex-start; gap:14px; padding:14px 16px; margin:0 0 22px;
     border:1px solid var(--line); border-radius:12px; background:var(--card);}
@@ -122,11 +131,12 @@
   .field-story ul{margin:0 0 16px; padding-left:1.35em;}
   .field-story li{margin:6px 0;}
   .field-story a{color:#a83226; text-decoration:underline; text-underline-offset:.18em;}
-  .simulation-shots{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:20px 0;}
+  .simulation-shots{display:grid; gap:18px; margin:20px 0 26px;}
   .field-story figure{margin:0;}
-  @media (max-width:600px){.simulation-shots{grid-template-columns:minmax(0,1fr);}}
   .field-story figure img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px;}
   .field-story figcaption{margin-top:8px; color:#6e5e48; font-size:13px;}
+  .simulation-shots .bench-sim{max-width:560px;}
+  .field-story .retry-steps{padding-left:1.35em; margin:8px 0 18px;}
 
   /* mini-game */
   .game-card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; box-shadow:0 12px 34px var(--shadow);}
@@ -210,21 +220,6 @@
     background:linear-gradient(to top, rgba(0,0,0,.78), transparent);}
   @media (max-width:640px){ .scenes{grid-template-columns:1fr;} }
 
-  .board{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden;}
-  .row{display:flex; align-items:center; gap:14px; padding:13px 18px; border-top:1px solid var(--line);}
-  .row:first-child{border-top:none;}
-  .row .rank{font-family:ui-monospace,monospace; font-weight:900; font-size:18px; width:34px; color:var(--muted);}
-  .row.p1{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 22%,transparent),transparent);}
-  .row.p1 .rank{color:var(--gold);}
-  .row .who{font-weight:700; flex:1;} .row .who small{display:block; color:var(--muted); font-weight:400; font-size:12px;}
-  .row .likes{color:var(--red); font-weight:800; font-size:14px;}
-  .ribbon{font-size:10px; font-weight:800; letter-spacing:.1em; color:#3a2500; background:var(--gold); padding:2px 7px; border-radius:5px;}
-
-  .soon{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px;}
-  .soon .t{background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:16px;}
-  .soon .t .ic{font-size:20px;} .soon .t b{display:block; font-size:15px; margin-top:6px;}
-  .soon .t span{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.1em;}
-  .soon .t em{display:block; font-style:normal; color:var(--muted); font-size:12px; margin-top:4px;}
 
   /* reading map — the "read it one by one" path */
   /* The card is a <div>, not an <a>: card 2 carries its own guide links, and an <a>
@@ -314,18 +309,47 @@
   <div class="wrap">
     <div class="learning-evidence" lang="ko" data-copy-lang="ko">
       <h2 id="learning-story-heading" class="lead">내가 만든 것을 설명해 보면, 다음에 고칠 것이 보입니다</h2>
-      <p class="story-intro">퓨쳐레디캠퍼스의 에이전틱 AI 과정에서는 1:1 멘토링으로 프로젝트의 방향과 다음에 풀 문제를 짚습니다.
-        동료 학습에서는 직접 만든 것을 보여주고, 어디까지 이해했는지 말로 풀어보고, 질문과 아이디어를 받아 다시 시도합니다.</p>
+      <p class="story-intro">2026년 9월부터 대전에서 누적 50명의 학습자를 A·B 두 그룹으로 나눠 지도하고 있습니다.
+        두 창업자가 한 그룹씩 맡아, 학습자가 에이전틱 AI를 자기 과제에 어떻게 쓰고 있는지 1:1 멘토링에서 살핍니다.</p>
       <div class="teaching-note">
         <img src="assets/learn-evidence/skt.svg" alt="SK텔레콤" width="84" height="38">
         <p><strong>대전 SKT ALEPH K-뉴딜 아카데미 · 에이전틱 AI 주강사</strong><small>이기찬·홍정민이 AI 에이전트와 AX 실습을 지도하고 있습니다. <a href="https://futurereadycampus.com/about.html">퓨쳐레디캠퍼스 강사 이력</a> · <a href="https://www.daejeonyouthportal.kr/board/BBSMSTR_000000000251/articleView.do?commonMenuNo=438_323_515_525&amp;searchSeq=17089&amp;section=2">대전 과정 공고</a></small></p>
       </div>
-      <dl class="learning-metrics">
-        <div><dt>두 반 학습자</dt><dd>48명</dd></div>
-        <div><dt>동료 피드백 참여</dt><dd>46명</dd></div>
-        <div><dt>저장된 피드백</dt><dd>256건</dd></div>
-      </dl>
-      <p class="story-source">2026년 11월 학습 플랫폼 운영 기록 · 참여 인원은 피드백을 주거나 받은 고유 학습자 수</p>
+      <div class="teaching-results">
+        <h3>수업이 끝나기 전에, 배운 것으로 바깥에 도전했습니다</h3>
+        <ul>
+          <li><strong>교육 운영 우수사례.</strong> 이기찬이 담당한 반이 운영 우수사례로 선정됐습니다.</li>
+          <li><strong>외부 실무 과제.</strong> 2026년 11월 AX 인재전쟁 온라인 과제에서 3명이 상위 5%, 다른 1명이 상위 10%에 들었습니다.</li>
+          <li><strong>포트폴리오와 구직.</strong> 1명이 수업에서 만든 포트폴리오를 지원에 활용해 기업 채용 전형에 합격했습니다. 여러 학습자도 서류 전형을 통과했습니다.</li>
+        </ul>
+        <small>2026년 11월 말 기준 · 두 반을 지도한 팀이 파악한 결과</small>
+      </div>
+      <div class="mentoring-voices">
+        <h3>멘토링에서 학습자가 직접 말한 변화</h3>
+        <p>멘토링에서 학습자가 한 말과 적은 계획을 발췌했습니다. 말버릇을 덜고, 성만 표시했습니다.</p>
+        <ul class="voice-list">
+          <li><figure>
+            <blockquote>자신감이 조금씩 생기면서 뭔가 더 도전해 보고 싶어요.</blockquote>
+            <figcaption>백○○ · AI에 요청하는 방법을 바꿔 다시 실행해 본 뒤</figcaption>
+          </figure></li>
+          <li><figure>
+            <blockquote>지금은 제가 혼자 해보다 안 되면 물어보는 게 맞지 않을까 생각해요.</blockquote>
+            <figcaption>정○○ · 도움을 받기 전에 먼저 시도해 보는 습관</figcaption>
+          </figure></li>
+          <li><figure>
+            <blockquote>문제점부터 하나하나 읽어보면서 파악해 나가는 경험을 했어요.</blockquote>
+            <figcaption>정○○ · 낯선 기업 과제에서 문제를 이해해 간 과정</figcaption>
+          </figure></li>
+          <li><figure>
+            <blockquote>아날로그를 좋아하는 사람들을 위해 이렇게 만들어야겠다는 생각이 떠올랐어요.</blockquote>
+            <figcaption>김○○ · 기능을 살펴보고 누구를 위해 만들지 구체화한 순간</figcaption>
+          </figure></li>
+          <li><figure>
+            <blockquote>기본 RAG가 얼마나 틀리는지를 먼저 재 둬야 이후의 개선을 증명할 수 있습니다.</blockquote>
+            <figcaption>김○○ · 검색을 붙인 AI의 답변을 어떻게 검증할지 적은 계획</figcaption>
+          </figure></li>
+        </ul>
+      </div>
       <div class="learning-story">
         <article class="evidence-card">
           <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#feedback"></use></svg>동료에게 게임의 전후 버전을 보여줬습니다</h3>
@@ -340,7 +364,7 @@
         </article>
         <article class="evidence-card">
           <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#assessment"></use></svg>외부 AX 과제에도 도전했습니다</h3>
-          <p>AI 프로젝트 경험이 적었던 취업 준비생들도 기업이 낸 실무 과제에 도전했습니다. 팀 집계 기준으로, 학습을 시작한 지 약 한 달 뒤 3명이 <strong>2026년 11월 AX 인재전쟁 온라인 과제 평가에서 상위 5%</strong>에 들었습니다.</p>
+          <p>AI 프로젝트 경험이 적었던 학습자들도 기업이 낸 문제를 읽고, 작동하는 결과물을 만들어 제출했습니다. 수업에서 써 본 방법을 처음 보는 실무 문제에 적용해 보는 기회였습니다.</p>
           <p>주최 측은 결과물과 AI를 활용한 과정까지 평가 자료로 받았습니다.</p>
           <div class="evidence-media">
           <figure>
@@ -352,7 +376,7 @@
         <article class="evidence-card">
           <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#printer"></use></svg>로봇을 기다리며 부품 제작부터 시작했습니다</h3>
           <p>폴렌 로보틱스의 마이크로덕 주문은 <strong>2026년 9월 2일 확인</strong>됐고 배송을 기다리고 있습니다. 그 사이 <strong>뱀부랩 A1 3D 프린터</strong>를 구입했습니다.</p>
-          <p>학습자와 함께 출력 요청을 대기 목록에 올리고 로봇 부품을 차례대로 인쇄할 수 있는 웹 서비스를 만들고 있습니다.</p>
+          <p>학습자와 함께 공용 프린터의 출력 대기 목록을 만들고 있습니다. 자기 부품의 파일과 요청을 남기고 출력 차례를 확인할 수 있게 하려는 겁니다. 출력한 부품이 맞지 않으면 설계를 고쳐 다음 요청에 올리는 데 쓸 수 있습니다.</p>
           <div class="evidence-media paired">
           <figure>
             <a href="https://pollen-robotics.com/microduck/blog/introducing-microduck/"><img src="assets/learn-evidence/microduck.webp" alt="폴렌 로보틱스가 공개한 마이크로덕 실물 사진" loading="lazy" decoding="async"></a>
@@ -379,18 +403,47 @@
     </div>
     <div class="learning-evidence" lang="en" data-copy-lang="en">
       <h2 id="learning-story-heading-en" class="lead">Explaining what you built shows you what to improve next</h2>
-      <p class="story-intro">In Future Ready Campus's agentic AI program, one-to-one mentoring helps learners choose what to tackle next.
-        In peer learning, they show what they built, explain how it works, and try again after hearing questions and suggestions.</p>
+      <p class="story-intro">Since September 2026, we have taught 50 learners in Daejeon across two groups, A and B.
+        Each founder leads one group and uses one-to-one mentoring to follow how learners put agentic AI to work on their own projects.</p>
       <div class="teaching-note">
         <img src="assets/learn-evidence/skt.svg" alt="SK Telecom" width="84" height="38">
         <p><strong>Lead instructors in agentic AI · SKT ALEPH K-New Deal Academy, Daejeon</strong><small>Gichan Lee and Jungmin Hong teach hands-on AI agent and transformation projects. <a href="https://futurereadycampus.com/about.html">Instructor profiles</a> · <a href="https://www.daejeonyouthportal.kr/board/BBSMSTR_000000000251/articleView.do?commonMenuNo=438_323_515_525&amp;searchSeq=17089&amp;section=2">Daejeon program announcement</a></small></p>
       </div>
-      <dl class="learning-metrics">
-        <div><dt>Learners across two cohorts</dt><dd>48</dd></div>
-        <div><dt>Gave or received feedback</dt><dd>46</dd></div>
-        <div><dt>Peer feedback records</dt><dd>256</dd></div>
-      </dl>
-      <p class="story-source">Learn activity records for November 2026. Participation counts unique learners who gave or received peer feedback.</p>
+      <div class="teaching-results">
+        <h3>Learners put their work to the test before the course ended</h3>
+        <ul>
+          <li><strong>Teaching recognition.</strong> The cohort led by Gichan Lee was selected as an example of effective course delivery.</li>
+          <li><strong>External task.</strong> Three learners placed in the top 5% of the November 2026 AX Talent War online task assessment, and one other learner placed in the top 10%.</li>
+          <li><strong>Portfolios and job applications.</strong> One learner used a course portfolio in a successful job application. Several others passed résumé screening.</li>
+        </ul>
+        <small>Outcomes reported by the instructors for both cohorts, as of late November 2026</small>
+      </div>
+      <div class="mentoring-voices">
+        <h3>What learners told us in mentoring</h3>
+        <p>Translated excerpts from mentoring conversations and a learner’s project plan. We use surnames only.</p>
+        <ul class="voice-list">
+          <li><figure>
+            <blockquote>I’m gaining confidence little by little, and I want to try more things.</blockquote>
+            <figcaption>Learner Baek · After changing how they prompted AI and trying again</figcaption>
+          </figure></li>
+          <li><figure>
+            <blockquote>Now I think it makes sense to try on my own first and ask when I get stuck.</blockquote>
+            <figcaption>Learner Jeong · On trying independently before asking for help</figcaption>
+          </figure></li>
+          <li><figure>
+            <blockquote>I got to read through the problems one by one and work out what was going on.</blockquote>
+            <figcaption>Learner Jeong · On making sense of an unfamiliar business task</figcaption>
+          </figure></li>
+          <li><figure>
+            <blockquote>It occurred to me that I could build it this way for people who like analog things.</blockquote>
+            <figcaption>Learner Kim · On getting clearer about who the project was for</figcaption>
+          </figure></li>
+          <li><figure>
+            <blockquote>I need to measure how often the basic RAG system gets things wrong first, so I can show whether my changes improve it.</blockquote>
+            <figcaption>Learner Kim · From a plan to test an AI system that uses retrieved sources</figcaption>
+          </figure></li>
+        </ul>
+      </div>
       <div class="learning-story">
         <article class="evidence-card">
           <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#feedback"></use></svg>Showing a peer what changed in a game</h3>
@@ -405,7 +458,7 @@
         </article>
         <article class="evidence-card">
           <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#assessment"></use></svg>Taking on an external AI challenge</h3>
-          <p>Job seekers with limited AI project experience tackled a real business problem. According to the team's tally, three learners placed in the <strong>top 5% of the November 2026 AX Talent War online task assessment</strong> about a month after they started learning.</p>
+          <p>Learners with limited AI project experience read a real business problem and submitted a working result. The task gave them a chance to apply what they had practiced in class to an unfamiliar problem.</p>
           <p>The organizer collected both the submissions and records of how participants used AI.</p>
           <div class="evidence-media">
           <figure>
@@ -417,7 +470,7 @@
         <article class="evidence-card">
           <h3 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#printer"></use></svg>Starting with parts while we wait for the robot</h3>
           <p>Pollen Robotics confirmed the Microduck order on <strong>September 2, 2026</strong>. While we wait for delivery, we bought a <strong>Bambu Lab A1 3D printer</strong>.</p>
-          <p>We're building a small web app with a learner to queue requests and take turns printing robot parts.</p>
+          <p>We're building a shared print queue with a learner. Each person can attach a part file and see when their turn is coming. If a printed part doesn’t fit, they can revise the design and add the next version to the queue.</p>
           <div class="evidence-media paired">
           <figure>
             <a href="https://pollen-robotics.com/microduck/blog/introducing-microduck/"><img src="assets/learn-evidence/microduck.webp" alt="A real Microduck from Pollen Robotics" loading="lazy" decoding="async"></a>
@@ -450,12 +503,22 @@
     <article lang="ko" data-copy-lang="ko">
       <h2>로봇을 기다리는 동안, 실력을 기르는 방법을 다듬었습니다</h2>
 
-      <h3>과제를 만드는 일에서, 판단을 남기는 일로</h3>
-      <p>처음엔 로봇을 배울 과제에 집중했습니다. 창업 멘토링에서는 채용 담당자가 현장에 보낼 사람의 역량을 어떻게 알아볼지 먼저 생각해 보자는 의견을 들었습니다. 그래서 홈페이지의 첫 질문을 바꿨습니다. 우리 공장에 로봇을 도입할 사람이라면, 어떤 일을 어떻게 해봤는지 먼저 볼 수 있을까요?</p>
+      <h3>우리가 이미 가진 수업에서 먼저 시작했습니다</h3>
+      <p>로봇을 다룰 사람을 어떻게 기르고 알아볼지 고민했습니다. 장비가 도착하기 전에 해볼 수 있는 중간 단계가 있었습니다.
+        이미 맡고 있던 대전 에이전틱 AI 수업과 직접 만든 학습 플랫폼을 활용하는 일이었습니다. 두 반에서 학습자가 과제를 선택하고,
+        다른 사람이 써보는 모습을 보고, 디버깅과 재시도를 해보도록 수업을 운영했습니다.</p>
+      <p>창업 멘토링에서는 채용 담당자가 현장에 보낼 사람의 역량을 어떻게 알아볼지 먼저 생각해 보자는 의견을 들었습니다.
+        소프트웨어 수업에서 실제로 확인한 그 과정을, 다음에는 로봇을 다루는 일에서도 관찰할 수 있을지 시험하려 합니다.</p>
 
       <h3>처음엔 무엇부터 배워야 할지 물었습니다</h3>
       <p>대전의 에이전틱 AI 수업에서 처음 만난 학습자들은 자격증이 필요한지, 기본기가 무엇인지, AI를 자기 과제에 어떻게 쓸지 물었습니다. 1:1 멘토링에서 만들고 싶은 결과와 당장 막힌 지점을 짚었습니다. 학습 플랫폼에서는 오늘의 미션을 열고, 필요한 파이썬·네트워크·보안 자동화 실습으로 돌아가 다시 시도했습니다.</p>
-      <p>동료 학습에서는 각자 만든 것을 실행해 보이고, 달라진 점과 다음에 바꿀 것을 설명했습니다. 한 학습자가 게임의 두 버전을 보여줬을 때, 동료는 일시정지가 쉬워진 점을 짚었습니다. 이어 둘은 난이도에 맞춰 배경과 진행 속도를 어떻게 바꿀지 의논했습니다. 외부 AX 과제에 도전한 학습자들을 보며, 우리도 구현하고 고치는 개발 실습을 더 보강하기로 했습니다.</p>
+      <h3>처음 쓰는 동료에게, 말없이 화면을 맡겨 봅니다</h3>
+      <p>캡스톤에서는 두 강사가 각자의 학습 기록을 보고, 서로 도움을 줄 수 있는 사람을 짝지었습니다.
+        학습자는 미리 그날의 질문을 보고 자기 답을 준비합니다. 동료가 처음 쓰는 사람처럼 5분간 서비스를 써보면,
+        만든 사람은 설명을 잠시 멈추고 상대가 어디서 망설이는지 지켜봅니다. 역할을 바꿔 같은 질문으로 한 번 더 해봅니다.</p>
+      <p>동료는 좋았던 점을 구체적으로 말하고, 다음에 바꿔볼 것을 함께 찾습니다. 한 학습자의 사용 설명서를 본 동료는
+        처음 쓰는 사람이 따라갈 수 있게 만든 점을 특히 좋게 봤습니다. 게임을 만든 다른 학습자는 일시정지가 쉬워진 버전을 보여주고
+        난이도에 따라 배경과 속도를 바꿔볼지 의논했습니다. 정기 멘토링에서는 잠시 화면에서 물러나 프로젝트가 풀고 싶은 문제와 방향을 다시 봅니다.</p>
 
       <h3>직접 만들고 설명할 때 세 가지 사고를 연습합니다</h3>
       <ul>
@@ -463,6 +526,10 @@
         <li><strong>컴퓨팅 사고.</strong> 큰 과제를 작게 나누고, 어디서 예상과 달라졌는지 한 단계씩 확인합니다.</li>
         <li><strong>확률적 사고.</strong> 가능한 설명들을 비교하고, 새로운 증거가 생기면 처음 생각한 원인을 바꿉니다.</li>
       </ul>
+
+      <h3>로봇 교육을 하는 사람들에게 물었습니다</h3>
+      <p>11월 12일에는 대전에서 로봇 교육과정을 준비하는 김범수 강사를 만나, 처음 로봇을 다루는 학습자에게 어떤 순서로 실습을 열어줄지 이야기를 들었습니다.
+        SKT 알레프 교육 설계 경험이 있는 최주용 강사와는 부트캠프를 운영하며 학습 기록을 어떻게 관리하고 개선할지 논의했습니다.</p>
 
       <h3>다음 실험은 시뮬레이션에서 시작합니다</h3>
       <p>마이크로덕 실물을 기다리는 동안 에이전틱 AI 수업에서 익힌 방식을 로봇 과제에도 적용하려 합니다. 노트북에서 할 수 있는 로봇팔 미션을 공개했고, 부품 출력 요청을 순서대로 처리할 웹 서비스도 개발 중입니다.</p>
@@ -472,6 +539,13 @@
           <figcaption>폴렌 로보틱스의 브라우저용 무조코 시뮬레이터 실행 화면 · <a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator">공식 시뮬레이터 열기</a></figcaption>
         </figure>
         <figure>
+          <img src="assets/learn-evidence/retry-cycle.svg" alt="" loading="lazy" width="720" height="104">
+          <figcaption>그림은 실패 지점을 찾아 한 가지 조건만 바꿔 다시 실행하는 실습 예시입니다.</figcaption>
+        </figure>
+        <ol class="retry-steps">
+          <li>조건을 정해 한 번 실행합니다.</li><li>놓친 지점과 가능한 원인을 기록합니다.</li><li>한 가지 조건을 바꿔 다시 실행하고 비교합니다.</li>
+        </ol>
+        <figure class="bench-sim">
           <a href="courses/pat-me-on-the-back.html"><img src="assets/learn-evidence/aloha-simulator.webp" alt="양팔 로봇 앞에 작은 블록이 놓인 무조코 초기 화면" loading="lazy" decoding="async" width="640" height="480"></a>
           <figcaption>무조코 양팔 로봇의 큐브 옮기기 실습 환경 · <a href="courses/pat-me-on-the-back.html">시뮬레이터 실습 안내</a></figcaption>
         </figure>
@@ -483,12 +557,21 @@
     <article lang="en" data-copy-lang="en">
       <h2>While waiting for the robot, we refined how learners build their skills</h2>
 
-      <h3>From designing tasks to documenting decisions</h3>
-      <p>We started with tasks for learning robotics. A startup mentor asked us to first consider how a hiring manager would assess someone they might put on a factory floor. That changed the question at the top of this site. When hiring a robotics engineer, what can we see about the work they tried and the decisions they made?</p>
+      <h3>We started with the classes we already taught</h3>
+      <p>We wanted to understand how to train and recognize people who can work with robots. There was something we could do while waiting for the equipment:
+        use our agentic AI classes in Daejeon and the learning platform we had built. In both cohorts, learners chose a task, watched someone else try what they had built, and debugged and tried again.</p>
+      <p>A startup mentor asked how a hiring manager could assess someone they might put on a factory floor.
+        Our next experiment is to see if we can observe the same kinds of decisions in robotics that we saw in software projects.</p>
 
       <h3>Learners started by asking what to learn first</h3>
       <p>In our agentic AI classes in Daejeon, learners asked whether they needed a certification, what foundations mattered, and how to use AI in their own projects. In one-to-one mentoring, we identified the result they wanted and where they were stuck. On our learning platform, they could open the daily mission, revisit Python, networking, or security automation exercises, and try again.</p>
-      <p>In peer sessions, learners ran what they built and explained what had changed. When one learner showed two versions of a game, a peer noticed that pausing was easier. They then discussed how the backdrop and game speed could vary by difficulty. Watching learners tackle an external AI challenge also led us to plan more hands-on development and debugging practice.</p>
+      <h3>Let a first-time user try it without coaching</h3>
+      <p>During the capstone, the two instructors looked at each learner’s work and paired people who could help each other.
+        Learners prepared answers to the day’s questions. Then a peer tried the app as a first-time user for five minutes, while its creator paused
+        the explanation and watched for hesitation. The learners then swapped roles and used the same questions.</p>
+      <p>Peers pointed out what worked and discussed what they might change next. One peer appreciated an instruction guide that a first-time user could follow.
+        Another learner showed a version of their game that was easier to pause and discussed how the background and speed could change with difficulty.
+        In regular mentoring, we then took a step back to revisit the problem each project was trying to solve.</p>
 
       <h3>Building and explaining gives learners three ways to think</h3>
       <ul>
@@ -496,6 +579,10 @@
         <li><strong>Computational thinking.</strong> Break the task into steps and find where the result diverges from expectations.</li>
         <li><strong>Probabilistic thinking.</strong> Compare possible explanations and change your mind when new evidence comes in.</li>
       </ul>
+
+      <h3>We spoke with robotics and bootcamp instructors</h3>
+      <p>On November 12, we spoke with Beomsu Kim, who was preparing a robotics curriculum in Daejeon, about how to sequence practice for beginners.
+        We also discussed bootcamp operations and how to improve learning records with Juyong Choi, who has designed education for SKT ALEPH.</p>
 
       <h3>The next experiment starts in simulation</h3>
       <p>While waiting for the Microduck hardware, we plan to apply the approach from our agentic AI classes to robotics. We've published robot arm missions that run on a laptop and are developing a web app to queue requests for printed parts.</p>
@@ -505,6 +592,13 @@
           <figcaption>Pollen Robotics' browser-based MuJoCo simulator in action · <a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator">Open the official simulator</a></figcaption>
         </figure>
         <figure>
+          <img src="assets/learn-evidence/retry-cycle.svg" alt="" loading="lazy" width="720" height="104">
+          <figcaption>Illustration of a practice exercise: inspect the failure, change one condition, and try again.</figcaption>
+        </figure>
+        <ol class="retry-steps">
+          <li>Set the conditions and run the task.</li><li>Record where it failed and what might have caused it.</li><li>Change one condition, try again, and compare.</li>
+        </ol>
+        <figure class="bench-sim">
           <a href="courses/pat-me-on-the-back.html"><img src="assets/learn-evidence/aloha-simulator.webp" alt="Two simulated arms facing a small cube in MuJoCo" loading="lazy" decoding="async" width="640" height="480"></a>
           <figcaption>Starting scene of the MuJoCo two-arm cube transfer environment · <a href="courses/pat-me-on-the-back.html">Read the simulator guide</a></figcaption>
         </figure>
@@ -514,31 +608,6 @@
     </article>
   </div>
 </section>
-
-<section id="play"><div class="wrap">
-  <h2 class="sec"><span data-copy-lang="ko">미니 주행 게임</span><span data-copy-lang="en">Take a lap</span></h2>
-  <h3 class="lead"><span data-copy-lang="ko">블록을 피해 멀리 달려 보세요</span><span data-copy-lang="en">Dodge the blocks. It's play, not a lecture.</span></h3>
-  <div class="game-card">
-    <canvas id="game" width="960" height="540" aria-label="미니 주행 게임" data-en-aria-label="Mini driving game"></canvas>
-    <div class="game-bar">
-      <button class="gbtn" id="gleft" aria-label="왼쪽으로 이동" data-en-aria-label="left">◀</button>
-      <button class="gbtn" id="gright" aria-label="오른쪽으로 이동" data-en-aria-label="right">▶</button>
-      <button class="gbtn" id="gmute" aria-label="소리 켜기 또는 끄기" data-en-aria-label="sound" title="소리 켜기 또는 끄기" data-en-title="sound on/off">🔊</button>
-      <span class="hint"><span data-copy-lang="ko">← → 또는 A·D 키, 화면 끌기로 조작 · 블록을 피하고 ★와 ⚡를 모으세요</span><span data-copy-lang="en">← → / A D / drag · dodge blocks, grab ★ &amp; ⚡</span></span>
-      <span class="score" id="score">0 m</span>
-    </div>
-    <div class="sb">
-      <div class="sb-save" id="sbSave">
-        <span class="lbl" id="sbSaveLbl"><span data-copy-lang="ko">새 기록</span><span data-copy-lang="en">NEW SCORE</span></span>
-        <input id="sbName" maxlength="16" placeholder="닉네임" data-en-placeholder="YOUR NAME" aria-label="닉네임" data-en-aria-label="your name" autocomplete="off" spellcheck="false">
-        <button id="sbSubmit"><span data-copy-lang="ko">순위표에 저장</span><span data-copy-lang="en">Save to board</span></button>
-      </div>
-      <h4><span data-copy-lang="ko">🏆 최고 기록</span><span data-copy-lang="en">🏆 High scores</span></h4>
-      <ol id="sbList"><li class="empty"><span data-copy-lang="ko">아직 기록이 없어요. 첫 기록을 남겨 보세요.</span><span data-copy-lang="en">No runs yet — be the first.</span></li></ol>
-      <div class="src" id="sbSrc"></div>
-    </div>
-  </div>
-</div></section>
 
 <section id="missions"><div class="wrap">
   <h2 class="sec"><span data-copy-lang="ko">로봇팔 미션</span><span data-copy-lang="en">Level select · mission map</span></h2>
@@ -611,11 +680,6 @@
     <img class="mini" src="assets/toy/cv.jpg"
       alt="빈 카드 여섯 장 뒤에서 머리만 내민 나무 인형" data-en-alt="A fan of six identical blank cards with a wooden figure behind them, only its head showing">
   </div>
-  <div class="loop" style="margin-top:26px;">
-    <div class="step stat"><div class="big"><span data-copy-lang="ko">4,070억 달러</span><span data-copy-lang="en">$407B</span></div><p><span data-copy-lang="ko">2026년 기업 인공지능 지출 4,070억 달러 · 전년 3,020억 달러보다 34.8% 증가</span><span data-copy-lang="en">enterprise AI spending in 2026, up 34.8% from $302B</span></p><div class="src"><span data-copy-lang="ko">밸류애드 벤처캐피털</span><span data-copy-lang="en">Value Add VC</span></div></div>
-    <div class="step stat"><div class="big">86%</div><p><span data-copy-lang="ko">올해 인공지능 예산을 늘리는 기업 비율 · 약 2%는 축소</span><span data-copy-lang="en">of enterprises are raising their AI budget this year — about 2% are cutting</span></p><div class="src"><span data-copy-lang="ko">밸류애드 벤처캐피털</span><span data-copy-lang="en">Value Add VC</span></div></div>
-    <div class="step stat"><div class="big">10,000</div><p><span data-copy-lang="ko">2026년 케이디지털 트레이닝 ‘AI 캠퍼스’ 인재 양성 목표 · 자비부담금 없음</span><span data-copy-lang="en">AI specialists Korea's new KDT "AI Campus" track aims to train in 2026, at zero self-pay</span></p><div class="src"><span data-copy-lang="ko">코드잇 · 2026년 케이디지털 트레이닝 안내</span><span data-copy-lang="en">Codeit · 2026 KDT guide</span></div></div>
-  </div>
 </div></section>
 
 <section id="how"><div class="wrap">
@@ -660,21 +724,10 @@
 </div></section>
 
 <section id="gallery"><div class="wrap">
-  <h2 class="sec"><span data-copy-lang="ko">수행 기록 모음</span><span data-copy-lang="en">Solution gallery</span></h2>
-  <h3 class="lead"><span data-copy-lang="ko">동료가 주목한 수행 기록</span><span data-copy-lang="en">Best lap wins.</span></h3>
-  <div class="illo" style="margin-bottom:22px;">
-    <p style="margin:0; color:var(--muted);"><span data-copy-lang="ko">같은 과제에 도전한 사람끼리 서로의 수행 영상을 봅니다. 동료의 검토를 받은 결과가 위로 올라가고, 영상과 함께 어떤 과정을 거쳤는지에 대한 의견이 남습니다.</span><span data-copy-lang="en">Nobody grades you from above. You review other people's
-      runs, they review yours, and the ones that earn the most reviews rise. <b style="color:var(--fg)">A mission
-      video gets copied in a day. A review record does not.</b></span></p>
-    <img class="mini" src="assets/toy/scorecard.jpg"
-      alt="체크 표시와 빨간 가위표가 적힌 평가표 옆의 빈 카드" data-en-alt="A blank card beside a clipboard holding a card marked with tick marks and one red cross">
-  </div>
-  <div class="board">
-    <div class="row p1"><span class="rank">1</span><span class="who"><span data-copy-lang="ko">@로봇팔</span><span data-copy-lang="en">@nova_arm</span> <small><span data-copy-lang="ko">무궁화꽃이 피었습니다 · 정지까지 40ms</span><span data-copy-lang="en">Red Light, Green Light — 40ms stop latency</span></small></span><span class="ribbon"><span data-copy-lang="ko">최고 기록</span><span data-copy-lang="en">BEST LAP</span></span><span class="likes">♥ 214</span></div>
-    <div class="row"><span class="rank">2</span><span class="who"><span data-copy-lang="ko">@장난감로봇</span><span data-copy-lang="en">@toybot</span> <small><span data-copy-lang="ko">물체 집어 옮기기 · 한 번에 성공</span><span data-copy-lang="en">Pick &amp; place — one-shot, no retries</span></small></span><span class="likes">♥ 168</span></div>
-    <div class="row"><span class="rank">3</span><span class="who"><span data-copy-lang="ko">@시뮬레이션먼저</span><span data-copy-lang="en">@sim_first</span> <small><span data-copy-lang="ko">등 토닥이기 · 무조코 시뮬레이션으로 완주</span><span data-copy-lang="en">Pat me — done entirely in MuJoCo</span></small></span><span class="likes">♥ 121</span></div>
-  </div>
-  <p style="color:var(--muted); font-size:12px; margin-top:10px;"><span data-copy-lang="ko">위 항목은 예시입니다. 실제 수행 기록은 제출이 시작되면 올라옵니다.</span><span data-copy-lang="en">↑ illustrative — the real gallery fills up as runs come in.</span></p>
+  <h2 class="sec"><span data-copy-lang="ko">공개 자료</span><span data-copy-lang="en">Published material</span></h2>
+  <h3 class="lead"><span data-copy-lang="ko">지금 확인할 수 있는 학습 기록과 실습</span><span data-copy-lang="en">Learning records and exercises you can see now</span></h3>
+  <p data-copy-lang="ko"><a href="#learning-to-hiring">멘토링 발언과 두 반의 활동 성과 보기</a> · <a href="courses/">공개 로봇팔 미션 시작하기</a></p>
+  <p data-copy-lang="en"><a href="#learning-to-hiring">Read mentoring excerpts and cohort outcomes</a> · <a href="courses/">Start a public robot arm mission</a></p>
 </div></section>
 
 <section id="labs"><div class="wrap">
@@ -695,24 +748,41 @@
 </div></section>
 
 <section id="roadmap"><div class="wrap">
-  <h2 class="sec"><span data-copy-lang="ko">앞으로 만들 것</span><span data-copy-lang="en">Roadmap</span></h2>
-  <h3 class="lead"><span data-copy-lang="ko">로봇팔 미션에서 시작해, 수행 기록을 쌓겠습니다</span><span data-copy-lang="en">This is the arcade cabinet. More coins go in soon.</span></h3>
-  <div class="illo rev" style="margin-bottom:24px;">
-    <p style="margin:0; color:var(--muted);"><span data-copy-lang="ko">로봇팔을 구입하고 조립하고 문제를 해결하는 과정을 공개합니다. 만들다가 막힌 지점은 다음 미션의 소재가 됩니다. <a href="join.html">함께 만들기 →</a></span><span data-copy-lang="en">Everything here is being built in the open, and
-      <b style="color:var(--fg)">player number one is the person building it</b> — the arm gets bought,
-      assembled and broken on camera, and every place it gets stuck becomes the next mission.
-      <a href="join.html"><span data-copy-lang="ko">함께 만들기 →</span><span data-copy-lang="en">Come build it with us →</span></a></span></p>
-    <img class="mini" src="assets/toy/growth.jpg"
-      alt="한 개에서 일곱 개까지 점점 늘어나는 나무 인형" data-en-alt="Four groups of wooden figures in a row: one, then two, then four, then seven">
+  <h2 class="sec"><span data-copy-lang="ko">다음 실습 계획</span><span data-copy-lang="en">What we plan to test next</span></h2>
+  <div data-copy-lang="ko">
+    <p>브라우저에서 로봇 동작을 관찰하고 조건을 한 가지씩 바꾸는 미션부터 시작합니다. 다음에는 실제 장비에서도 같은 과제를 시도하고, 학습자가 어디에서 막혔는지 수행 기록으로 확인하겠습니다.</p>
+    <p>제조 현장의 작업을 실습으로 옮길 때는 현장 담당자와 함께 과제와 평가 기준을 정하려 합니다. <a href="join.html">함께 만들기 →</a></p>
   </div>
-  <div class="soon">
-    <div class="t"><div class="ic">🔧</div><b><span data-copy-lang="ko">내 실습 기록</span><span data-copy-lang="en">The Garage</span></b><span><span data-copy-lang="ko">준비 중</span><span data-copy-lang="en">coming soon</span></span><em><span data-copy-lang="ko">로그인과 저장한 수행 기록</span><span data-copy-lang="en">Log in · your saved runs</span></em></div>
-    <div class="t"><div class="ic">🏁</div><b><span data-copy-lang="ko">시즌 참가</span><span data-copy-lang="en">Unlock the circuit</span></b><span><span data-copy-lang="ko">준비 중</span><span data-copy-lang="en">coming soon</span></span><em><span data-copy-lang="ko">시즌 운영과 참가 요금</span><span data-copy-lang="en">Seasons &amp; pricing</span></em></div>
-    <div class="t"><div class="ic">🗺️</div><b><span data-copy-lang="ko">미션 자료실</span><span data-copy-lang="en">Track library</span></b><span><span data-copy-lang="ko">준비 중</span><span data-copy-lang="en">coming soon</span></span><em><span data-copy-lang="ko">실습 안내와 미션</span><span data-copy-lang="en">Tutorials &amp; missions</span></em></div>
-    <div class="t"><div class="ic">🏆</div><b><span data-copy-lang="ko">전체 순위표</span><span data-copy-lang="en">Full leaderboard</span></b><span><span data-copy-lang="ko">준비 중</span><span data-copy-lang="en">coming soon</span></span><em><span data-copy-lang="ko">미션 수행 기록 모음</span><span data-copy-lang="en">The solution gallery</span></em></div>
+  <div data-copy-lang="en">
+    <p>We plan to start with missions where learners observe the robot in a browser and change one condition at a time. Then we’ll try the same task on real hardware and review the work logs to see where learners get stuck.</p>
+    <p>For tasks drawn from manufacturing, we plan to define the exercise and assessment criteria with practitioners. <a href="join.html">Come build it with us →</a></p>
   </div>
 </div></section>
 
+<section id="play"><div class="wrap">
+  <h2 class="sec"><span data-copy-lang="ko">미니 주행 게임</span><span data-copy-lang="en">Take a lap</span></h2>
+  <h3 class="lead"><span data-copy-lang="ko">블록을 피해 멀리 달려 보세요</span><span data-copy-lang="en">Dodge the blocks. It's play, not a lecture.</span></h3>
+  <div class="game-card">
+    <canvas id="game" width="960" height="540" aria-label="미니 주행 게임" data-en-aria-label="Mini driving game"></canvas>
+    <div class="game-bar">
+      <button class="gbtn" id="gleft" aria-label="왼쪽으로 이동" data-en-aria-label="left">◀</button>
+      <button class="gbtn" id="gright" aria-label="오른쪽으로 이동" data-en-aria-label="right">▶</button>
+      <button class="gbtn" id="gmute" aria-label="소리 켜기 또는 끄기" data-en-aria-label="sound" title="소리 켜기 또는 끄기" data-en-title="sound on/off">🔊</button>
+      <span class="hint"><span data-copy-lang="ko">← → 또는 A·D 키, 화면 끌기로 조작 · 블록을 피하고 ★와 ⚡를 모으세요</span><span data-copy-lang="en">← → / A D / drag · dodge blocks, grab ★ &amp; ⚡</span></span>
+      <span class="score" id="score">0 m</span>
+    </div>
+    <div class="sb">
+      <div class="sb-save" id="sbSave">
+        <span class="lbl" id="sbSaveLbl"><span data-copy-lang="ko">새 기록</span><span data-copy-lang="en">NEW SCORE</span></span>
+        <input id="sbName" maxlength="16" placeholder="닉네임" data-en-placeholder="YOUR NAME" aria-label="닉네임" data-en-aria-label="your name" autocomplete="off" spellcheck="false">
+        <button id="sbSubmit"><span data-copy-lang="ko">순위표에 저장</span><span data-copy-lang="en">Save to board</span></button>
+      </div>
+      <h4><span data-copy-lang="ko">🏆 최고 기록</span><span data-copy-lang="en">🏆 High scores</span></h4>
+      <ol id="sbList"><li class="empty"><span data-copy-lang="ko">아직 기록이 없어요. 첫 기록을 남겨 보세요.</span><span data-copy-lang="en">No runs yet — be the first.</span></li></ol>
+      <div class="src" id="sbSrc"></div>
+    </div>
+  </div>
+</div></section>
 
 <footer>
   <div class="wrap mono" style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
