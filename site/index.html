@@ -188,8 +188,9 @@
   .pill{display:inline-block; font-size:11px; font-weight:700; color:var(--c); border:1px solid var(--line); border-radius:6px; padding:1px 7px; margin-top:12px;}
 
   .loop{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px 32px; margin:0; padding-left:22px;}
+  section > .wrap > h2, .step{word-break:keep-all; overflow-wrap:anywhere;}
   .step{background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:18px;}
-  .step h3{margin:8px 0 4px; font-size:16px;} .step p{margin:0; color:var(--muted); font-size:13.5px;}
+  .step h3{margin:0 0 6px; font-size:16px;} .step p{margin:0; color:#6e5e48; font-size:14px;}
   /* real setup */
   .setup{display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center;}
   .setup img{width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:0 12px 34px var(--shadow);}
@@ -271,12 +272,12 @@
 
 <section id="how"><div class="wrap">
   <h2 class="lead"><span data-copy-lang="ko">제조사가 낸 과제를 채용 근거로 만드는 방법</span><span data-copy-lang="en">How a factory task can become evidence for hiring</span></h2>
-  <p class="story-intro"><span data-copy-lang="ko">예를 들어 통 안에 위치가 제각각인 부품을 집어 옮기는 과제를 생각해볼 수 있습니다. 이 예시로 저희가 검증하려는 과정을 설명합니다.</span><span data-copy-lang="en">Consider a task that asks candidates to pick parts from a bin, wherever they land. This example shows how we plan to test the process.</span></p>
+  <p class="story-intro"><span data-copy-lang="ko">통 안에 제각각 놓인 부품을 집어 옮기는 과제를 예로 들어, 어떤 기록이 남고 누가 살펴보는지 보여줍니다.</span><span data-copy-lang="en">A task such as picking parts from a bin shows what we plan to record and who can review it.</span></p>
   <ol class="loop">
-    <li class="step"><h3><span data-copy-lang="ko">현장 과제와 기준을 정합니다</span><span data-copy-lang="en">Define the task and criteria</span></h3><p><span data-copy-lang="ko">제조사와 작업 조건을 정합니다. 처음 보는 부품 위치에서 성공하는지, 놓친 뒤 얼마나 잘 복구하는지 같은 기준을 시작 전에 공개합니다.</span><span data-copy-lang="en">Set the conditions with the manufacturer. Publish the criteria before learners start, including how they handle unfamiliar positions and recover after dropping a part.</span></p></li>
-    <li class="step"><h3><span data-copy-lang="ko">실행 영상과 재시도를 남깁니다</span><span data-copy-lang="en">Record attempts and retries</span></h3><p><span data-copy-lang="ko">지원자가 시뮬레이터에서 작업을 수행합니다. 잘된 실행과 실패한 장면, 다음에 바꾼 조건을 기록합니다.</span><span data-copy-lang="en">Candidates run the task in a simulator and keep evidence of successful runs, failed attempts, and what they change next.</span></p></li>
-    <li class="step"><h3><span data-copy-lang="ko">동료가 보고 질문합니다</span><span data-copy-lang="en">Have peers review and ask questions</span></h3><p><span data-copy-lang="ko">같은 과제를 해본 동료가 영상을 보고, 지원자가 어떤 근거로 원인을 좁히고 다음 방법을 골랐는지 묻습니다.</span><span data-copy-lang="en">Peers who have attempted the same task watch the videos and ask how the candidate identified likely causes and chose what to try next.</span></p></li>
-    <li class="step"><h3><span data-copy-lang="ko">기업이 평가 기록을 살펴봅니다</span><span data-copy-lang="en">Give employers a record to review</span></h3><p><span data-copy-lang="ko">기업에 기준별 결과와 관련 영상을 보여줍니다. 담당자는 그 기록에서 확인하고 싶은 점을 골라 면접에서 물을 수 있습니다.</span><span data-copy-lang="en">Employers get a breakdown against the criteria with the relevant videos. Reviewers can use the record to decide what to ask in an interview.</span></p></li>
+    <li class="step"><h3><span data-copy-lang="ko">현장 과제와 기준 정하기</span><span data-copy-lang="en">Define the task and criteria</span></h3><p><span data-copy-lang="ko">제조사와 작업 조건을 정합니다. 처음 보는 부품 위치에서 성공하는지, 놓친 뒤 얼마나 잘 복구하는지 같은 기준을 시작 전에 공개합니다.</span><span data-copy-lang="en">Set the conditions with the manufacturer. Publish the criteria before learners start, including how they handle unfamiliar positions and recover after dropping a part.</span></p></li>
+    <li class="step"><h3><span data-copy-lang="ko">실행과 재시도 기록하기</span><span data-copy-lang="en">Record attempts and retries</span></h3><p><span data-copy-lang="ko">지원자가 시뮬레이터에서 작업을 수행합니다. 잘된 실행과 실패한 장면, 다음에 바꾼 조건을 기록합니다.</span><span data-copy-lang="en">Candidates run the task in a simulator and keep evidence of successful runs, failed attempts, and what they change next.</span></p></li>
+    <li class="step"><h3><span data-copy-lang="ko">동료와 영상 검토하기</span><span data-copy-lang="en">Have peers review and ask questions</span></h3><p><span data-copy-lang="ko">같은 과제를 해본 동료가 영상을 보고, 지원자가 어떤 근거로 원인을 좁히고 다음 방법을 골랐는지 묻습니다.</span><span data-copy-lang="en">Peers who have attempted the same task watch the videos and ask how the candidate identified likely causes and chose what to try next.</span></p></li>
+    <li class="step"><h3><span data-copy-lang="ko">기업에 평가 기록 전달하기</span><span data-copy-lang="en">Give employers a record to review</span></h3><p><span data-copy-lang="ko">기업에 기준별 결과와 관련 영상을 보여줍니다. 담당자는 그 기록에서 확인하고 싶은 점을 골라 면접에서 물을 수 있습니다.</span><span data-copy-lang="en">Employers get a breakdown against the criteria with the relevant videos. Reviewers can use the record to decide what to ask in an interview.</span></p></li>
   </ol>
 </div></section>
 
