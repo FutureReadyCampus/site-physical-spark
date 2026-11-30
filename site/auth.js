@@ -34,7 +34,7 @@
     "<p>" + (korean
       ? "이메일을 입력하면 비밀번호 없이 로그인할 수 있는 일회용 링크를 보내 드립니다. 처음이라면 임의의 닉네임으로 계정이 만들어집니다."
       : "No password. Enter your email and we'll send a one-time sign-in link. First time? An account with a random nickname is created for you.") + "</p>" +
-    '<input id="pr-email" type="email" placeholder="you@example.com" autocomplete="email" />' +
+    '<input id="pr-email" type="email" placeholder="you@example.com" aria-label="' + (korean ? "이메일 주소" : "Email address") + '" autocomplete="email" />' +
     '<button id="pr-send">' + (korean ? "로그인 링크 받기" : "Send me a link") + "</button>" +
     '<div class="pr-msg" id="pr-msg"></div>' +
     "</div>";
