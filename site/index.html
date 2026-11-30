@@ -26,7 +26,9 @@
 </script>
 <style>
   html[lang="ko"] [data-hero-lang="en"],
-  html[lang="en"] [data-hero-lang="ko"]{display:none;}
+  html[lang="en"] [data-hero-lang="ko"],
+  html[lang="ko"] [data-story-lang="en"],
+  html[lang="en"] [data-story-lang="ko"]{display:none;}
   .ps-nav-language{flex:0 0 auto; padding:4px 8px; border:1px solid var(--line);
     border-radius:8px; color:var(--fg); background:var(--card); font-size:13px; font-weight:700; white-space:nowrap;}
   .ps-nav-language:hover{border-color:var(--red);}
@@ -85,11 +87,20 @@
   .hero-shot{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:16px; border:1px solid var(--line); box-shadow:0 24px 60px var(--shadow);}
   .shot-cap{margin-top:10px; font-size:13px; color:#6e5e48;}
 
+  .learning-evidence{color:var(--fg);}
+  .learning-evidence > .lead{margin:0 0 18px; font-size:clamp(24px,4vw,36px); line-height:1.25; word-break:keep-all;}
+  .learning-evidence .story-intro{max-width:68ch; margin:0 0 24px; word-break:keep-all;}
+  .learning-metrics{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 0 8px;}
+  .learning-metrics > div{padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--card);}
+  .learning-metrics dt{font-size:13px; color:#6e5e48; word-break:keep-all;}
+  .learning-metrics dd{margin:0; font-size:clamp(22px,4vw,32px); font-weight:900; line-height:1.25;}
+  .learning-evidence .story-source{margin:0 0 30px; font-size:13px; color:#6e5e48;}
+  .learning-evidence a{color:#a83226; text-decoration:underline; text-underline-offset:.18em;}
   .learning-story{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,48px);}
-  .learning-story .lead{margin:0 0 16px; line-height:1.3; word-break:keep-all;}
+  .learning-story .lead{margin:0 0 12px; font-size:clamp(19px,2.4vw,24px); line-height:1.3; word-break:keep-all;}
+  .story-next{padding-top:22px; margin-top:30px; border-top:1px solid var(--line);}
   .learning-story p{margin:0 0 16px; word-break:keep-all; overflow-wrap:anywhere;}
   .learning-story p:last-child{margin-bottom:0;}
-  .learning-story a{color:#a83226; text-decoration:underline; text-underline-offset:.18em;}
   @media (max-width:760px){ .learning-story{grid-template-columns:minmax(0,1fr);} }
 
   /* mini-game */
@@ -274,25 +285,81 @@
   </figure>
 </div></header>
 
-<section id="learning-to-hiring" lang="ko" aria-labelledby="learning-story-heading">
-  <div class="wrap learning-story">
-    <div>
-      <h2 id="learning-story-heading" class="lead">직접 만들고, 피드백을 받고, 다시 고칩니다</h2>
-      <p>Future Ready Campus의 에이전틱 AI 과정에서 학습자들은 각자 풀고 싶은 문제를 골라 프로젝트를 만들었습니다.
-        1:1 멘토링에서는 처음 세운 목표와 최근에 막힌 지점을 기록하고, 다음에 무엇을 시도할지 함께 정했습니다.
-        동료 학습에서는 서로의 프로젝트를 살펴보고, 인상 깊었던 점과 사용하면서 궁금했던 점을 구체적으로 전했습니다.</p>
-      <p>우리가 가르치고 싶은 건 <strong>자기 판단을 설명하고, 근거를 확인하고, 결과를 보고 다시 고치는 힘</strong>입니다.
-        멘토링을 받은 학습자들은 만든 프로젝트를 해커톤이나 LinkedIn에 가져갔습니다.
-        저희도 그 과정에서 무엇을 더 가르쳐야 하는지 배웠습니다. 해커톤에 도전한 학습자들을 보며 개발 실습을 더 보강하기로 한 것이 한 예입니다.</p>
+<section id="learning-to-hiring">
+  <div class="wrap">
+    <div class="learning-evidence" lang="ko" data-story-lang="ko">
+      <h2 id="learning-story-heading" class="lead">내가 만든 것을 설명해 보면, 다음에 고칠 것이 보입니다</h2>
+      <p class="story-intro">Future Ready Campus의 에이전틱 AI 과정에서는 1:1 멘토링으로 프로젝트의 방향과 다음에 풀 문제를 짚습니다.
+        동료 학습에서는 직접 만든 것을 보여주고, 어디까지 이해했는지 말로 풀어보고, 질문과 아이디어를 받아 다시 시도합니다.</p>
+      <dl class="learning-metrics">
+        <div><dt>두 반 학습자</dt><dd>48명</dd></div>
+        <div><dt>동료 피드백 참여</dt><dd>46명</dd></div>
+        <div><dt>저장된 피드백</dt><dd>256건</dd></div>
+      </dl>
+      <p class="story-source">2026년 11월 Learn 운영 기록 · 참여 인원은 피드백을 주거나 받은 고유 학습자 수</p>
+      <div class="learning-story">
+        <div>
+          <h3 class="lead">동료에게 게임의 전후 버전을 보여줬습니다</h3>
+          <p>한 학습자가 두 버전의 게임을 직접 실행하며 어떤 점이 달라졌는지 설명했습니다. 동료는 키보드로 일시정지하기 쉬워진 점을 짚었습니다.
+            이어서 난이도에 맞춰 배경과 진행 속도를 어떻게 조정할지 의견을 나눴습니다. Learn에서는 오늘의 미션에서 출발해,
+            막힌 부분에 따라 Python·네트워크·보안 자동화 실습으로 돌아가 연습하고 다시 결과물을 내볼 수 있습니다.</p>
+        </div>
+        <div>
+          <h3 class="lead">외부 AX 과제에도 도전했습니다</h3>
+          <p>AI 프로젝트 경험이 적었던 취업 준비생들도 기업이 낸 실무 과제에 도전했습니다.
+            팀 집계 기준으로, 학습을 시작한 지 약 한 달 뒤 학습자 3명이 <strong>2026년 11월 AX 인재전쟁 온라인 과제 평가에서 상위 5%</strong>에 들었습니다.
+            이 대회에서는 제출한 결과물과 AI를 활용한 과정이 평가 자료가 됩니다. <a href="https://jocodingax.ai/blog/samil-pwc-ax-talent-war-online">주최 측 과제 안내</a></p>
+        </div>
+      </div>
+      <div class="learning-story story-next">
+        <div>
+          <h3 class="lead">로봇을 기다리는 동안, 제작부터 시작했습니다</h3>
+          <p>2026년 8월에 주문한 MicroDuck은 아직 배송을 기다리고 있습니다. 그 사이 3D 프린터를 구입했고,
+            학습자들과 출력 요청을 대기 목록에 올려 차례대로 로봇 부품을 인쇄할 수 있는 웹 서비스를 개발하고 있습니다.</p>
+        </div>
+        <div>
+          <h3 class="lead">다음은 제조사와 로봇 과제를 검증하는 일입니다</h3>
+          <p>지금은 노트북에서 시작할 수 있는 <a href="courses/">로봇팔 미션</a>을 공개했습니다. 다음에는 제조사와 현장 과제와 평가 기준을 정하고,
+            지원자가 어디서 막혔고 다음 시도에서 무엇을 바꿨는지 담은 기록이 면접에 도움이 되는지 확인하려 합니다.</p>
+        </div>
+      </div>
     </div>
-    <div>
-      <h2 class="lead">이 경험을 로봇 과제와 채용으로 이어갑니다</h2>
-      <p>Physical Spark에서는 제조사가 지원자의 <strong>로봇 과제 수행 과정</strong>을 보고 면접을 준비할 수 있는 방식을 만들고 있습니다.
-        예를 들어 물체를 옮기다가 떨어뜨렸다면, 수행 기록에는 성공 영상과 함께
-        <strong>어디서 실패했고, 원인을 어떻게 찾았고, 다음 시도에서 무엇을 바꿨는지</strong>를 담을 수 있습니다.
-        면접에서는 그 기록을 보며 지원자의 판단을 더 깊게 물어볼 수 있습니다.</p>
-      <p>지금은 노트북에서 시작할 수 있는 <a href="courses/">로봇팔 미션</a>을 공개했습니다.
-        다음으로 제조 현장에 맞는 과제와 평가 기준을 함께 정하고, 이 기록이 실제 채용 판단에 도움이 되는지 확인하려 합니다.</p>
+    <div class="learning-evidence" lang="en" data-story-lang="en">
+      <h2 id="learning-story-heading-en" class="lead">Explaining what you built shows you what to improve next</h2>
+      <p class="story-intro">In Future Ready Campus's agentic AI program, one-to-one mentoring helps learners choose what to tackle next.
+        In peer learning, they show what they built, explain how it works, and try again after hearing questions and suggestions.</p>
+      <dl class="learning-metrics">
+        <div><dt>Learners across two cohorts</dt><dd>48</dd></div>
+        <div><dt>Gave or received feedback</dt><dd>46</dd></div>
+        <div><dt>Peer feedback records</dt><dd>256</dd></div>
+      </dl>
+      <p class="story-source">Learn activity records for November 2026. Participation counts unique learners who gave or received peer feedback.</p>
+      <div class="learning-story">
+        <div>
+          <h3 class="lead">Showing a peer what changed in a game</h3>
+          <p>One learner ran two versions of their game and explained what had changed. A peer pointed out that the keyboard controls made it easier to pause.
+            They then discussed how to adjust backgrounds and game speed for different difficulty levels. Learn lets participants start with a mission,
+            revisit Python, networking or security automation when they get stuck, and submit their work again.</p>
+        </div>
+        <div>
+          <h3 class="lead">Taking on an external AI challenge</h3>
+          <p>Job seekers with limited AI project experience tackled a real business problem. According to the team's tally,
+            three learners placed in the <strong>top 5% of the November 2026 AX Talent War online task assessment</strong> about a month after they started learning.
+            The challenge assessed participants' submissions and how they used AI. <a href="https://jocodingax.ai/blog/samil-pwc-ax-talent-war-online">Organizer's announcement (Korean)</a></p>
+        </div>
+      </div>
+      <div class="learning-story story-next">
+        <div>
+          <h3 class="lead">Starting with parts while we wait for the robot</h3>
+          <p>We're waiting for the MicroDuck ordered in August 2026. In the meantime, we bought a 3D printer and are building a web app with learners
+            to queue print requests and take turns printing robot parts.</p>
+        </div>
+        <div>
+          <h3 class="lead">Next, testing robotics tasks with manufacturers</h3>
+          <p>Our public <a href="courses/">robot arm missions</a> run on a laptop. We want to define a real task and evaluation criteria with a manufacturer,
+            then see whether a record of where a candidate got stuck and what they changed on the next attempt helps in an interview.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
