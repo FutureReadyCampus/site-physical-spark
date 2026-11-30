@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+  <symbol id="feedback" viewBox="0 0 32 32">
+    <path d="M5 7h17a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H11l-6 4v-4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
+    <path d="M26 13h2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-2v4l-6-4h-6M8 12h10m-10 4h6"/>
+  </symbol>
+  <symbol id="assessment" viewBox="0 0 32 32">
+    <path d="M8 4h12l5 5v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm11 0v6h6M11 14h9m-9 4h5"/>
+    <path d="m12 23 2 2 5-5"/>
+  </symbol>
+  <symbol id="printer" viewBox="0 0 32 32">
+    <path d="M5 26V6a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v20M3 26h26v3H3zM6 11h20m-12 0v5h4v-5m-2 5v3"/>
+    <path d="M11 24v-2l5-2 5 2v2"/>
+  </symbol>
+  <symbol id="factory" viewBox="0 0 32 32">
+    <path d="M4 27V14l8 4v-5l8 5v-7l8 5v11H4Zm19-14V5h4v10M8 23h3m3 0h3m3 0h3"/>
+  </symbol>
+</svg>
