@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Physical Spark · Playbook</title>
-<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script src="/assets/playbook/marked.min.js"></script>
+<script src="/assets/playbook/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <style>
   :root {
@@ -448,7 +449,7 @@ function renderMermaid() {
   if (!blocks.length) return;
   if (!mermaidReady) {
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', securityLevel: 'loose' });
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', securityLevel: 'strict' });
     mermaidReady = true;
   }
   blocks.forEach(code => {
@@ -472,8 +473,8 @@ function renderCurrent(keepScroll) {
         : esc(ln) || ' ')
       .join('\n');
     doc.innerHTML = `<div class="txt-plain">${html}</div>`;
-  } else if (current && current.toLowerCase().endsWith('.md') && window.marked) {
-    doc.innerHTML = marked.parse(wikify(currentContent), { gfm: true, breaks: true });
+  } else if (current && current.toLowerCase().endsWith('.md') && window.marked && window.DOMPurify) {
+    doc.innerHTML = DOMPurify.sanitize(marked.parse(wikify(currentContent), { gfm: true, breaks: true }), { USE_PROFILES: { html: true } });
     renderMermaid();
   } else {
     doc.innerHTML = '';
