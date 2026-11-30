@@ -43,7 +43,7 @@
   // will not hand a new window the gesture that opened it.
   var CTA = { href: "/deck.html", label: korean ? "10분 발표" : "10-min pitch" };
   var SECONDARY = [
-    { href: "https://physical-spark.com/docs", label: korean ? "프로젝트 안내서" : "Playbook" },
+    { href: "https://www.physical-spark.com/docs", label: korean ? "프로젝트 안내서" : "Playbook" },
     { href: "https://github.com/FutureReadyCampus/site-physical-spark", label: korean ? "깃허브" : "GitHub", ext: true }
   ];
 

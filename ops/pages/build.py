@@ -13,7 +13,7 @@ auth_script = re.compile(r"""\n<script src="(?:\.\./)?auth\.js(?:\?[^"]+)?"[^>]*
 def page_link(match):
     attribute, target = match.groups()
     if target.split("#", 1)[0] == "docs":
-        return f"{attribute}https://physical-spark.com/{target}"
+        return f"{attribute}https://www.physical-spark.com/{target}"
     return f"{attribute}{base}/{target}"
 
 
