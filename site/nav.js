@@ -20,14 +20,16 @@
    progress bar in courses/index.html and pat-me-on-the-back.html, and a nav bar
    elsewhere. */
 (function () {
-  var HOME = "/";
   var HEIGHT = 54;
   var me = document.currentScript;
+  var HOME = new URL(".", me.src).pathname;
+
+  function siteHref(href) {
+    return href.startsWith("/") ? HOME + href.slice(1) : href;
+  }
   var landing = me.hasAttribute("data-landing");
   var korean = landing && document.documentElement.lang === "ko";
 
-  /* Root-relative hrefs: the site is served with site/ as the docroot, and /docs
-     and /join.html are already written this way across the existing pages. */
   /* The top bar serves ONE audience: someone deciding whether this is real.
      Everything a builder or a Korean-domestic reader needs is still one click
      away, in the shared footer below — demoted, not deleted. */
@@ -41,7 +43,7 @@
   // will not hand a new window the gesture that opened it.
   var CTA = { href: "/deck.html", label: korean ? "10분 발표" : "10-min pitch" };
   var SECONDARY = [
-    { href: "/docs", label: korean ? "프로젝트 안내서" : "Playbook" },
+    { href: "https://physical-spark.com/docs", label: korean ? "프로젝트 안내서" : "Playbook" },
     { href: "https://github.com/FutureReadyCampus/site-physical-spark", label: korean ? "깃허브" : "GitHub", ext: true }
   ];
 
@@ -115,7 +117,7 @@ html{scroll-padding-top:" + (HEIGHT + 10) + "px}\
 
   /* "/", "/index.html" and "/courses/index.html" all need to resolve to the page
      a reader thinks they are on. */
-  var path = location.pathname.replace(/index\.html$/, "");
+  var path = ("/" + location.pathname.slice(HOME.length)).replace(/index\.html$/, "");
   if (path !== "/" && path.slice(-1) !== "/" && path.indexOf(".") === -1) path += "/";
 
   function isCurrent(l) {
@@ -142,18 +144,18 @@ html{scroll-padding-top:" + (HEIGHT + 10) + "px}\
     var cls = (l.accent ? "accent " : "") + (isCurrent(l) ? "on" : "");
     var attrs = l.ext ? ' target="_blank" rel="noopener"' : "";
     var aria = isCurrent(l) ? ' aria-current="page"' : "";
-    return '<a href="' + l.href + '" class="' + cls.trim() + '"' + attrs + aria + ">" + l.label + "</a>";
+    return '<a href="' + siteHref(l.href) + '" class="' + cls.trim() + '"' + attrs + aria + ">" + l.label + "</a>";
   }).join("");
 
   header.innerHTML =
     '<div class="ps-nav-in">' +
       '<a class="ps-nav-brand" href="' + HOME + '" aria-label="' +
         (korean ? "피지컬 스파크 홈" : "Physical Spark — home") + '">' +
-        '<img src="/assets/logo-mark.png" alt="">' +
+        '<img src="' + siteHref("/assets/logo-mark.png") + '" alt="">' +
         (korean ? "피지컬<b>&nbsp;스파크</b>" : "Physical<b>&nbsp;Spark</b>") +
       "</a>" +
       '<nav class="ps-nav-links" aria-label="' + (korean ? "사이트 메뉴" : "Site") + '">' + extra + links + "</nav>" +
-      '<a class="ps-nav-cta" href="' + CTA.href + '" target="_blank" rel="noopener">' + CTA.label + "</a>" +
+      '<a class="ps-nav-cta" href="' + siteHref(CTA.href) + '" target="_blank" rel="noopener">' + CTA.label + "</a>" +
       '<a class="ps-nav-gh" href="https://github.com/FutureReadyCampus/site-physical-spark" target="_blank"' +
         ' rel="noopener" aria-label="' + (korean ? "깃허브" : "GitHub") + '"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>' +
       '<span class="ps-nav-slot" id="pr-auth-slot"></span>' +
@@ -184,7 +186,7 @@ html{scroll-padding-top:" + (HEIGHT + 10) + "px}\
   if (landing) foot.lang = korean ? "ko" : "en";
   foot.innerHTML = '<div class="ps-foot-in">' +
     SECONDARY.map(function (l) {
-      return '<a href="' + l.href + '"' + (l.ext ? ' target="_blank" rel="noopener"' : "") + ">" + l.label + "</a>";
+      return '<a href="' + siteHref(l.href) + '"' + (l.ext ? ' target="_blank" rel="noopener"' : "") + ">" + l.label + "</a>";
     }).join("") +
     '<span class="ps-foot-mark">' + (korean ? "피지컬 스파크" : "Physical Spark") + "</span></div>";
   document.body.appendChild(foot);
