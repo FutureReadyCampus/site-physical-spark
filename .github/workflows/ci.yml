@@ -96,3 +96,35 @@ jobs:
           range="$HEAD_SHA"
           if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then range="$BASE_SHA..$HEAD_SHA"; fi
           "$RUNNER_TEMP/gitleaks" git --redact --log-opts="$range" .
+
+  pages:
+    name: Publish static Pages preview
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [ci, secrets]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: physical-spark-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Package tracked static files
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          mkdir -p pages
+          git archive HEAD:site | tar -x -C pages
+          python3 ops/pages/build.py pages "$BASE_PATH"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages
+      - uses: actions/deploy-pages@v4
+        id: deployment
