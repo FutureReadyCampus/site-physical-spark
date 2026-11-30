@@ -106,7 +106,7 @@ gh pr merge 13 --squash
 
 | 워크플로 | 켜고, 이렇게 설정 |
 |---|---|
-| **Auto-add to project** | 저장소 `bookseal/physical-spark`, 필터 `is:issue,pr is:open` ← **이게 제일 중요.** 새 이슈·PR을 보드에 자동으로 올림 |
+| **Auto-add to project** | 저장소 `FutureReadyCampus/site-physical-spark`, 필터 `is:issue,pr is:open` ← **이게 제일 중요.** 새 이슈·PR을 보드에 자동으로 올림 |
 | **Item added to project** | → 상태 `Todo` |
 | **Item closed** | → 상태 `Done` |
 | **Pull request merged** | → 상태 `Done` |
