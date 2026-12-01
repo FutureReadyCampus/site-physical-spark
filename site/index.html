@@ -91,14 +91,11 @@
   .learning-evidence{color:var(--fg);}
   .learning-evidence > .section-heading{margin:0 0 18px; font-size:clamp(24px,4vw,36px); line-height:1.25; word-break:keep-all;}
   .story-intro{max-width:68ch; margin:0 0 24px; word-break:keep-all;}
-  .teaching-results{padding:16px 18px; margin:24px 0 22px; border-radius:12px;
+  .teaching-results{padding:16px 18px; margin:0; border-radius:12px;
     border:1px solid var(--line); background:var(--card);}
-  .teaching-results h4{margin:0 0 8px; font-size:20px; line-height:1.3;}
   .teaching-results ul{margin:0 0 6px; padding-left:1.25em;}
   .teaching-results li{margin:5px 0; word-break:keep-all;}
   .teaching-results small{color:#6e5e48;}
-  .mentoring-voices{margin:26px 0 32px;}
-  .mentoring-voices h4{margin:0 0 8px; font-size:clamp(21px,3vw,28px); word-break:keep-all;}
   .mentoring-voices > p{margin:0 0 14px; color:#6e5e48; font-size:13px;}
   .voice-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; margin:0; padding:0; list-style:none;}
   .voice-list figure{margin:0; padding:14px 16px; border-left:2px solid var(--red); background:var(--card);}
@@ -128,6 +125,7 @@
   .evidence-media figure > a{display:block; border-radius:8px; border:1px solid var(--line); overflow:hidden; background:#fff;}
   .evidence-media img{display:block; width:100%; height:auto; aspect-ratio:16/8; object-fit:contain;}
   .evidence-media.paired img{aspect-ratio:4/3;}
+  #peer-feedback-examples .evidence-media img{max-height:144px;}
   .evidence-media figcaption{margin-top:5px; font-size:12px; line-height:1.4; color:#6e5e48;}
   @media (max-width:760px){.learning-story{grid-template-columns:minmax(0,1fr);}}
 
@@ -335,8 +333,8 @@
         <span data-copy-lang="en">Today, robotics engineers use tools like ROS to connect sensors and motors and implement robot motion. Large language models (LLMs) laid the groundwork for Agentic AI. We expect <strong>vision-language-action (VLA) models, which turn camera inputs and language instructions into actions</strong>, to expand how engineers train and deploy robots.</span>
       </li>
       <li class="tag">
-        <span data-copy-lang="ko">이기찬과 홍정민은 SK텔레콤 K-뉴딜 아카데미 대전 C·D반에서 학습자 50명을 Agentic AI 엔지니어로 키우고 있습니다. LLM으로 업무를 자동화하는 법과 고객의 문제를 듣고 해결책을 함께 시험하는 법을 가르칩니다. <a href="#learning-to-hiring">운영팀 집계</a>에서 대전 D반은 SK텔레콤 전국 분반 중 학습자 만족도 <strong>1위</strong>였고, 대전 C·D반 학습자 <strong>4명</strong>은 AX 인재전쟁 온라인 과제 <strong>상위 5%</strong>에 들었습니다.</span>
-        <span data-copy-lang="en">Gichan Lee and Jungmin Hong are training 50 learners to become Agentic AI engineers at the SK Telecom K-New Deal Academy in Daejeon. They teach learners to automate work with LLMs, listen to customers, and test solutions with them. <a href="#learning-to-hiring">The teaching team reports</a> that Daejeon cohort D ranked <strong>first</strong> for learner satisfaction among SK Telecom’s cohorts nationwide, and <strong>four</strong> learners from cohorts C and D reached the <strong>top 5%</strong> on the online AX Talent War challenge.</span>
+        <span data-copy-lang="ko">이기찬과 홍정민은 SK텔레콤 K-뉴딜 아카데미 대전 C·D반에서 학습자 50명을 Agentic AI 엔지니어로 키우고 있습니다. LLM으로 업무를 자동화하는 법과 고객의 문제를 듣고 해결책을 함께 시험하는 법을 가르칩니다. <a href="#class-outcomes">운영팀 집계</a>에서 대전 D반은 SK텔레콤 전국 분반 중 학습자 만족도 <strong>1위</strong>였고, 대전 C·D반 학습자 <strong>4명</strong>은 AX 인재전쟁 온라인 과제 <strong>상위 5%</strong>에 들었습니다.</span>
+        <span data-copy-lang="en">Gichan Lee and Jungmin Hong are training 50 learners to become Agentic AI engineers at the SK Telecom K-New Deal Academy in Daejeon. They teach learners to automate work with LLMs, listen to customers, and test solutions with them. <a href="#class-outcomes">The teaching team reports</a> that Daejeon cohort D ranked <strong>first</strong> for learner satisfaction among SK Telecom’s cohorts nationwide, and <strong>four</strong> learners from cohorts C and D reached the <strong>top 5%</strong> on the online AX Talent War challenge.</span>
       </li>
       <li class="tag">
         <span data-copy-lang="ko"><strong>2028년에는 실물 로봇으로 Physical AI 훈련을 시작할 계획입니다.</strong> 예약 주문한 마이크로덕(Microduck)이 도착하면 실습에 활용합니다. 지금의 교육 경험을 바탕으로 어떤 훈련이 효과적인지 검증하고, 중소 제조공장에 필요한 엔지니어를 먼저 키우는 것이 목표입니다.</span>
@@ -476,7 +474,7 @@
     <article class="evidence-card"><h4><svg class="pitch-icon" aria-hidden="true"><use href="assets/brand/pitch-icons.svg#i-arm"></use></svg><span data-copy-lang="ko">로봇 미션 4개 공개</span><span data-copy-lang="en">Four robot arm missions published</span></h4><p><span data-copy-lang="ko">설치와 첫 시뮬레이션, 그리고 세 가지 로봇팔 과제를 공개했습니다. 기초 가이드에는 실습 중 막히기 쉬운 지점 75개와 해결 방법을 담았습니다.</span><span data-copy-lang="en">The public track covers setup and first simulation plus three robot arm tasks. The companion guide explains 75 common pitfalls and how to resolve them.</span></p></article>
     <article class="evidence-card"><h4><svg class="pitch-icon" aria-hidden="true"><use href="assets/brand/pitch-icons.svg#i-fac"></use></svg><span data-copy-lang="ko">장비와 현장 과제 준비</span><span data-copy-lang="en">Hardware and factory-task preparation</span></h4><p><span data-copy-lang="ko">공식 마이크로덕 시뮬레이터에서 로봇을 움직여 봤습니다. 실물 로봇을 주문하고 3D 프린터도 구입했습니다. 학습자와 함께 출력 대기 목록을 만들고 있고, 현장 관계자와는 로봇 실습 순서와 평가 방법을 논의했습니다.</span><span data-copy-lang="en">We ran the official Microduck simulator, ordered the robot, bought a 3D printer, and are developing a print queue with a learner. We also discussed exercise design and assessment with practitioners.</span></p></article>
   </div>
-  <p class="pitch-jumps"><a href="#education-method"><span data-copy-lang="ko">교재와 수업 방식 보기</span><span data-copy-lang="en">See the lessons and teaching approach</span></a> <a href="#learning-to-hiring"><span data-copy-lang="ko">수업 성과와 멘토링 기록</span><span data-copy-lang="en">Class outcomes and mentoring</span></a> <a href="#mentoring-cases"><span data-copy-lang="ko">멘토링 프로젝트 사례</span><span data-copy-lang="en">Mentoring project cases</span></a> <a href="#kgm-training"><span data-copy-lang="ko">KGM 엔지니어에게 들은 현장 이야기</span><span data-copy-lang="en">Field notes from a KGM engineer</span></a> <a href="courses/#/m0"><span data-copy-lang="ko">첫 시뮬레이션</span><span data-copy-lang="en">First simulation</span></a> <a href="courses/ground-school.html"><span data-copy-lang="ko">로봇팔 기초 가이드</span><span data-copy-lang="en">Robot arm companion guide</span></a></p>
+  <p class="pitch-jumps"><a href="#education-method"><span data-copy-lang="ko">교재와 수업 방식 보기</span><span data-copy-lang="en">See the lessons and teaching approach</span></a> <a href="#learning-to-hiring"><span data-copy-lang="ko">교육·평가 시스템을 만드는 과정</span><span data-copy-lang="en">Building the training and assessment system</span></a> <a href="#mentoring-cases"><span data-copy-lang="ko">멘토링 프로젝트 사례</span><span data-copy-lang="en">Mentoring project cases</span></a> <a href="#kgm-training"><span data-copy-lang="ko">KGM 엔지니어에게 들은 현장 이야기</span><span data-copy-lang="en">Field notes from a KGM engineer</span></a> <a href="courses/#/m0"><span data-copy-lang="ko">첫 시뮬레이션</span><span data-copy-lang="en">First simulation</span></a> <a href="courses/ground-school.html"><span data-copy-lang="ko">로봇팔 기초 가이드</span><span data-copy-lang="en">Robot arm companion guide</span></a></p>
 </div></section>
 
 <section id="education-method" class="pitch-section"><div class="wrap">
@@ -521,21 +519,54 @@
 <section id="learning-to-hiring">
   <div class="wrap">
     <div class="learning-evidence" lang="ko" data-copy-lang="ko">
-      <h3 class="section-heading" id="learning-story-heading">대전 수업에서 과제와 피드백 방식을 다듬었습니다</h3>
-      <p class="story-intro">로봇 장비를 기다리는 동안 이미 운영하던 에이전틱 AI 수업과 직접 만든 학습 플랫폼을 활용했습니다. 그곳에서 과제를 내고 피드백하는 방식을 다듬었습니다. 2026년 9월부터 두 창업자가 대전 C·D반을 한 반씩 맡아 모두 50명을 지도했습니다.</p>
+      <h3 class="section-heading" id="learning-story-heading">피지컬 AI 교육·평가 시스템을 만드는 과정</h3>
+      <p class="story-intro">과제를 수행한 기록을 동료가 검토하고, 기업이 면접에서 물어볼 점을 찾을 수 있는 피지컬 AI 교육·평가 시스템을 만들고 있습니다. 대전 에이전틱 AI 수업에서는 두 창업자가 C·D반 50명을 지도하며, 직접 만든 학습 플랫폼에서 과제 제출과 동료 피드백을 운영하고 있습니다. 이 경험을 바탕으로 로봇 실습의 수행 기록과 평가 기준을 설계하고 있습니다.</p>
       <div class="teaching-note">
         <img src="assets/learn-evidence/skt.svg" alt="SK텔레콤" width="84" height="38">
         <p><strong>대전 SK텔레콤 ALEPH K-뉴딜 아카데미 · 에이전틱 AI 주강사</strong><small>이기찬·홍정민이 AI 에이전트와 AX 실습을 지도하고 있습니다. <a href="https://futurereadycampus.com/about.html">퓨쳐레디캠퍼스 강사 이력</a> · <a href="https://www.daejeonyouthportal.kr/board/BBSMSTR_000000000251/articleView.do?commonMenuNo=438_323_515_525&amp;searchSeq=17089&amp;section=2">대전 과정 공고</a></small></p>
       </div>
-      <h4>만들고, 동료에게 써보게 하고, 다시 고칩니다</h4>
+    </div>
+    <div class="learning-evidence" lang="en" data-copy-lang="en">
+      <h3 class="section-heading" id="learning-story-heading-en">How we’re building the physical AI training and assessment system</h3>
+      <p class="story-intro">We’re building a physical AI training and assessment system where peers review how a task was done and employers can use the record to decide what to ask in an interview. In Daejeon, the two founders teach 50 learners across two agentic AI cohorts and use their learning platform for task submissions and peer feedback. That experience is informing how we design practice records and assessment criteria for robot exercises.</p>
+      <div class="teaching-note">
+        <img src="assets/learn-evidence/skt.svg" alt="SK Telecom" width="84" height="38">
+        <p><strong>Lead instructors in agentic AI · SK Telecom ALEPH K-New Deal Academy, Daejeon</strong><small>Gichan Lee and Jungmin Hong teach hands-on AI agent and transformation projects. <a href="https://futurereadycampus.com/about.html">Instructor profiles</a> · <a href="https://www.daejeonyouthportal.kr/board/BBSMSTR_000000000251/articleView.do?commonMenuNo=438_323_515_525&amp;searchSeq=17089&amp;section=2">Daejeon program announcement</a></small></p>
+      </div>
+    </div>
+    <p class="pitch-jumps"><a href="#learning-feedback"><span data-copy-lang="ko">과제와 피드백 방식</span><span data-copy-lang="en">Tasks and feedback</span></a> <a href="#peer-feedback-examples"><span data-copy-lang="ko">동료 검토와 외부 과제</span><span data-copy-lang="en">Peer review and the external challenge</span></a> <a href="#class-outcomes"><span data-copy-lang="ko">대전 수업 성과</span><span data-copy-lang="en">Daejeon class outcomes</span></a> <a href="#mentoring-voices"><span data-copy-lang="ko">학습자의 목소리</span><span data-copy-lang="en">Learner voices</span></a></p>
+  </div>
+</section>
+
+<section id="learning-feedback">
+  <div class="wrap">
+    <h3 class="section-heading"><span data-copy-lang="ko">만들고, 동료에게 써보게 하고, 다시 고칩니다</span><span data-copy-lang="en">Build it, watch a peer use it, and revise it</span></h3>
+    <div class="learning-evidence" lang="ko" data-copy-lang="ko">
       <p>1:1 멘토링에서는 무엇을 만들고 싶은지, 어디에서 막혔는지 함께 짚습니다. 캡스톤에서는 동료가 처음 쓰는 사람처럼 5분간 서비스를 써 봅니다. 만든 사람은 설명을 잠시 멈추고 동료가 어디에서 막히는지 지켜본 뒤, 바꿀 점을 함께 정합니다. 역할을 바꾼 뒤에는 같은 질문으로 상대의 프로젝트를 살펴봅니다.</p>
-      <p><strong>동료학습 기록 요약 · 11월 25일.</strong> 동료가 구현을 보고 웹 스크래핑에 가깝다고 짚었습니다. 학습자는 웹페이지에서 정보를 모으는 방식과 API로 데이터를 받는 방식을 혼동하고 있었다고 적었습니다. 다른 실습에서는 동료가 요청 시간이 초과됐을 때 오류 안내가 뜨는지 확인했습니다.</p>
       <p>이 과정에서 세 가지 사고를 연습합니다.</p>
       <ul>
         <li><strong>비판적 사고.</strong> AI가 내놓은 답을 실행해 보고, 그 답을 뒷받침하는 근거를 확인합니다.</li>
         <li><strong>컴퓨팅 사고.</strong> 큰 과제를 작게 나누고, 어디서 예상과 달라졌는지 한 단계씩 확인합니다.</li>
         <li><strong>확률적 사고.</strong> 가능한 설명들을 비교하고, 새로운 증거가 생기면 처음 생각한 원인을 바꿉니다.</li>
       </ul>
+    </div>
+    <div class="learning-evidence" lang="en" data-copy-lang="en">
+      <p>In one-to-one mentoring, we identify what the learner wants to build and where they are stuck. During the capstone, a peer tries the project as a first-time user for five minutes. The creator pauses the explanation, watches where the peer hesitates, and discusses what to change. They then switch roles and use the same questions.</p>
+      <p>Learners practice three ways of thinking during this work.</p>
+      <ul>
+        <li><strong>Critical thinking.</strong> Run what AI suggests and check the evidence behind the answer.</li>
+        <li><strong>Computational thinking.</strong> Break the task into steps and find where the result diverges from expectations.</li>
+        <li><strong>Probabilistic thinking.</strong> Compare possible explanations and change your mind when new evidence comes in.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="peer-feedback-examples">
+  <div class="wrap">
+    <h3 class="section-heading"><span data-copy-lang="ko">동료가 써 보고, 외부 과제에 도전했습니다</span><span data-copy-lang="en">Peer review and an external challenge</span></h3>
+    <div class="learning-evidence" lang="ko" data-copy-lang="ko">
+      <p><strong>동료학습 기록 요약 · 11월 25일.</strong> 동료가 구현을 보고 웹 스크래핑에 가깝다고 짚었습니다. 학습자는 웹페이지에서 정보를 모으는 방식과 API로 데이터를 받는 방식을 혼동하고 있었다고 적었습니다. 다른 실습에서는 동료가 요청 시간이 초과됐을 때 오류 안내가 뜨는지 확인했습니다.</p>
       <div class="learning-story">
         <article class="evidence-card">
           <h4 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#feedback"></use></svg>게임의 두 버전을 동료에게 보여 줬습니다</h4>
@@ -560,8 +591,42 @@
           </div>
         </article>
       </div>
+    </div>
+    <div class="learning-evidence" lang="en" data-copy-lang="en">
+      <p><strong>Peer-learning notes, paraphrased · November 25.</strong> A learner wrote that a peer recognized their implementation as web scraping. The comment helped them realize they had been treating scraping and API access as the same thing. In another exercise, a peer checked that the error message appeared when the request actually timed out.</p>
+      <div class="learning-story">
+        <article class="evidence-card">
+          <h4 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#feedback"></use></svg>Showing a peer what changed in a game</h4>
+          <p>It is hard to see where users get stuck in a project you built. In a capstone peer session, a learner ran two versions of their game. Their peer noted that it was easier to pause the new version. They then discussed how to adjust the background and speed for different difficulty levels.</p>
+          <p>In the Python exercises, learners predict how a rule works and compare it with the result of running their code. <a href="https://learn.futurereadycampus.com/python/">See the Python puzzles and first exercises (Korean)</a></p>
+          <div class="evidence-media">
+          <figure>
+            <a href="https://learn.futurereadycampus.com/"><img src="assets/learn-evidence/learn-missions.webp" alt="The daily mission cards on the Future Ready Campus learning platform" loading="lazy" decoding="async"></a>
+            <figcaption>Future Ready Campus Learn · Daily missions</figcaption>
+          </figure>
+          </div>
+        </article>
+        <article class="evidence-card">
+          <h4 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#assessment"></use></svg>Taking on an external AI challenge</h4>
+          <p>Learners with limited AI project experience read a real business problem and submitted a working result. The task gave them a chance to apply what they had practiced in class to an unfamiliar problem.</p>
+          <p>The organizer collected both the submissions and records of how participants used AI.</p>
+          <div class="evidence-media">
+          <figure>
+            <a href="https://jocodingax.ai/blog/samil-pwc-ax-talent-war-online"><img src="assets/learn-evidence/ax-brief.webp" alt="Organizer’s announcement for the AX Talent War online task from PwC Korea" loading="lazy" decoding="async"></a>
+            <figcaption>JoCoding AX Partners · Official task announcement (Korean)</figcaption>
+          </figure>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="class-outcomes">
+  <div class="wrap">
+    <h3 class="section-heading"><span data-copy-lang="ko">대전 수업에서 확인한 성과</span><span data-copy-lang="en">What learners achieved in Daejeon</span></h3>
+    <div class="learning-evidence" lang="ko" data-copy-lang="ko">
       <div class="teaching-results">
-        <h4>수업이 끝나기 전에 배운 걸 바깥에서 써 봤습니다</h4>
         <ul>
           <li><strong>학습자 만족도.</strong> K-뉴딜 아카데미에서는 학습자의 성장과 만족도가 중요합니다. 운영팀이 공유한 집계에서 SK텔레콤 과정은 참여 기업 중 만족도 1위였고, 이기찬이 맡은 대전 D반은 SK텔레콤 전국 분반 중 1위였습니다. 대전 D반을 우수 운영 사례로 소개할 준비를 하고 있으며, 팀은 2027년 에이전틱 AI 교과 개선에 참여할 예정입니다.</li>
           <li><strong>외부 실무 과제.</strong> 수업 운영팀이 파악한 약 3,000명 규모의 AX 인재전쟁 온라인 과제에서 취업을 준비하던 대전 C·D반 학습자 4명이 상위 5%에 들었습니다. <a href="https://jocodingax.ai/blog/samil-pwc-ax-talent-war-online">삼일PwC 출제 과제 안내</a></li>
@@ -570,8 +635,26 @@
         </ul>
         <small>두 반을 지도한 팀이 파악한 결과 및 과정 운영팀 공유 집계</small>
       </div>
+    </div>
+    <div class="learning-evidence" lang="en" data-copy-lang="en">
+      <div class="teaching-results">
+        <ul>
+          <li><strong>Learner satisfaction.</strong> Learner progress and satisfaction matter in the K-New Deal Academy. In figures shared by the program team, SK Telecom ranked first among participating companies, and Gichan Lee’s Daejeon cohort D ranked first among SK Telecom’s cohorts nationwide. Cohort D is being prepared for presentation as a teaching example, and the team expects to contribute to the 2027 Agentic AI curriculum.</li>
+          <li><strong>External challenge.</strong> The teaching team reports that four job seekers from Daejeon cohorts C and D reached the top 5% in the online AX Talent War challenge, which drew about 3,000 applicants according to the team’s figures. <a href="https://jocodingax.ai/blog/samil-pwc-ax-talent-war-online">PwC Korea task announcement</a></li>
+          <li><strong>Looking ahead to January 2027.</strong> Other learners are also assigning tasks to AI agents, checking the results, and refining their own projects. We expect their finished projects to show how far they have come by the end of the course.</li>
+          <li><strong>Portfolios and job applications.</strong> One learner used a course portfolio in a successful job application. Several others passed résumé screening.</li>
+        </ul>
+        <small>Outcomes reported by the instructors for both cohorts and figures shared by the program team</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mentoring-voices">
+  <div class="wrap">
+    <h3 class="section-heading"><span data-copy-lang="ko">멘토링에서 학습자가 직접 말한 변화</span><span data-copy-lang="en">What learners told us in mentoring</span></h3>
+    <div class="learning-evidence" lang="ko" data-copy-lang="ko">
       <div class="mentoring-voices">
-        <h4>멘토링에서 학습자가 직접 말한 변화</h4>
         <p>멘토링에서 나온 말과 학습자가 적은 계획 가운데 일부를 옮겼습니다. 과제에서 어떤 막힘을 만났고, 이후 접근을 어떻게 바꿨는지 함께 담았습니다.</p>
         <ul class="voice-list">
           <li><figure>
@@ -598,57 +681,7 @@
       </div>
     </div>
     <div class="learning-evidence" lang="en" data-copy-lang="en">
-      <h3 class="section-heading" id="learning-story-heading-en">We refined task design and feedback in Daejeon</h3>
-      <p class="story-intro">While waiting for the robot, we used our existing agentic AI classes and the learning platform we had built to refine how people practice and get feedback. Since September 2026, the two founders have led one cohort each, teaching 50 learners in total.</p>
-      <div class="teaching-note">
-        <img src="assets/learn-evidence/skt.svg" alt="SK Telecom" width="84" height="38">
-        <p><strong>Lead instructors in agentic AI · SK Telecom ALEPH K-New Deal Academy, Daejeon</strong><small>Gichan Lee and Jungmin Hong teach hands-on AI agent and transformation projects. <a href="https://futurereadycampus.com/about.html">Instructor profiles</a> · <a href="https://www.daejeonyouthportal.kr/board/BBSMSTR_000000000251/articleView.do?commonMenuNo=438_323_515_525&amp;searchSeq=17089&amp;section=2">Daejeon program announcement</a></small></p>
-      </div>
-      <h4>Build it, watch a peer use it, and revise it</h4>
-      <p>In one-to-one mentoring, we identify what the learner wants to build and where they are stuck. During the capstone, a peer tries the project as a first-time user for five minutes. The creator pauses the explanation, watches where the peer hesitates, and discusses what to change. They then switch roles and use the same questions.</p>
-      <p><strong>Peer-learning notes, paraphrased · November 25.</strong> A learner wrote that a peer recognized their implementation as web scraping. The comment helped them realize they had been treating scraping and API access as the same thing. In another exercise, a peer checked that the error message appeared when the request actually timed out.</p>
-      <p>Learners practice three ways of thinking during this work.</p>
-      <ul>
-        <li><strong>Critical thinking.</strong> Run what AI suggests and check the evidence behind the answer.</li>
-        <li><strong>Computational thinking.</strong> Break the task into steps and find where the result diverges from expectations.</li>
-        <li><strong>Probabilistic thinking.</strong> Compare possible explanations and change your mind when new evidence comes in.</li>
-      </ul>
-      <div class="learning-story">
-        <article class="evidence-card">
-          <h4 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#feedback"></use></svg>Showing a peer what changed in a game</h4>
-          <p>It is hard to see where users get stuck in a project you built. In a capstone peer session, a learner ran two versions of their game. Their peer noted that it was easier to pause the new version. They then discussed how to adjust the background and speed for different difficulty levels.</p>
-          <p>In the Python exercises, learners predict how a rule works and compare it with the result of running their code. <a href="https://learn.futurereadycampus.com/python/">See the Python puzzles and first exercises (Korean)</a></p>
-          <div class="evidence-media">
-          <figure>
-            <a href="https://learn.futurereadycampus.com/"><img src="assets/learn-evidence/learn-missions.webp" alt="The daily mission cards on the Future Ready Campus learning platform" loading="lazy" decoding="async"></a>
-            <figcaption>Future Ready Campus Learn · Daily missions</figcaption>
-          </figure>
-          </div>
-        </article>
-        <article class="evidence-card">
-          <h4 class="lead"><svg class="evidence-icon" aria-hidden="true"><use href="assets/learn-evidence/icons.svg#assessment"></use></svg>Taking on an external AI challenge</h4>
-          <p>Learners with limited AI project experience read a real business problem and submitted a working result. The task gave them a chance to apply what they had practiced in class to an unfamiliar problem.</p>
-          <p>The organizer collected both the submissions and records of how participants used AI.</p>
-          <div class="evidence-media">
-          <figure>
-            <a href="https://jocodingax.ai/blog/samil-pwc-ax-talent-war-online"><img src="assets/learn-evidence/ax-brief.webp" alt="Organizer’s announcement for the AX Talent War online task from PwC Korea" loading="lazy" decoding="async"></a>
-            <figcaption>JoCoding AX Partners · Official task announcement (Korean)</figcaption>
-          </figure>
-          </div>
-        </article>
-      </div>
-      <div class="teaching-results">
-        <h4>Learners put their work to the test before the course ended</h4>
-        <ul>
-          <li><strong>Learner satisfaction.</strong> Learner progress and satisfaction matter in the K-New Deal Academy. In figures shared by the program team, SK Telecom ranked first among participating companies, and Gichan Lee’s Daejeon cohort D ranked first among SK Telecom’s cohorts nationwide. Cohort D is being prepared for presentation as a teaching example, and the team expects to contribute to the 2027 Agentic AI curriculum.</li>
-          <li><strong>External challenge.</strong> The teaching team reports that four job seekers from Daejeon cohorts C and D reached the top 5% in the online AX Talent War challenge, which drew about 3,000 applicants according to the team’s figures. <a href="https://jocodingax.ai/blog/samil-pwc-ax-talent-war-online">PwC Korea task announcement</a></li>
-          <li><strong>Looking ahead to January 2027.</strong> Other learners are also assigning tasks to AI agents, checking the results, and refining their own projects. We expect their finished projects to show how far they have come by the end of the course.</li>
-          <li><strong>Portfolios and job applications.</strong> One learner used a course portfolio in a successful job application. Several others passed résumé screening.</li>
-        </ul>
-        <small>Outcomes reported by the instructors for both cohorts and figures shared by the program team</small>
-      </div>
       <div class="mentoring-voices">
-        <h4>What learners told us in mentoring</h4>
         <p>Translated excerpts from mentoring conversations and a learner’s project plan. The captions describe what each learner was working on.</p>
         <ul class="voice-list">
           <li><figure>
