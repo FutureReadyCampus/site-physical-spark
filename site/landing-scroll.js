@@ -1,69 +1,64 @@
 (() => {
-  if (typeof Lenis !== 'function') return;
+  const $ = window.jQuery;
+  if (!$?.scrollify) return;
 
-  const desktopMotion = matchMedia(
-    '(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)'
-  );
-  const sections = [...document.querySelectorAll('.reading-chapter > section, .reading-flow > #play')];
-  let cleanup;
+  const desktop = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
+  const section = '#landing > .hero, .reading-chapter > section, .reading-flow > #play, #landing + footer';
+  const nativeControls = 'input, textarea, select, [contenteditable], video, canvas, .ps-nav, .reading-sidebar';
+  const root = document.documentElement;
+  let listeners;
 
-  function update() {
-    cleanup?.();
-    cleanup = undefined;
-    if (!desktopMotion.matches) return;
-
-    const listeners = new AbortController();
-    const options = { signal: listeners.signal };
-    let wheelStart;
-    const lenis = new Lenis({
-      autoRaf: true,
-      anchors: true,
-      allowNestedScroll: true,
-      virtualScroll({ deltaX, deltaY, event }) {
-        if (event.type !== 'wheel' || event.ctrlKey || event.metaKey || event.shiftKey ||
-            Math.abs(deltaX) >= Math.abs(deltaY) ||
-            event.target.closest?.('.reading-sidebar, .ps-nav')) return false;
-        wheelStart ??= scrollY;
-      }
-    });
-
-    function clearWheel() {
-      wheelStart = undefined;
-    }
-
-    function stopWheel() {
-      clearWheel();
-      if (lenis.isScrolling === 'smooth') {
-        lenis.scrollTo(scrollY, { immediate: true });
-      }
-    }
-
-    window.addEventListener('scrollend', event => {
-      if (!event.detail?.lenisScrollEnd || wheelStart === undefined) return;
-      const travelled = scrollY - wheelStart;
-      clearWheel();
-
-      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-      const threshold = innerHeight * 0.12;
-      for (const section of sections) {
-        const distance = section.getBoundingClientRect().top - inset;
-        // A small gesture must be able to leave the section it started on.
-        if (Math.abs(distance) <= threshold && (travelled + distance) * Math.sign(travelled) > 2) {
-          if (Math.abs(distance) > 1) lenis.scrollTo(scrollY + distance);
-          break;
-        }
-      }
-    }, options);
-
-    window.addEventListener('hashchange', clearWheel, options);
-    window.addEventListener('keydown', stopWheel, options);
-    window.addEventListener('pointerdown', stopWheel, options);
-    cleanup = () => {
-      listeners.abort();
-      lenis.destroy();
-    };
+  function syncAnchor() {
+    const target = document.getElementById(location.hash.slice(1));
+    const panel = target?.closest(section) || target?.querySelector(section);
+    const index = [...document.querySelectorAll(section)].indexOf(panel);
+    if (index < 0) return;
+    if ($.scrollify.currentIndex() !== index) $.scrollify.instantMove(index);
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
-  desktopMotion.addEventListener('change', update);
+  function update() {
+    if (listeners) {
+      listeners.abort();
+      $('html, body').stop();
+      $.scrollify.destroy();
+      listeners = undefined;
+      root.classList.remove('landing-paging');
+    }
+    if (!desktop.matches) return;
+
+    root.classList.add('landing-paging');
+    $.scrollify({
+      section,
+      offset: -parseFloat(getComputedStyle(root).scrollPaddingTop),
+      scrollSpeed: 360,
+      easing: 'swing',
+      setHeights: false,
+      overflowScroll: true,
+      updateHash: false,
+      touchScroll: false,
+      standardScrollElements: nativeControls
+    });
+
+    listeners = new AbortController();
+    const options = { signal: listeners.signal };
+    syncAnchor();
+    window.addEventListener('wheel', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey ||
+          Math.abs(event.deltaX) >= Math.abs(event.deltaY)) event.stopImmediatePropagation();
+    }, { ...options, capture: true, passive: true });
+    window.addEventListener('hashchange', syncAnchor, options);
+    window.addEventListener('keydown', event => {
+      if (event.key !== ' ' || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
+          event.target.closest?.(nativeControls + ', button, summary, [role="button"]')) return;
+
+      // Scrollify handles Page Up/Down, including native scrolling inside tall sections.
+      const pageKey = $.Event('keydown', { keyCode: event.shiftKey ? 33 : 34, target: event.target });
+      $(window).triggerHandler(pageKey);
+      if (pageKey.isDefaultPrevented()) event.preventDefault();
+    }, options);
+  }
+
+  desktop.addEventListener('change', update);
   update();
 })();
