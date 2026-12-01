@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img">
+  <title>Changing the hood height and comparing the wind-noise frequency curves</title>
+  <g fill="none" stroke="#2b211a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Side view of the test vehicle, with two hood heights. -->
+    <path d="M50 209v-29q0-16 18-22l31-11 40-47q9-11 24-11h67q19 0 30 13l39 48 50 10q19 5 19 22v27z" fill="#fbf5e9"/>
+    <path d="M117 145l37-40h37v40zm93 0v-40h20q11 0 18 9l26 31z" fill="#d8f0e9" stroke-width="5"/>
+    <path d="M294 133l54 10" stroke="#a83226" stroke-width="6" stroke-dasharray="10 9"/>
+    <path d="M299 150l50 10" stroke="#a83226" stroke-width="7"/>
+    <path d="M328 99v24m-8-16 8-8 8 8" stroke="#a83226" stroke-width="5"/>
+    <circle cx="112" cy="209" r="24" fill="#2b211a"/>
+    <circle cx="308" cy="209" r="24" fill="#2b211a"/>
+    <g fill="#fbf5e9" stroke="none">
+      <circle cx="112" cy="209" r="10"/>
+      <circle cx="308" cy="209" r="10"/>
+    </g>
+    <path d="M49 237h320" stroke-width="4"/>
+
+    <!-- Microphone signal from the drive to the comparison plot. -->
+    <g stroke="#087c70" stroke-width="5">
+      <rect x="380" y="106" width="21" height="38" rx="10" fill="#d8f0e9"/>
+      <path d="M374 131v3a17 17 0 0 0 34 0v-3m-17 20v13m-10 0h20"/>
+      <path d="M393 187h47m-12-10 12 10-12 10"/>
+    </g>
+
+    <!-- Illustrative frequency curves, without measured values. -->
+    <rect x="460" y="67" width="209" height="170" rx="12" fill="#fbf5e9"/>
+    <path d="M484 94v118h160" stroke-width="4"/>
+    <path d="M489 191q18 0 32-10t27 4q11 10 21-8t20-9q12 10 24 7t29 9" stroke="#087c70" stroke-width="5"/>
+    <path d="M489 184q22 0 33-12t24-1q12 9 22-29t19-23q9 16 15 40t18 12q9-6 22 1" stroke="#a83226" stroke-width="5" stroke-dasharray="9 7"/>
+  </g>
+</svg>
