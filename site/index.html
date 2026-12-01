@@ -69,6 +69,9 @@
   header.hero .wrap{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(24px,4vw,48px); align-items:center;}
   h1.title{margin:0; font-size:clamp(32px,4.5vw,52px); line-height:1.2; font-weight:900; letter-spacing:-.055em; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance;}
   .tag{margin:18px 0 0; color:var(--fg); font-size:clamp(16px,2vw,18px); word-break:keep-all;}
+  @counter-style intro-steps{system:fixed; symbols:"①" "②" "③"; suffix:" ";}
+  .hero-intro{margin:0; padding-inline-start:1.45rem; list-style-type:decimal; list-style-type:intro-steps;}
+  .hero-intro > li::marker{color:#a83226; font-weight:800;}
   header.hero .cta{justify-content:flex-start;}
   header.hero .btn-start{background:#b83729;}
   #labs{scroll-margin-top:68px;}
@@ -325,18 +328,20 @@
     <h1 class="title">
       <span data-copy-lang="ko">중소 제조업을 위한 Physical&nbsp;AI 엔지니어 훈련 시스템</span><span data-copy-lang="en">Physical&nbsp;AI engineer training for small and midsize manufacturers</span>
     </h1>
-    <p class="tag">
-      <span data-copy-lang="ko"><strong>2026년, Agentic AI가 기업의 일에 들어오고 있습니다.</strong> AI 에이전트를 고객의 업무에 맞춰 도입할 엔지니어(FDE)가 필요합니다. 저희는 <strong>2027년 하반기부터 2028년 사이</strong>에 이 변화가 로봇과 설비로 넓어지고, 중소 제조공장에서도 Physical AI 엔지니어를 찾기 시작할 것으로 봅니다.</span>
-      <span data-copy-lang="en"><strong>In 2026, AI agents are becoming part of how companies work.</strong> Companies need forward-deployed engineers (FDEs) who can adapt agents to a customer’s workflow. We expect that shift to reach robots and equipment between the second half of 2027 and the end of 2028, creating demand for Physical AI engineers at small and midsize factories.</span>
-    </p>
-    <p class="tag">
-      <span data-copy-lang="ko">로봇 엔지니어는 ROS 같은 도구로 센서와 모터를 연결하고 움직임을 구현해 왔습니다. 대규모 언어 모델(LLM)이 Agentic AI의 바탕이 됐듯, 이제는 <strong>카메라로 본 장면과 사람의 지시를 로봇의 동작으로 잇는 VLA 모델</strong>이 로봇을 가르치고 현장에 적용하는 방식을 넓힐 것으로 봅니다.</span>
-      <span data-copy-lang="en">Robotics engineers have used tools like ROS to connect sensors and motors and implement robot motion. Large language models (LLMs) laid the groundwork for Agentic AI. We expect <strong>vision-language-action (VLA) models, which turn camera inputs and language instructions into actions</strong>, to expand how engineers train and deploy robots.</span>
-    </p>
-    <p class="tag">
-      <span data-copy-lang="ko">이기찬과 홍정민은 SK텔레콤 K-뉴딜 아카데미 대전 C·D반에서 학습자 50명을 Agentic AI 엔지니어로 키우고 있습니다. LLM으로 업무를 자동화하는 법과 고객의 문제를 듣고 해결책을 함께 시험하는 법을 가르칩니다. 예약 주문한 <strong>마이크로덕(Microduck)</strong>이 도착하면 2027년 실물 실습에 활용할 계획입니다. 지금의 교육 경험으로 Physical AI 훈련 방식을 검증하고, 중소 제조공장에 필요한 엔지니어를 먼저 키우는 것이 목표입니다.</span>
-      <span data-copy-lang="en">Gichan Lee and Jungmin Hong are training 50 learners to become Agentic AI engineers at the SK Telecom K-New Deal Academy in Daejeon. They teach learners to automate work with LLMs, listen to customers, and test solutions with them. We have pre-ordered a <strong>Microduck</strong> robot and plan to run hardware exercises in 2027 once it arrives. We will use what we have learned from teaching to test Physical AI training methods and prepare engineers for small and midsize factories early.</span>
-    </p>
+    <ol class="hero-intro">
+      <li class="tag">
+        <span data-copy-lang="ko"><strong>2026년, Agentic AI가 기업의 일에 들어오고 있습니다.</strong> AI 에이전트를 고객의 업무에 맞춰 도입할 엔지니어(FDE)가 필요합니다. 저희는 <strong>2027년 하반기부터 2028년 사이</strong>에 이 변화가 로봇과 설비로 넓어지고, 중소 제조공장에서도 Physical AI 엔지니어를 찾기 시작할 것으로 봅니다.</span>
+        <span data-copy-lang="en"><strong>In 2026, AI agents are becoming part of how companies work.</strong> Companies need forward-deployed engineers (FDEs) who can adapt agents to a customer’s workflow. We expect that shift to reach robots and equipment between the second half of 2027 and the end of 2028, creating demand for Physical AI engineers at small and midsize factories.</span>
+      </li>
+      <li class="tag">
+        <span data-copy-lang="ko">로봇 엔지니어는 ROS 같은 도구로 센서와 모터를 연결하고 움직임을 구현해 왔습니다. 대규모 언어 모델(LLM)이 Agentic AI의 바탕이 됐듯, 이제는 <strong>카메라로 본 장면과 사람의 지시를 로봇의 동작으로 잇는 VLA 모델</strong>이 로봇을 가르치고 현장에 적용하는 방식을 넓힐 것으로 봅니다.</span>
+        <span data-copy-lang="en">Robotics engineers have used tools like ROS to connect sensors and motors and implement robot motion. Large language models (LLMs) laid the groundwork for Agentic AI. We expect <strong>vision-language-action (VLA) models, which turn camera inputs and language instructions into actions</strong>, to expand how engineers train and deploy robots.</span>
+      </li>
+      <li class="tag">
+        <span data-copy-lang="ko">이기찬과 홍정민은 SK텔레콤 K-뉴딜 아카데미 대전 C·D반에서 학습자 50명을 Agentic AI 엔지니어로 키우고 있습니다. LLM으로 업무를 자동화하는 법과 고객의 문제를 듣고 해결책을 함께 시험하는 법을 가르칩니다. 예약 주문한 <strong>마이크로덕(Microduck)</strong>이 도착하면 2027년 실물 실습에 활용할 계획입니다. 지금의 교육 경험으로 Physical AI 훈련 방식을 검증하고, 중소 제조공장에 필요한 엔지니어를 먼저 키우는 것이 목표입니다.</span>
+        <span data-copy-lang="en">Gichan Lee and Jungmin Hong are training 50 learners to become Agentic AI engineers at the SK Telecom K-New Deal Academy in Daejeon. They teach learners to automate work with LLMs, listen to customers, and test solutions with them. We have pre-ordered a <strong>Microduck</strong> robot and plan to run hardware exercises in 2027 once it arrives. We will use what we have learned from teaching to test Physical AI training methods and prepare engineers for small and midsize factories early.</span>
+      </li>
+    </ol>
     <div class="cta">
       <a class="btn btn-start" href="#assessment-example"><span data-copy-lang="ko">제조공장 · 평가 예시 보기</span><span data-copy-lang="en">Factories · See a sample assessment</span></a>
       <a class="btn btn-ghost" href="courses/#/m0"><span data-copy-lang="ko">개발자 · 첫 실습 해보기</span><span data-copy-lang="en">Developers · Try the first mission</span></a>
