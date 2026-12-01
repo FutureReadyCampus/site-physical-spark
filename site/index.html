@@ -289,6 +289,14 @@
   .reading-chapter h4{font-size:clamp(16px,2vw,20px);}
   @media (min-width:980px){
     header.hero .wrap{max-width:1260px; padding-inline:44px;}
+    .landing-paging #landing > .hero{
+      padding-block:20px;
+      /* Scrollify treats a panel at the exact viewport height as overflow. */
+      min-height:calc(100svh - var(--landing-scroll-inset,64px) - 1px);
+    }
+    .landing-paging header.hero .wrap{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);}
+    .landing-paging header.hero h1{font-size:clamp(36px,3.6vw,46px);}
+    .landing-paging .hero-intro .tag{font-size:17px; line-height:1.5;}
     .reading-toc summary{display:none;}
     .reading-sidebar{max-height:calc(100svh - 100px); overflow:auto;}
   }
@@ -301,16 +309,10 @@
     .reading-toc-title{display:none;}
   }
   @media (prefers-reduced-motion:no-preference){
-    html:not(.lenis){scroll-behavior:smooth; scroll-snap-type:y proximity;}
     #landing > .hero,.reading-chapter > section,.reading-flow > #play{
       min-height:calc(100svh - var(--landing-scroll-inset,64px));
       align-content:center;
-      scroll-snap-align:start;
     }
-    #landing + footer{scroll-snap-align:end;}
-  }
-  @media (max-width:979px) and (prefers-reduced-motion:no-preference){
-    .reading-sidebar{scroll-snap-align:start;}
   }
 
 </style>
@@ -1426,7 +1428,8 @@
 </script>
 <script src="/nav.js?v=discussion-23" data-landing></script>
 <script src="auth.js?v=landing-language-2" data-landing></script>
-<script defer src="assets/vendor/lenis-1.3.29/lenis.min.js"></script>
-<script defer src="landing-scroll.js"></script>
+<script defer src="assets/vendor/jquery-3.7.1/jquery.min.js"></script>
+<script defer src="assets/vendor/scrollify-1.0.21/jquery.scrollify.min.js"></script>
+<script defer src="landing-scroll.js?v=scrollify-1"></script>
 </body>
 </html>
