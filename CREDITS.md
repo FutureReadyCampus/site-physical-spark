@@ -16,3 +16,11 @@ Third-party assets in this repo, with their licenses.
 - Everything else in `design/_refs/` **is** ours and does ship: the AI-generated art (`gen-*.webp`, the
   founder's own) and the generated videos (`vid-*.mp4`). The heavy PNG originals of the generated art are
   gitignored (`gen-*.png`); only the webp versions are published.
+
+## Logos shown with product and job references
+
+- Hugging Face wordmark — [Hugging Face brand assets](https://huggingface.co/brand)
+- LeRobot wordmark — [LeRobot brand assets](https://huggingface.co/spaces/lerobot/LeRobot-branding), resized for the site
+- Pollen Robotics symbol — [Pollen Robotics site](https://pollen-robotics.com/)
+- InOrbit.AI wordmark — [InOrbit job page](https://www.inorbit.ai/apply-forward-deployed-engineer)
+- Caterpillar wordmark — [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Caterpillar_logo.svg)
