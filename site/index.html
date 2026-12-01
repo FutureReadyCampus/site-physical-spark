@@ -217,12 +217,11 @@
   .training-art{display:block; width:100%; height:88px; margin:10px 0 14px; border-radius:9px;
     background:var(--bg2); color:#a83226;}
 
-  .class-conversations{margin-top:24px;}
   .class-conversations .evidence-card > header{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
   .class-conversations .learner-mark{display:grid; place-items:center; flex:none; min-width:34px; height:34px;
     padding-inline:6px; border-radius:50px; background:var(--bg2); color:#a83226; font-weight:800;}
   .class-conversations .learner-interest{color:#6e5e48; font-size:13px; line-height:1.4;}
-  .class-conversations h5{margin:0 0 6px; font-size:16px; line-height:1.4; word-break:keep-all;}
+  .class-conversations .evidence-card h4{margin:0 0 6px; font-size:16px; line-height:1.4; word-break:keep-all;}
   #setup .evidence-card{display:flex; flex-direction:column;}
   #setup .evidence-media{margin-top:auto; padding-top:6px;}
   .pitch-icon{display:inline-block; width:32px; height:32px; vertical-align:middle; margin-right:8px; color:#a83226;}
@@ -322,11 +321,13 @@
   .reading-chapter h4{font-size:clamp(16px,2vw,20px);}
   @media (min-width:980px){
     header.hero .wrap{max-width:1260px; padding-inline:44px;}
-    .landing-paging #landing > .hero{
-      padding-block:20px;
-      /* Scrollify treats a panel at the exact viewport height as overflow. */
+    /* Scrollify treats a panel at the exact viewport height as overflow. */
+    .landing-paging #landing > .hero,
+    .landing-paging #education-method,
+    .landing-paging #class-conversations{
       min-height:calc(100svh - var(--landing-scroll-inset,64px) - 1px);
     }
+    .landing-paging #landing > .hero{padding-block:20px;}
     .landing-paging header.hero .wrap{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);}
     .landing-paging header.hero h1{font-size:clamp(36px,3.6vw,46px);}
     .landing-paging .hero-intro .tag{font-size:17px; line-height:1.5;}
@@ -601,39 +602,40 @@
       <p data-copy-lang="en">On 25 November, peer feedback prompted learners to distinguish web scraping from API access and test the message shown when a request times out.</p>
     </li>
   </ul>
-  <div class="class-conversations">
-    <h4><span data-copy-lang="ko">Agentic AI 수업 때 멘토로서 주고받은 것들</span><span data-copy-lang="en">Conversations we had as mentors in Agentic AI class</span></h4>
-    <p data-copy-lang="ko">AX 인재전쟁 온라인 과제에서 상위 5%에 든 학습자 세 명과 나눈 대화를 정리했습니다.</p>
-    <p data-copy-lang="en">Summaries of class conversations with three learners who placed in the top 5% on the AX Talent War online challenge.</p>
-    <div class="pitch-cards">
-      <article class="evidence-card">
-        <header>
-          <strong class="learner-mark"><span data-copy-lang="ko">박</span><span data-copy-lang="en">Park</span></strong>
-          <span class="learner-interest"><span data-copy-lang="ko">업무 자동화 · 개발 진로 탐색</span><span data-copy-lang="en">Workflow automation · exploring a career in development</span></span>
-        </header>
-        <h5><span data-copy-lang="ko">기획부터 테스트까지 AI에 나눠 맡기기</span><span data-copy-lang="en">Assign planning, coding, and testing to different agents</span></h5>
-        <p data-copy-lang="ko">과제에 필요한 일을 기획·디자인·코딩·테스트로 나누고 AI 에이전트에 팀별로 맡겼습니다. 테스트 팀은 오류를 찾고, 그 오류를 어떻게 처리할지는 별도 팀이 판단하도록 나눴습니다.</p>
-        <p data-copy-lang="en">The learner split the assignment into planning, design, coding, and testing and assigned each part to a team of AI agents. They assigned one team to find problems and another to decide how to address them.</p>
-      </article>
-      <article class="evidence-card">
-        <header>
-          <strong class="learner-mark"><span data-copy-lang="ko">한</span><span data-copy-lang="en">Han</span></strong>
-          <span class="learner-interest"><span data-copy-lang="ko">데이터 검증 · AI 서비스 구상</span><span data-copy-lang="en">Data validation · exploring AI service ideas</span></span>
-        </header>
-        <h5><span data-copy-lang="ko">지하철 혼잡도 예측을 실제 자료와 비교하기</span><span data-copy-lang="en">Compare subway crowding estimates with real data</span></h5>
-        <p data-copy-lang="ko">지하철 혼잡도 예측과 실제 자료 사이의 차이를 발견했습니다. 정답을 확인할 수 있는 데이터로 모델의 오차를 살펴보는 방법을 함께 논의했습니다.</p>
-        <p data-copy-lang="en">The learner found a gap between subway crowding estimates and observed data. We discussed how to measure the error using data with known values.</p>
-      </article>
-      <article class="evidence-card">
-        <header>
-          <strong class="learner-mark"><span data-copy-lang="ko">김</span><span data-copy-lang="en">Kim</span></strong>
-          <span class="learner-interest"><span data-copy-lang="ko">보안 설계 · 업무 자동화</span><span data-copy-lang="en">Security design · workflow automation</span></span>
-        </header>
-        <h5><span data-copy-lang="ko">실사용에 필요한 조건부터 확인하기</span><span data-copy-lang="en">Identify what the application needs in real use</span></h5>
-        <p data-copy-lang="ko">AI로 복잡한 요구사항을 정리한 뒤 바꾸면 안 되는 조건을 짚었습니다. 실제 업무에 쓸 화면을 만들며 승인 절차와 변경 이력을 어떻게 남길지도 살폈습니다.</p>
-        <p data-copy-lang="en">The learner used AI to summarize a detailed brief and identify the requirements that had to stay fixed. While designing screens for real use, they considered approvals and how to track changes.</p>
-      </article>
-    </div>
+</div></section>
+
+<section id="class-conversations" class="pitch-section class-conversations"><div class="wrap">
+  <h3 class="section-heading"><span data-copy-lang="ko">Agentic AI 수업 때 멘토로서 주고받은 것들</span><span data-copy-lang="en">Conversations we had as mentors in Agentic AI class</span></h3>
+  <p data-copy-lang="ko">AX 인재전쟁 온라인 과제에서 상위 5%에 든 학습자 세 명과 나눈 대화를 정리했습니다.</p>
+  <p data-copy-lang="en">Summaries of class conversations with three learners who placed in the top 5% on the AX Talent War online challenge.</p>
+  <div class="pitch-cards">
+    <article class="evidence-card">
+      <header>
+        <strong class="learner-mark"><span data-copy-lang="ko">박</span><span data-copy-lang="en">Park</span></strong>
+        <span class="learner-interest"><span data-copy-lang="ko">업무 자동화 · 개발 진로 탐색</span><span data-copy-lang="en">Workflow automation · exploring a career in development</span></span>
+      </header>
+      <h4><span data-copy-lang="ko">기획부터 테스트까지 AI에 나눠 맡기기</span><span data-copy-lang="en">Assign planning, coding, and testing to different agents</span></h4>
+      <p data-copy-lang="ko">과제에 필요한 일을 기획·디자인·코딩·테스트로 나누고 AI 에이전트에 팀별로 맡겼습니다. 테스트 팀은 오류를 찾고, 그 오류를 어떻게 처리할지는 별도 팀이 판단하도록 나눴습니다.</p>
+      <p data-copy-lang="en">The learner split the assignment into planning, design, coding, and testing and assigned each part to a team of AI agents. They assigned one team to find problems and another to decide how to address them.</p>
+    </article>
+    <article class="evidence-card">
+      <header>
+        <strong class="learner-mark"><span data-copy-lang="ko">한</span><span data-copy-lang="en">Han</span></strong>
+        <span class="learner-interest"><span data-copy-lang="ko">데이터 검증 · AI 서비스 구상</span><span data-copy-lang="en">Data validation · exploring AI service ideas</span></span>
+      </header>
+      <h4><span data-copy-lang="ko">지하철 혼잡도 예측을 실제 자료와 비교하기</span><span data-copy-lang="en">Compare subway crowding estimates with real data</span></h4>
+      <p data-copy-lang="ko">지하철 혼잡도 예측과 실제 자료 사이의 차이를 발견했습니다. 정답을 확인할 수 있는 데이터로 모델의 오차를 살펴보는 방법을 함께 논의했습니다.</p>
+      <p data-copy-lang="en">The learner found a gap between subway crowding estimates and observed data. We discussed how to measure the error using data with known values.</p>
+    </article>
+    <article class="evidence-card">
+      <header>
+        <strong class="learner-mark"><span data-copy-lang="ko">김</span><span data-copy-lang="en">Kim</span></strong>
+        <span class="learner-interest"><span data-copy-lang="ko">보안 설계 · 업무 자동화</span><span data-copy-lang="en">Security design · workflow automation</span></span>
+      </header>
+      <h4><span data-copy-lang="ko">실사용에 필요한 조건부터 확인하기</span><span data-copy-lang="en">Identify what the application needs in real use</span></h4>
+      <p data-copy-lang="ko">AI로 복잡한 요구사항을 정리한 뒤 바꾸면 안 되는 조건을 짚었습니다. 실제 업무에 쓸 화면을 만들며 승인 절차와 변경 이력을 어떻게 남길지도 살폈습니다.</p>
+      <p data-copy-lang="en">The learner used AI to summarize a detailed brief and identify the requirements that had to stay fixed. While designing screens for real use, they considered approvals and how to track changes.</p>
+    </article>
   </div>
 </div></section>
 
