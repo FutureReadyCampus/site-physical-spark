@@ -100,7 +100,9 @@
   .voice-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; margin:0; padding:0; list-style:none;}
   .voice-list figure{margin:0; padding:14px 16px; border-left:2px solid var(--red); background:var(--card);}
   .voice-list blockquote{margin:0 0 6px; word-break:keep-all;}
-  .voice-list figcaption{color:#6e5e48; font-size:13px;}
+  .voice-list figcaption{margin-bottom:8px; color:#6e5e48; font-size:13px; font-weight:700;}
+  .voice-list figcaption strong{color:var(--fg);}
+  .learning-evidence .voice-list .voice-context{margin:0; color:#6e5e48; font-size:13px;}
   @media (max-width:600px){.voice-list{grid-template-columns:minmax(0,1fr);}}
   .learning-evidence a{color:#a83226; text-decoration:underline; text-underline-offset:.18em;}
   .teaching-note{display:flex; align-items:flex-start; gap:14px; padding:14px 16px; margin:0 0 22px;
@@ -784,30 +786,35 @@
 
 <section id="mentoring-voices">
   <div class="wrap">
-    <h3 class="section-heading"><span data-copy-lang="ko">멘토링에서 학습자가 직접 말한 변화</span><span data-copy-lang="en">What learners told us in mentoring</span></h3>
+    <h3 class="section-heading"><span data-copy-lang="ko">SKT K뉴딜아카데미 수업에서 학습자가 직접 말한 변화</span><span data-copy-lang="en">Changes learners shared in the SKT K-New Deal Academy classes</span></h3>
     <div class="learning-evidence" lang="ko" data-copy-lang="ko">
       <div class="mentoring-voices">
         <p>멘토링에서 나온 말과 학습자가 적은 계획 가운데 일부를 옮겼습니다. 과제에서 어떤 막힘을 만났고, 이후 접근을 어떻게 바꿨는지 함께 담았습니다.</p>
         <ul class="voice-list">
           <li><figure>
+            <figcaption><strong>백○○</strong> - 게임 개발 지망생</figcaption>
             <blockquote>자신감이 조금씩 생기면서 뭔가 더 도전해 보고 싶어요.</blockquote>
-            <figcaption>대전 수업 학습자 · AI에 요청하는 방법을 바꿔 다시 실행해 본 뒤</figcaption>
+            <p class="voice-context">AI에 요청하는 방법을 바꿔 다시 실행해 본 뒤</p>
           </figure></li>
           <li><figure>
+            <figcaption><strong>정○○</strong> - 파이썬·AI 실습</figcaption>
             <blockquote>지금은 제가 혼자 해보다 안 되면 물어보는 게 맞지 않을까 생각해요.</blockquote>
-            <figcaption>대전 수업 학습자 · 도움을 받기 전에 먼저 시도해 보는 습관</figcaption>
+            <p class="voice-context">도움을 받기 전에 먼저 시도해 보는 습관</p>
           </figure></li>
           <li><figure>
+            <figcaption><strong>정○○</strong> - AI 업무 자동화 프로젝트</figcaption>
             <blockquote>문제점부터 하나하나 읽어보면서 파악해 나가는 경험을 했어요.</blockquote>
-            <figcaption>대전 수업 학습자 · 낯선 기업 과제에서 문제를 이해해 간 과정</figcaption>
+            <p class="voice-context">낯선 기업 과제에서 문제를 이해해 간 과정</p>
           </figure></li>
           <li><figure>
+            <figcaption><strong>김○○</strong> - 다이어리 앱 기획·개발</figcaption>
             <blockquote>아날로그를 좋아하는 사람들을 위해 이렇게 만들어야겠다는 생각이 떠올랐어요.</blockquote>
-            <figcaption>대전 수업 학습자 · 기능을 살펴보고 누구를 위해 만들지 구체화한 순간</figcaption>
+            <p class="voice-context">기능을 살펴보고 누구를 위해 만들지 구체화한 순간</p>
           </figure></li>
           <li><figure>
+            <figcaption><strong>김○○</strong> - RAG 답변 검증 프로젝트</figcaption>
             <blockquote>기본 RAG가 얼마나 틀리는지를 먼저 재 둬야 이후의 개선을 증명할 수 있습니다.</blockquote>
-            <figcaption>대전 수업 학습자 · 검색을 붙인 AI의 답변을 어떻게 검증할지 적은 계획</figcaption>
+            <p class="voice-context">검색을 붙인 AI의 답변을 어떻게 검증할지 적은 계획</p>
           </figure></li>
         </ul>
       </div>
@@ -817,24 +824,29 @@
         <p>Translated excerpts from mentoring conversations and a learner’s project plan. The captions describe what each learner was working on.</p>
         <ul class="voice-list">
           <li><figure>
+            <figcaption><strong>Baek ○○</strong> - Aspiring game developer</figcaption>
             <blockquote>I’m gaining confidence little by little, and I want to try more things.</blockquote>
-            <figcaption>Daejeon learner · After changing how they prompted AI and trying again</figcaption>
+            <p class="voice-context">After changing how they prompted AI and trying again</p>
           </figure></li>
           <li><figure>
+            <figcaption><strong>Jeong ○○</strong> - Python and AI practice</figcaption>
             <blockquote>Now I think it makes sense to try on my own first and ask when I get stuck.</blockquote>
-            <figcaption>Daejeon learner · On trying independently before asking for help</figcaption>
+            <p class="voice-context">On trying independently before asking for help</p>
           </figure></li>
           <li><figure>
+            <figcaption><strong>Jeong ○○</strong> - AI workflow automation project</figcaption>
             <blockquote>I got to read through the problems one by one and work out what was going on.</blockquote>
-            <figcaption>Daejeon learner · On making sense of an unfamiliar business task</figcaption>
+            <p class="voice-context">On making sense of an unfamiliar business task</p>
           </figure></li>
           <li><figure>
+            <figcaption><strong>Kim ○○</strong> - Diary app design and development</figcaption>
             <blockquote>It occurred to me that I could build it this way for people who like analog things.</blockquote>
-            <figcaption>Daejeon learner · On getting clearer about who the project was for</figcaption>
+            <p class="voice-context">On getting clearer about who the project was for</p>
           </figure></li>
           <li><figure>
+            <figcaption><strong>Kim ○○</strong> - RAG answer evaluation project</figcaption>
             <blockquote>I need to measure how often the basic RAG system gets things wrong first, so I can show whether my changes improve it.</blockquote>
-            <figcaption>Daejeon learner · From a plan to test an AI system that uses retrieved sources</figcaption>
+            <p class="voice-context">From a plan to test an AI system that uses retrieved sources</p>
           </figure></li>
         </ul>
       </div>
