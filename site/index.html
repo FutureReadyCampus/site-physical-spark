@@ -200,13 +200,7 @@
     border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--fg); font-size:14px; font-weight:700;}
   .context-logo img{display:block; width:auto; height:24px; max-width:115px; object-fit:contain;}
   .context-logo.inverse{border-color:#212b39; background:#212b39;}
-  .context-logo.inline{margin-inline-end:6px; padding:3px 7px; vertical-align:middle;}
-  .vla-flow{margin:14px 0 18px; padding:12px 16px; border:1px solid var(--line);
-    border-radius:12px; background:var(--bg2); color:var(--fg); font-size:14px; font-weight:700;}
-  .vla-flow > span{display:grid; grid-template-columns:minmax(0,1.5fr) auto auto auto minmax(0,1fr);
-    align-items:center; gap:6px; text-align:center; text-wrap:balance;}
-  .vla-flow .vla-arrow{color:#a83226;}
-  .vla-flow b{padding:2px 8px; border-radius:6px; background:var(--card); color:#a83226;}
+  .vla-flow{display:block; width:100%; max-width:460px; height:auto; margin:14px 0 18px;}
   .pitch-jumps{display:flex; flex-wrap:wrap; gap:8px 20px; margin:16px 0 0; font-size:14px;}
   .pitch-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:16px;}
   .pitch-cards .evidence-card p:last-child{margin-bottom:0;}
@@ -347,7 +341,6 @@
         <span data-copy-lang="en">Today, robotics engineers use tools like ROS to connect sensors and motors and implement robot motion. Large language models (LLMs) laid the groundwork for Agentic AI. We expect <strong>vision-language-action (VLA) models, which turn camera inputs and language instructions into actions</strong>, to expand how engineers train and deploy robots.</span>
       </li>
       <li class="tag">
-        <span class="context-logo inline"><img src="assets/learn-evidence/skt.svg" alt="" width="261" height="100" decoding="async"></span>
         <span data-copy-lang="ko">이기찬과 홍정민은 SK텔레콤 K-뉴딜 아카데미 대전 C·D반에서 학습자 50명을 Agentic AI 엔지니어로 키우고 있습니다. LLM으로 업무를 자동화하는 법과 고객의 문제를 듣고 해결책을 함께 시험하는 법을 가르칩니다. <a href="#class-outcomes">운영팀 집계</a>에서 대전 D반은 SK텔레콤 전국 분반 중 학습자 만족도 <strong>1위</strong>였고, 대전 C·D반 학습자 <strong>4명</strong>은 AX 인재전쟁 온라인 과제 <strong>상위 5%</strong>에 들었습니다.</span>
         <span data-copy-lang="en">Gichan Lee and Jungmin Hong are training 50 learners to become Agentic AI engineers at the SK Telecom K-New Deal Academy in Daejeon. They teach learners to automate work with LLMs, listen to customers, and test solutions with them. <a href="#class-outcomes">The teaching team reports</a> that Daejeon cohort D ranked <strong>first</strong> for learner satisfaction among SK Telecom’s cohorts nationwide, and <strong>four</strong> learners from cohorts C and D reached the <strong>top 5%</strong> on the online AX Talent War challenge.</span>
       </li>
@@ -410,10 +403,31 @@
 <section id="why-now"><div class="wrap field-story">
   <h3 class="section-heading"><span data-copy-lang="ko">AI 에이전트를 도입하던 엔지니어가 로봇을 맡게 되면</span><span data-copy-lang="en">What changes when AI deployment moves to robots</span></h3>
   <p><span data-copy-lang="ko">챗GPT가 나오기 전부터 로봇 엔지니어는 ROS 같은 도구로 센서와 모터를 연결하고 로봇의 움직임을 구현해 왔습니다. VLA 모델을 쓰면 카메라가 보는 장면과 “빨간 부품을 오른쪽 통에 넣어” 같은 지시를 바탕으로 로봇이 어떤 동작을 할지 정할 수 있습니다. 엔지니어는 이 모델을 로봇에 연결하고, 조명이나 부품 위치가 바뀌어도 맡은 작업을 해내는지 확인해야 합니다. <a href="https://docs.ros.org/en/jazzy/">ROS 소개</a> · <a href="https://robotics-transformer2.github.io/">VLA 모델 RT-2 연구</a></span><span data-copy-lang="en">Long before ChatGPT, robotics engineers used tools like ROS to connect sensors and motors and implement robot motion. A VLA model can choose actions from what the camera sees and instructions such as “Put the red part in the bin on the right.” Engineers connect the model to the robot and check that the task still works when the lighting or the part position changes. <a href="https://docs.ros.org/en/jazzy/">About ROS</a> · <a href="https://robotics-transformer2.github.io/">RT-2 VLA research</a></span></p>
-  <div class="vla-flow">
-    <span data-copy-lang="ko"><span>카메라 영상 + 언어 지시</span><span class="vla-arrow" aria-hidden="true">→</span><b>VLA 모델</b><span class="vla-arrow" aria-hidden="true">→</span><span>로봇 동작</span></span>
-    <span data-copy-lang="en"><span>Camera input + language instruction</span><span class="vla-arrow" aria-hidden="true">→</span><b>VLA model</b><span class="vla-arrow" aria-hidden="true">→</span><span>Robot action</span></span>
-  </div>
+  <svg class="vla-flow" viewBox="0 0 364 116" width="364" height="116" aria-hidden="true" focusable="false">
+    <rect x=".5" y=".5" width="363" height="115" rx="12" fill="#f5ecd8" stroke="#e8dcc4"/>
+    <g fill="#fffdf9" stroke="#d7c5a8">
+      <rect x="12" y="12" width="112" height="38" rx="8"/>
+      <rect x="12" y="66" width="112" height="38" rx="8"/>
+      <rect x="256" y="39" width="96" height="38" rx="8"/>
+    </g>
+    <rect x="148" y="36" width="84" height="44" rx="9" fill="#a83226"/>
+    <path d="M124 31h9q4 0 4 4v19q0 4 4 4h7m-24 27h9q4 0 4-4V62q0-4 4-4m91 0h24m-5-5 5 5-5 5"
+          fill="none" stroke="#a83226" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#2b211a" font-size="15" font-weight="700" text-anchor="middle">
+      <g data-copy-lang="ko">
+        <text x="68" y="36">카메라 영상</text>
+        <text x="68" y="90">언어 지시</text>
+        <text x="190" y="63" fill="#fffdf9">VLA 모델</text>
+        <text x="304" y="63">로봇 동작</text>
+      </g>
+      <g data-copy-lang="en">
+        <text x="68" y="36">Camera input</text>
+        <text x="68" y="90">Instruction</text>
+        <text x="190" y="63" fill="#fffdf9">VLA model</text>
+        <text x="304" y="63">Robot action</text>
+      </g>
+    </g>
+  </svg>
   <p><span data-copy-lang="ko">첫 실물 실습에는 폴렌 로보틱스의 소형 교육용 로봇 마이크로덕을 쓸 계획입니다. 예약 주문가는 세금과 배송비를 빼고 399달러입니다. 장비가 오기 전에는 공식 시뮬레이터에서 동작을 시험하고, 2028년에는 실물 장비에서 어떤 훈련이 효과적인지 살펴보겠습니다. <a href="https://pollen-robotics.com/microduck/press-kit/">마이크로덕 제품 안내</a> · <a href="#setup">실습에 쓰는 두 로봇</a></span><span data-copy-lang="en">We plan to start hands-on exercises with Microduck, Pollen Robotics’ small educational robot. Its pre-order price is $399 before tax and shipping. We are testing motion in the official simulator while we wait and plan to see which exercises work on hardware in 2028. <a href="https://pollen-robotics.com/microduck/press-kit/">Microduck product information</a> · <a href="#setup">The two training robots</a></span></p>
   <p><span data-copy-lang="ko">한국 제조 현장에는 이미 산업용 로봇이 널리 쓰입니다. 2025년 기준 제조업 종사자 1만 명당 1,066대로, 국제로봇연맹 집계에서 가장 높았습니다. <a href="https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany">국제로봇연맹 2026년 발표</a></span><span data-copy-lang="en">Industrial robots are already widely used in Korean factories. In 2025, Korea led the International Federation of Robotics figures with 1,066 industrial robots per 10,000 manufacturing workers. <a href="https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany">IFR’s 2026 release</a></span></p>
   <p><span data-copy-lang="ko">시뮬레이터가 있으면 로봇이 없어도 조건을 바꿔 가며 연습할 수 있습니다. 제조공장의 채용 담당자는 같은 과제를 놓고 지원자마다 어디서 막혔고 어떻게 대응했는지 비교할 수 있습니다.</span><span data-copy-lang="en">With a simulator, developers can start changing those conditions before they have hardware. A shared task lets manufacturers compare where each candidate got stuck and how they responded.</span></p>
