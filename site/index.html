@@ -38,7 +38,7 @@
     .ps-nav-gh{grid-row:2; grid-column:3;}
     .ps-nav-slot{grid-row:2; grid-column:4 / 6; justify-self:end;}
     .ps-nav-language{grid-row:1; grid-column:5; justify-self:end;}
-    html:root{scroll-padding-top:88px;}
+    :root{--landing-scroll-inset:88px;}
   }
   /* single warm-light "Re-Volt" palette — no dark mode (one consistent mood; the game has none) */
   :root{
@@ -46,7 +46,7 @@
     --red:#e0442e; --gold:#e6a413; --blue:#2f6fd0; --teal:#0e9a89; --amber:#f4b21a;
     --accent:#e0442e; --shadow:rgba(120,80,20,.18);
   }
-  html{scroll-padding-top:64px;}
+  html:root{scroll-padding-top:var(--landing-scroll-inset,64px);}
   *{box-sizing:border-box;}
   body{margin:0; background:var(--bg); color:var(--fg); line-height:1.6; overflow-x:clip;
     font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;}
@@ -274,14 +274,15 @@
   .reading-toc a:focus-visible,.reading-toc summary:focus-visible{
     outline:2px solid #a83226; outline-offset:2px;
   }
-  .reading-chapter,.reading-flow > #play{padding:36px 0 28px;}
+  .reading-chapter{padding:0 0 28px;}
+  .reading-flow > #play{padding:36px 0 28px;}
   .chapter-heading{
     margin:0 0 24px; font-size:clamp(28px,4vw,40px); line-height:1.23;
     letter-spacing:-.035em; word-break:keep-all; overflow-wrap:anywhere;
   }
   .reading-chapter .wrap.field-story{margin-inline-start:0;}
   .reading-chapter > section{padding:28px 0; border:0;}
-  .reading-chapter > section:first-of-type{padding-top:0;}
+  .reading-chapter > section:first-of-type{padding-top:36px;}
   .reading-chapter > section + section{border-top:1px solid var(--line);}
   .reading-chapter .section-heading{
     margin:0 0 16px; font-size:clamp(21px,2.8vw,29px); line-height:1.3;
@@ -301,7 +302,18 @@
     .reading-toc a{font-size:14px; padding-block:9px;}
     .reading-toc-title{display:none;}
   }
-  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth;}}
+  @media (prefers-reduced-motion:no-preference){
+    html{scroll-behavior:smooth; scroll-snap-type:y mandatory;}
+    #landing > .hero,.reading-chapter > section,.reading-flow > #play{
+      min-height:calc(100svh - var(--landing-scroll-inset,64px));
+      align-content:center;
+      scroll-snap-align:start; scroll-snap-stop:always;
+    }
+    #landing + footer{scroll-snap-align:end;}
+  }
+  @media (max-width:979px) and (prefers-reduced-motion:no-preference){
+    .reading-sidebar{scroll-snap-align:start;}
+  }
 
 </style>
 </head>
@@ -360,9 +372,9 @@
   </aside>
   <div class="reading-flow">
 <section class="reading-chapter" id="chapter-overview" aria-labelledby="chapter-overview-title" tabindex="-1">
-  <div class="wrap"><h2 class="chapter-heading" id="chapter-overview-title"><span data-copy-lang="ko">사업 개요</span><span data-copy-lang="en">Project overview</span></h2></div>
 
 <section id="problem"><div class="wrap">
+  <h2 class="chapter-heading" id="chapter-overview-title"><span data-copy-lang="ko">사업 개요</span><span data-copy-lang="en">Project overview</span></h2>
   <h3 class="section-heading"><span data-copy-lang="ko">제조공장에는 채용 근거가, 개발자에게는 연습할 과제가 필요합니다</span><span data-copy-lang="en">Factories need hiring evidence. Developers need a task to practice.</span></h3>
   <div class="learning-story">
     <article class="evidence-card">
@@ -391,9 +403,9 @@
 </section>
 
 <section class="reading-chapter" id="chapter-method" aria-labelledby="chapter-method-title" tabindex="-1">
-  <div class="wrap"><h2 class="chapter-heading" id="chapter-method-title"><span data-copy-lang="ko">교육과 채용 방식</span><span data-copy-lang="en">Training and hiring</span></h2></div>
 
 <section id="how"><div class="wrap">
+  <h2 class="chapter-heading" id="chapter-method-title"><span data-copy-lang="ko">교육과 채용 방식</span><span data-copy-lang="en">Training and hiring</span></h2>
   <h3 class="section-heading"><span data-copy-lang="ko">로봇 과제를 채용에 어떻게 활용하나요?</span><span data-copy-lang="en">How a factory task can become evidence for hiring</span></h3>
   <div class="pitch-split"><p class="story-intro"><span data-copy-lang="ko">통 안에 제각각 놓인 부품을 집어 옮기는 과제를 예로 들어, 어떤 기록이 남고 누가 살펴보는지 보여줍니다.</span><span data-copy-lang="en">A task such as picking parts from a bin shows what we plan to record and who can review it.</span></p><img class="pitch-art" src="assets/brand/deck-12-the-record.svg" alt="" width="720" height="300" loading="lazy" decoding="async"></div>
   <ol class="loop">
@@ -447,9 +459,9 @@
 </section>
 
 <section class="reading-chapter" id="chapter-progress" aria-labelledby="chapter-progress-title" tabindex="-1">
-  <div class="wrap"><h2 class="chapter-heading" id="chapter-progress-title"><span data-copy-lang="ko">지금까지 한 일</span><span data-copy-lang="en">Progress so far</span></h2></div>
 
 <section id="progress" class="pitch-section"><div class="wrap">
+  <h2 class="chapter-heading" id="chapter-progress-title"><span data-copy-lang="ko">지금까지 한 일</span><span data-copy-lang="en">Progress so far</span></h2>
   <h3 class="section-heading"><span data-copy-lang="ko">두 달 동안 과제와 피드백 방식을 다듬었습니다</span><span data-copy-lang="en">Two months of refining tasks and feedback</span></h3>
   <p><span data-copy-lang="ko">처음에는 제조공장의 채용 과제부터 만들려고 했습니다. 활동 기간에는 대전 에이전틱 AI 수업에서 먼저 과제·멘토링·동료 피드백을 운영하며 학습 방식을 다듬었습니다. 로봇 분야에서는 실습 자료를 공개하고 장비를 준비했습니다.</span><span data-copy-lang="en">We started with the idea of a factory hiring task. During the reporting period, we first refined tasks, mentoring and peer feedback in the agentic AI classes we already taught in Daejeon. On the robotics side, we published practice materials and prepared hardware.</span></p>
   <div class="pitch-cards">
@@ -872,9 +884,9 @@
 </section>
 
 <section class="reading-chapter" id="chapter-team" aria-labelledby="chapter-team-title" tabindex="-1">
-  <div class="wrap"><h2 class="chapter-heading" id="chapter-team-title"><span data-copy-lang="ko">운영팀과 유사 서비스</span><span data-copy-lang="en">Team and related services</span></h2></div>
 
 <section id="career" class="pitch-section"><div class="wrap">
+  <h2 class="chapter-heading" id="chapter-team-title"><span data-copy-lang="ko">운영팀과 유사 서비스</span><span data-copy-lang="en">Team and related services</span></h2>
   <h3 class="section-heading"><span data-copy-lang="ko">소프트웨어 개발자가 도전할 수 있는 로봇 현장 직무</span><span data-copy-lang="en">A path from software development to robotics deployment</span></h3>
   <div class="pitch-split">
     <p data-copy-lang="ko">피지컬 AI 현장 배포 엔지니어는 고객의 작업을 이해하고, 로봇과 센서·네트워크·기존 시스템을 연결합니다. 현장에서 실패를 재현하고 원인을 좁힌 뒤, 고친 시스템이 실제 작업 조건에서 돌아가는지 확인합니다. 채용 공고에서는 이 일을 <strong>Forward Deployed Engineer</strong>나 <strong>Forward Deployed Robotics Engineer</strong>라고 부릅니다.</p>
@@ -928,9 +940,9 @@
 </section>
 
 <section class="reading-chapter" id="chapter-market" aria-labelledby="chapter-market-title" tabindex="-1">
-  <div class="wrap"><h2 class="chapter-heading" id="chapter-market-title"><span data-copy-lang="ko">시장 규모와 수익 구조</span><span data-copy-lang="en">Market and revenue</span></h2></div>
 
 <section id="market" class="pitch-section"><div class="wrap">
+  <h2 class="chapter-heading" id="chapter-market-title"><span data-copy-lang="ko">시장 규모와 수익 구조</span><span data-copy-lang="en">Market and revenue</span></h2>
   <h3 class="section-heading"><span data-copy-lang="ko">한국에서 어느 정도의 시장을 보고 있나요?</span><span data-copy-lang="en">How large could the initial market be in Korea?</span></h3>
   <div class="pitch-split"><p><span data-copy-lang="ko">발표 덱에 실은 추정치입니다. 전체 관련 지출에서 로봇 기업의 채용으로 범위를 좁히고, 초기 운영 목표를 따로 잡았습니다.</span><span data-copy-lang="en">These are estimates from the pitch deck, moving from total relevant spending to robotics recruitment and then the initial operating target.</span></p>
     <img class="pitch-art" src="assets/brand/s20-three-circles.svg" alt="" width="720" height="300" loading="lazy" decoding="async"></div>
@@ -979,9 +991,9 @@
 </section>
 
 <section class="reading-chapter" id="chapter-next" aria-labelledby="chapter-next-title" tabindex="-1">
-  <div class="wrap"><h2 class="chapter-heading" id="chapter-next-title"><span data-copy-lang="ko">다음 단계와 협력</span><span data-copy-lang="en">Next steps and partnership</span></h2></div>
 
 <section id="roadmap" class="pitch-section"><div class="wrap">
+  <h2 class="chapter-heading" id="chapter-next-title"><span data-copy-lang="ko">다음 단계와 협력</span><span data-copy-lang="en">Next steps and partnership</span></h2>
   <h3 class="section-heading"><span data-copy-lang="ko">첫 시즌은 제조공장 한 곳에서 시작합니다</span><span data-copy-lang="en">Start with one manufacturer</span></h3>
   <div class="pitch-split"><p><span data-copy-lang="ko">먼저 제조공장 한 곳과 시험해 볼 과제를 정하려 합니다. 그다음 참가자 30명이 2주간 같은 과제에 도전하는 시즌을 열고, 기업 3곳 이상이 참여하는 것을 목표로 잡았습니다.</span><span data-copy-lang="en">The first pilot starts by defining a task with one manufacturer. The next target is a two-week season for 30 participants, with at least three participating employers.</span></p>
     <img class="pitch-art" src="assets/brand/s21-referral-chain.svg" alt="" width="720" height="300" loading="lazy" decoding="async"></div>
