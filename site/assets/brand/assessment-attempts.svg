@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="workcell" viewBox="0 0 400 196">
+    <rect width="400" height="196" fill="#f5ecd8"/>
+    <path d="M0 132 119 78h281v118H0Z" fill="#eee0c4"/>
+    <path d="M0 158 175 78M33 196 244 78m-107 118L314 78m-73 118L387 78m-42 118 55-52M48 109h352M0 134h400M0 164h400" fill="none" stroke="#d4c2a3"/>
+    <path d="m30 149 14-36h80l-12 36z" fill="#e0cba6" stroke="#896d44" stroke-width="2"/>
+    <path d="m30 149 11 16h68l3-16M44 113l12 13h64" fill="#f4e6c9" stroke="#896d44" stroke-width="2" stroke-linejoin="round"/>
+    <path d="m284 132 13-23h62l11 23-13 22h-62Z" fill="#dce8e1" stroke="#40776c" stroke-width="2" stroke-linejoin="round"/>
+    <path d="m284 132 11 10h62l13-10m-75 10v12m62-12v12" fill="none" stroke="#40776c" stroke-width="2"/>
+    <path d="M145 137h67l12 17-11 12h-68l-13-12z" fill="#aa9277" stroke="#504236" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M158 138h42l13 13h-68z" fill="#d7c1a1" stroke="#504236" stroke-width="2"/>
+    <path d="m179 136 31-66 59-28" fill="none" stroke="#332821" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+    <path d="m179 136 31-66 59-28" fill="none" stroke="#df9b36" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+    <g fill="#fff8e7" stroke="#332821" stroke-width="3">
+      <circle cx="179" cy="136" r="8"/><circle cx="210" cy="70" r="9"/><circle cx="269" cy="42" r="8"/>
+    </g>
+  </symbol>
+  <symbol id="attempt-drop" viewBox="0 0 400 196">
+    <use href="#workcell" width="400" height="196"/>
+    <path d="M273 43q25 4 41 23m-47-16 13 16m23 0 9 11m-9-11-12 10" fill="none" stroke="#332821" stroke-linecap="round" stroke-width="5"/>
+    <path d="m302 84-34 44" fill="none" stroke="#b33e31" stroke-width="2" stroke-dasharray="4 4"/>
+    <path d="m269 120-2 9 8-4" fill="none" stroke="#b33e31" stroke-width="2"/>
+    <ellipse cx="263" cy="153" rx="22" ry="5" fill="#675343" opacity=".16"/>
+    <path d="m248 136 22 5-3 15-22-5z" fill="#e4aa44" stroke="#563b22" stroke-width="2"/>
+    <path d="m274 136 5-5m0 12 8-2m-49 2-7-3" fill="none" stroke="#b33e31" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="attempt-place" viewBox="0 0 400 196">
+    <use href="#workcell" width="400" height="196"/>
+    <path d="M273 44q33 9 57 44m-63-39 12 16m47 21 7 11m-7-11-11 12" fill="none" stroke="#332821" stroke-linecap="round" stroke-width="5"/>
+    <path d="M326 101v19" fill="none" stroke="#40776c" stroke-width="2" stroke-dasharray="4 4"/>
+    <path d="m321 116 5 5 5-5" fill="none" stroke="#40776c" stroke-width="2"/>
+    <path d="M310 123h27v11h-27z" fill="#e4aa44" stroke="#563b22" stroke-width="2"/>
+    <path d="m348 116 4 4 8-9" fill="none" stroke="#286c5d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
