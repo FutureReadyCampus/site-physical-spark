@@ -210,6 +210,19 @@
   .pitch-jumps{display:flex; flex-wrap:wrap; gap:8px 20px; margin:16px 0 0; font-size:14px;}
   .pitch-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:16px;}
   .pitch-cards .evidence-card p:last-child{margin-bottom:0;}
+  .training-examples{margin:0; padding:0; list-style:none;}
+  .training-examples h4{position:relative; padding-inline-start:14px;}
+  .training-examples h4::before{content:""; position:absolute; inset-inline-start:0; top:.55em;
+    width:6px; height:6px; border-radius:50%; background:#a83226;}
+  .training-art{display:block; width:100%; height:88px; margin:10px 0 14px; border-radius:9px;
+    background:var(--bg2); color:#a83226;}
+
+  .class-conversations{margin-top:24px;}
+  .class-conversations .evidence-card > header{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+  .class-conversations .learner-mark{display:grid; place-items:center; flex:none; min-width:34px; height:34px;
+    padding-inline:6px; border-radius:50px; background:var(--bg2); color:#a83226; font-weight:800;}
+  .class-conversations .learner-interest{color:#6e5e48; font-size:13px; line-height:1.4;}
+  .class-conversations h5{margin:0 0 6px; font-size:16px; line-height:1.4; word-break:keep-all;}
   #setup .evidence-card{display:flex; flex-direction:column;}
   #setup .evidence-media{margin-top:auto; padding-top:6px;}
   .pitch-icon{display:inline-block; width:32px; height:32px; vertical-align:middle; margin-right:8px; color:#a83226;}
@@ -527,42 +540,90 @@
 </div></section>
 
 <section id="education-method" class="pitch-section"><div class="wrap">
-  <h3 class="section-heading"><span data-copy-lang="ko">퍼즐로 배우고, 자기 과제를 만들고, 동료와 고칩니다</span><span data-copy-lang="en">Learn through puzzles, build a project, and improve it with peers</span></h3>
+  <h3 class="section-heading"><span data-copy-lang="ko">Agentic AI Engineer 양성 실제 사례 소개</span><span data-copy-lang="en">How we train Agentic AI Engineers in practice</span></h3>
   <p data-copy-lang="ko">로봇이 예상과 다르게 움직일 때는 문제를 작은 단계로 나눠 어디서 틀어졌는지 확인해야 합니다. 대전 에이전틱 AI 수업에서는 이 문제 해결 방식과 동료에게 결과를 설명하는 힘을 세 가지 실습으로 연습했습니다.</p>
   <p data-copy-lang="en">When a robot behaves unexpectedly, engineers need to break the problem into steps and find where it went wrong. Our Daejeon agentic AI classes practice that way of thinking and how to explain a result to someone else.</p>
-  <div class="pitch-cards">
-    <article class="evidence-card">
-      <h4><span data-copy-lang="ko">퍼즐과 움직이는 그림으로 원리를 익히는 교재</span><span data-copy-lang="en">Lessons that teach core ideas with puzzles and animated explanations</span></h4>
+  <ul class="pitch-cards training-examples" role="list">
+    <li class="evidence-card">
+      <h4><span data-copy-lang="ko">퍼즐로 배우기</span><span data-copy-lang="en">Learn through puzzles</span></h4>
+      <svg class="training-art" viewBox="0 0 200 80" width="200" height="80" aria-hidden="true" focusable="false"
+           fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 20h14a6 6 0 1 1 12 0h14v13a6 6 0 1 0 0 12v13H23V45a6 6 0 1 0 0-12z" fill="#fffdf9"/>
+        <path d="M64 20h16v38H64" stroke-dasharray="3 4"/>
+        <path d="M90 39h21m-5-5 5 5-5 5"/>
+        <rect x="122" y="19" width="52" height="40" rx="6" fill="#fffdf9"/>
+        <path d="M131 33l5 5-5 5m9 0h8m4 2 4 4 9-11"/>
+      </svg>
       <p data-copy-lang="ko">파이썬 퀘스트에서는 일상 문제를 작은 퍼즐로 풀고, 답을 예상한 뒤 코드를 실행해 봅니다. 네트워크 기초 과정에서는 패킷이 장비를 한 구간씩 거치는 모습을 움직이는 그림으로 보여 줍니다. 문제를 나누고, 조건을 바꾸고, 결과를 확인하는 컴퓨팅 사고는 로봇 실습의 출발점이 됩니다.</p>
       <p data-copy-lang="en">Python Quest turns familiar problems into short puzzles: predict the result, run the code, and check it. Network Foundations uses animated diagrams to show how packets pass through network devices. Breaking down a task, varying conditions, and verifying results are foundations for robotics practice.</p>
       <div class="evidence-media"><figure><a href="https://learn.futurereadycampus.com/python-board/chapter/1/lesson/2/step/1"><img src="assets/learn-evidence/python-quest.png" alt="물 나누기 예시를 파이썬 코드와 연결하는 학습 화면" data-en-alt="Python lesson illustrating division with water containers" loading="lazy"></a><figcaption><span data-copy-lang="ko">파이썬 퀘스트 교재 화면</span><span data-copy-lang="en">Python Quest lesson</span></figcaption></figure></div>
       <div class="evidence-media"><figure><a href="https://learn.futurereadycampus.com/network-foundations/v3/unit/2/lesson/3/page/1"><img src="assets/learn-evidence/network-motion.png" alt="패킷이 여러 구간을 거치는 과정을 설명하는 네트워크 기초 과정 화면" data-en-alt="Network Foundations visualization showing packets travelling through several hops" loading="lazy"></a><figcaption><span data-copy-lang="ko">네트워크 기초 교재 · 패킷 전달 시각화</span><span data-copy-lang="en">Network Foundations · Packet forwarding visualization</span></figcaption></figure></div>
-    </article>
-    <article class="evidence-card">
-      <h4><span data-copy-lang="ko">막힌 곳에서 다음 실험을 함께 정하는 1:1 멘토링</span><span data-copy-lang="en">One-to-one mentoring to decide what to test next</span></h4>
+    </li>
+    <li class="evidence-card">
+      <h4><span data-copy-lang="ko">자기 과제 만들기</span><span data-copy-lang="en">Build your own project</span></h4>
+      <svg class="training-art" viewBox="0 0 200 80" width="200" height="80" aria-hidden="true" focusable="false"
+           fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="22" y="16" width="52" height="50" rx="5" fill="#fffdf9"/>
+        <path d="M33 29h23m-23 9h17m-17 9h12m7 7 4-9 15-15 5 5-15 15z" />
+        <path d="M86 40h21m-5-5 5 5-5 5"/>
+        <rect x="118" y="19" width="60" height="44" rx="5" fill="#fffdf9"/>
+        <path d="M118 29h60m-50 9h13v15h-13zm20 3h19m-19 8h14"/>
+      </svg>
       <p data-copy-lang="ko">학습자가 만들고 싶은 것을 고르면 멘토는 지금 막힌 곳과 다음에 확인할 일을 함께 정합니다. AI에 질문해 모르는 내용을 빨리 정리한 뒤, 답이 맞는지는 원문과 실행 결과로 확인합니다.</p>
       <p data-copy-lang="en">Learners choose what to build. Mentors help them identify what is blocking them and what to check next. AI helps them get oriented quickly, while source material and running results let them check the answer.</p>
-      <div class="evidence-media"><figure><img src="assets/learn-evidence/mentoring-redacted.png" alt="이름을 가린 대전 D반 1대1 멘토링 요약 카드" data-en-alt="An anonymized summary from a Daejeon cohort D mentoring session" loading="lazy"><figcaption><span data-copy-lang="ko">Learn 1:1 멘토링 기록 · 학습자 이름 가림</span><span data-copy-lang="en">Learn mentoring record · learner name redacted</span></figcaption></figure></div>
-    </article>
-    <article class="evidence-card">
-      <h4><span data-copy-lang="ko">동료가 먼저 써 보고 개선점을 찾는 동료 학습</span><span data-copy-lang="en">Peer learning with feedback from a first-time user</span></h4>
+      <div class="evidence-media"><figure><img src="assets/learn-evidence/mentoring-redacted.png" alt="이름을 가린 대전 D반 수업 1:1 대화 요약 카드" data-en-alt="An anonymized summary of a one-to-one class conversation in Daejeon cohort D" loading="lazy"><figcaption><span data-copy-lang="ko">Agentic AI 수업 1:1 대화 기록 · 학습자 이름 가림</span><span data-copy-lang="en">One-to-one class conversation in Learn · learner name redacted</span></figcaption></figure></div>
+    </li>
+    <li class="evidence-card">
+      <h4><span data-copy-lang="ko">동료와 고치기</span><span data-copy-lang="en">Improve it with peers</span></h4>
+      <svg class="training-art" viewBox="0 0 200 80" width="200" height="80" aria-hidden="true" focusable="false"
+           fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 18h51a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H40L29 53V43h-9a5 5 0 0 1-5-5V23a5 5 0 0 1 5-5z" fill="#fffdf9"/>
+        <path d="M26 28h37m-37 7h24"/>
+        <path d="M49 50v4a5 5 0 0 0 5 5h18l9 8v-8h7a5 5 0 0 0 5-5V40a5 5 0 0 0-5-5h-5" />
+        <path d="M102 40h19m-5-5 5 5-5 5"/>
+        <rect x="132" y="19" width="50" height="44" rx="6" fill="#fffdf9"/>
+        <path d="M132 30h50m-35 14 7 7 13-15"/>
+      </svg>
       <p data-copy-lang="ko">동료에게 설명 없이 먼저 써 보게 하고 어느 화면에서 막히는지 관찰합니다. 동료가 겪은 일을 듣고 작동 방식이나 안내 문구를 다시 고칩니다. 고객의 작업을 관찰하고 현장에 맞춰 시스템을 고치는 능력은 피지컬 AI 현장 배포 엔지니어에게도 필요합니다.</p>
       <p data-copy-lang="en">A peer tries the product before its creator explains it. The creator watches for confusion, listens, and improves the product or the instructions. Observing a customer’s workflow and adapting the system to it are also part of physical AI deployment work.</p>
       <p data-copy-lang="ko">11월 25일 기록에는 동료의 질문을 받아 웹에서 정보를 모으는 방식과 API로 받는 방식을 구분하고, 실제로 응답이 늦어질 때 어떤 안내가 보이는지 시험한 사례가 있습니다.</p>
       <p data-copy-lang="en">On 25 November, peer feedback prompted learners to distinguish web scraping from API access and test the message shown when a request times out.</p>
-    </article>
+    </li>
+  </ul>
+  <div class="class-conversations">
+    <h4><span data-copy-lang="ko">Agentic AI 수업 때 멘토로서 주고받은 것들</span><span data-copy-lang="en">Conversations we had as mentors in Agentic AI class</span></h4>
+    <p data-copy-lang="ko">AX 인재전쟁 온라인 과제에서 상위 5%에 든 학습자 세 명과 나눈 대화를 정리했습니다.</p>
+    <p data-copy-lang="en">Summaries of class conversations with three learners who placed in the top 5% on the AX Talent War online challenge.</p>
+    <div class="pitch-cards">
+      <article class="evidence-card">
+        <header>
+          <strong class="learner-mark"><span data-copy-lang="ko">박</span><span data-copy-lang="en">Park</span></strong>
+          <span class="learner-interest"><span data-copy-lang="ko">업무 자동화 · 개발 진로 탐색</span><span data-copy-lang="en">Workflow automation · exploring a career in development</span></span>
+        </header>
+        <h5><span data-copy-lang="ko">기획부터 테스트까지 AI에 나눠 맡기기</span><span data-copy-lang="en">Assign planning, coding, and testing to different agents</span></h5>
+        <p data-copy-lang="ko">과제에 필요한 일을 기획·디자인·코딩·테스트로 나누고 AI 에이전트에 팀별로 맡겼습니다. 테스트 팀은 오류를 찾고, 그 오류를 어떻게 처리할지는 별도 팀이 판단하도록 나눴습니다.</p>
+        <p data-copy-lang="en">The learner split the assignment into planning, design, coding, and testing and assigned each part to a team of AI agents. They assigned one team to find problems and another to decide how to address them.</p>
+      </article>
+      <article class="evidence-card">
+        <header>
+          <strong class="learner-mark"><span data-copy-lang="ko">한</span><span data-copy-lang="en">Han</span></strong>
+          <span class="learner-interest"><span data-copy-lang="ko">데이터 검증 · AI 서비스 구상</span><span data-copy-lang="en">Data validation · exploring AI service ideas</span></span>
+        </header>
+        <h5><span data-copy-lang="ko">지하철 혼잡도 예측을 실제 자료와 비교하기</span><span data-copy-lang="en">Compare subway crowding estimates with real data</span></h5>
+        <p data-copy-lang="ko">지하철 혼잡도 예측과 실제 자료 사이의 차이를 발견했습니다. 정답을 확인할 수 있는 데이터로 모델의 오차를 살펴보는 방법을 함께 논의했습니다.</p>
+        <p data-copy-lang="en">The learner found a gap between subway crowding estimates and observed data. We discussed how to measure the error using data with known values.</p>
+      </article>
+      <article class="evidence-card">
+        <header>
+          <strong class="learner-mark"><span data-copy-lang="ko">김</span><span data-copy-lang="en">Kim</span></strong>
+          <span class="learner-interest"><span data-copy-lang="ko">보안 설계 · 업무 자동화</span><span data-copy-lang="en">Security design · workflow automation</span></span>
+        </header>
+        <h5><span data-copy-lang="ko">실사용에 필요한 조건부터 확인하기</span><span data-copy-lang="en">Identify what the application needs in real use</span></h5>
+        <p data-copy-lang="ko">AI로 복잡한 요구사항을 정리한 뒤 바꾸면 안 되는 조건을 짚었습니다. 실제 업무에 쓸 화면을 만들며 승인 절차와 변경 이력을 어떻게 남길지도 살폈습니다.</p>
+        <p data-copy-lang="en">The learner used AI to summarize a detailed brief and identify the requirements that had to stay fixed. While designing screens for real use, they considered approvals and how to track changes.</p>
+      </article>
+    </div>
   </div>
-  <h4><span data-copy-lang="ko">상위 5%에 든 학습자들의 멘토링 사례 세 가지</span><span data-copy-lang="en">Three examples from mentoring with top-5% learners</span></h4>
-  <ul data-copy-lang="ko">
-    <li><strong>AI에 일을 나눠 맡겼습니다.</strong> 한 학습자는 과제에 필요한 일을 나누고 AI 에이전트에 팀별로 맡긴 방법을 설명했습니다.</li>
-    <li><strong>AI로 만든 모델도 실제 데이터와 비교했습니다.</strong> 한 학습자는 지하철 혼잡도 예측과 실제 자료의 차이를 찾고, 정답을 확인할 수 있는 데이터로 오차를 줄일 방법을 논의했습니다.</li>
-    <li><strong>과제에서 반드시 지켜야 할 조건부터 찾았습니다.</strong> 한 학습자는 복잡한 요구사항을 AI로 정리한 뒤, 바꾸면 안 되는 조건을 짚고 실제 업무에 쓸 수 있는 화면과 보안을 함께 고려했습니다.</li>
-  </ul>
-  <ul data-copy-lang="en">
-    <li><strong>Divide the work among AI agents.</strong> One learner described splitting a task into subtasks and assigning them to teams of agents.</li>
-    <li><strong>Check a model against real data.</strong> One learner spotted a gap between subway crowding estimates and observation data, then discussed validating against data with known values.</li>
-    <li><strong>Identify which requirements are fixed.</strong> One learner used AI to summarize a dense brief, checked which constraints could not change, and considered the interface and security for real use.</li>
-  </ul>
 </div></section>
 
 <section id="learning-to-hiring">
