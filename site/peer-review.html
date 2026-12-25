@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>재현 기록 · Physical Spark</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui;color:#172f3a;background:#f5f5ef;margin:0}
+main{max-width:720px;margin:auto;padding:2rem 1.2rem}
+a,summary{color:#176056}
+h1{line-height:1.2;font-size:clamp(1.65rem,5vw,2.3rem)}
+form{padding:clamp(1rem,4vw,2rem);background:white;border:1px solid #d8dfda;border-radius:12px}
+label{display:block;margin:.65rem 0;font-weight:600}
+input,textarea,select,button{display:block;width:100%;font:inherit;color:inherit;padding:.65rem;border:1px solid #829697;border-radius:5px;background:white}
+input[type=checkbox]{display:inline-block;width:1.15rem;height:1.15rem;vertical-align:middle}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+button{margin-top:.9rem;padding:.85rem;background:#15564d;color:white;font-weight:650;cursor:pointer}
+button:disabled{background:#ecf0f0;color:#4b6264;cursor:not-allowed}
+output{display:block;color:#235851;font-weight:bold}
+small{display:block;margin-top:.8rem}
+</style>
+</head>
+<body>
+<main>
+<a href="./index.html">← Physical Spark</a>
+<h1>동료의 실험을 다시 확인해 봐요</h1>
+<p>같은 조건으로 실행하거나 녹화 영상을 본 뒤, 다음 실험에서 바꿀 점을 하나 남겨 주세요.</p>
+<form>
+<label>공유를 허락받은 코드 또는 영상 주소
+<input id="source" type="url" placeholder="https://…" required></label>
+<label>확인 방법
+<select id="method"><option>직접 재실행</option><option>녹화 영상 확인</option></select></label>
+<label>실행 명령 또는 영상 속 시각
+<input id="reference" placeholder="예시 · python demo.py 또는 01:20" required></label>
+<div class="pair">
+<label>성공 횟수<input id="hits" type="number" min="0" required></label>
+<label>전체 시도<input id="total" type="number" min="1" required></label>
+</div>
+<output aria-live="polite"></output>
+<label>관찰한 차이와 다음 실험
+<textarea id="note" rows="3" placeholder="예시 · 컵을 옮기면 가림이 생겼어요. 같은 위치에서 조명만 바꿔 보세요." required></textarea></label>
+<label><input id="confirmed" type="checkbox" required> 결과를 직접 확인했습니다.</label>
+<button disabled>리뷰 기록 내려받기</button>
+<small>입력 정보는 서버에 보내지 않습니다. 내려받은 JSON을 검토한 뒤 동료에게 전달하세요. 인증 토큰이나 개인정보는 넣지 마세요.</small>
+</form>
+</main>
+<script>
+const form=document.querySelector('form');
+const button=form.querySelector('button');
+const output=form.querySelector('output');
+const field=id=>document.getElementById(id);
+function valid(){
+  let safe=false;
+  try {
+    const url=new URL(field('source').value);
+    safe=url.protocol==='https:' && !url.username && !url.password;
+  } catch {}
+  const hits=field('hits').valueAsNumber;
+  const total=field('total').valueAsNumber;
+  const validCounts=Number.isSafeInteger(hits)&&Number.isSafeInteger(total)&&hits>=0&&total>0&&hits<=total;
+  const ref=field('reference').value.trim();
+  const okRef=field('method').selectedIndex===1?/^\d+:[0-5]\d$/.test(ref):ref.length>0;
+  output.textContent=!safe?'HTTPS 주소를 입력해 주세요.':!okRef?'실행 명령이나 영상 시각(분:초)을 확인하세요.':
+    !validCounts?'성공 횟수는 전체 시도를 넘을 수 없습니다.':'성공률 '+(100*hits/total).toFixed(1)+'%';
+  button.disabled=!(safe && okRef && validCounts && field('note').value.trim() && form.checkValidity());
+  return !button.disabled;
+}
+form.addEventListener('input',valid);
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!valid())return;
+  const data=Object.fromEntries(['source','method','reference','note'].map(k=>[k,field(k).value.trim()]));
+  for(const k of ['hits','total'])data[k]=field(k).valueAsNumber;
+  data.confirmed=true;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  a.download='peer-review.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+});
+</script>
+</body>
+</html>
